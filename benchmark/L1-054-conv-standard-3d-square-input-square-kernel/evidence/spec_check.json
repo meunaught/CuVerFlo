@@ -1,0 +1,5642 @@
+{
+ "date": "2026-11-07",
+ "details": {
+  "claim": "G2",
+  "cuda_memory": {
+   "capabilities": {
+    "concurrent_managed_access": true,
+    "managed_memory": true
+   },
+   "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+   "cublas_workspaces_released_after_execution": true,
+   "cuda_allocator_error": 0,
+   "cuda_runtime_sha256": "96c42e418cec19054186b9429c321603cc190bf26a18104e19408117a2a817b0",
+   "device_capacity_bytes": 8219328512,
+   "host_reserve_bytes": 4294967296,
+   "initial_host_available_bytes": 54306414592,
+   "library_sha256": "7e2791097931382faf0abb2f8c6fd93e4eaaffc7def7b1eb5d1cfd467682e686",
+   "limit_bytes": 47244640256,
+   "live_backing_bytes_after_cleanup": 0,
+   "mode": "managed",
+   "paging": "CUDA managed global attachment; GPU operations unchanged",
+   "peak_backing_bytes": 2097152,
+   "performance_measured": false,
+   "source_sha256": "a1b9f17717d48bf4a6fbe52060140007a8af1109357969a144ef2d597358f507"
+  },
+  "cudnn_benchmark": false,
+  "cudnn_deterministic": false,
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3070",
+  "math_protocol": "cuda-fp32-backend-states-v4",
+  "order": "Linear",
+  "pytorch": "2.14.0+cu130",
+  "specdiff": {
+   "against_frozen": null,
+   "self_check": {
+    "controls": {
+     "CTL_POST_NEW": "not detected",
+     "CTL_PRE_OLD": "not detected"
+    },
+    "detail": "",
+    "not_weaker": true,
+    "obligations": {
+     "A1": "PROVED",
+     "A2": "PROVED",
+     "B1": "PROVED",
+     "B2": "PROVED"
+    },
+    "shared": [
+     "axis_input",
+     "axis_shape",
+     "cell_ok",
+     "count",
+     "depthwise_prefix",
+     "fma_post",
+     "fma_prefix",
+     "fma_value",
+     "ftz_post",
+     "ftz_prefix",
+     "ftz_value",
+     "geometry",
+     "ieee_geo",
+     "iv",
+     "kv",
+     "native_depthwise",
+     "ni",
+     "no",
+     "nw",
+     "och",
+     "operand_value",
+     "operands",
+     "ov",
+     "pad_weight",
+     "post",
+     "pre",
+     "product",
+     "single_post",
+     "single_value",
+     "task_geometry",
+     "task_post",
+     "terms",
+     "terms_prefix",
+     "uniform_precision_post",
+     "value"
+    ],
+    "verdict": "EQUIVALENT"
+   }
+  },
+  "stage_complete": true,
+  "tf32": {
+   "cuda.matmul.allow_tf32": false,
+   "cudnn.allow_tf32": false
+  },
+  "v2": [
+   {
+    "case": "unequal-axis-integers",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "nonzero-bias-when-forwarded",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "original-contraction-length-dyadic",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "original-constructor-small-spatial",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "empty-batch",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "unequal-axis-integers.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: both; tf32: equal; ieee: equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'fma.tf32-rna', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.tf32-rna', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "fma.tf32-rna",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.tf32-rna",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "nonzero-bias-when-forwarded.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: both; tf32: equal; ieee: equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'fma.tf32-rna', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.tf32-rna', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "fma.tf32-rna",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.tf32-rna",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "original-contraction-length-dyadic.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: both; tf32: equal; ieee: equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'fma.tf32-rna', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.tf32-rna', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "fma.tf32-rna",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.tf32-rna",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "original-constructor-small-spatial.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: both; tf32: equal; ieee: equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'fma.tf32-rna', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.tf32-rna', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "fma.tf32-rna",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.tf32-rna",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "empty-batch.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: both; tf32: equal; ieee: equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'fma.tf32-rna', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.tf32-rna', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "fma.tf32-rna",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.tf32-rna",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "unequal-axis-integers.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "nonzero-bias-when-forwarded.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "original-contraction-length-dyadic.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "original-constructor-small-spatial.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "empty-batch.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "unequal-axis-integers.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: both; tf32: equal; ieee: equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'fma.tf32-rna', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.tf32-rna', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "fma.tf32-rna",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.tf32-rna",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "nonzero-bias-when-forwarded.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: both; tf32: equal; ieee: equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'fma.tf32-rna', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.tf32-rna', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "fma.tf32-rna",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.tf32-rna",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "original-contraction-length-dyadic.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: both; tf32: equal; ieee: equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'fma.tf32-rna', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.tf32-rna', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "fma.tf32-rna",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.tf32-rna",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "original-constructor-small-spatial.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: both; tf32: equal; ieee: equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'fma.tf32-rna', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.tf32-rna', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "fma.tf32-rna",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.tf32-rna",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "empty-batch.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: both; tf32: equal; ieee: equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'fma.tf32-rna', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.tf32-rna', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "fma.tf32-rna",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.tf32-rna",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "all-negative-zero-products",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "minimum-forwarded-kernel-negative-zero",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "inf-read-with-zero-weight",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "nan-read-with-zero-weight",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "nan-input-propagation",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "subnormal-read-products",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': False, 'detail': 'output 0: 8 mismatching element(s); first at 0: got np.float32(0.0) want np.float32(1.1e-44)'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "output 0: 8 mismatching element(s); first at 0: got np.float32(0.0) want np.float32(1.1e-44)",
+      "graph": "ftz-add.ieee",
+      "matches": false
+     }
+    ]
+   },
+   {
+    "case": "zero-times-infinite-weights",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "padding-and-stride-holes-zero-times-inf",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "padded-infinite-first-tap",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "native-depthwise-multiplier-two-fused-cancellation",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: []",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "native-depthwise-multiplier-two-bias-association",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: []",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "native-depthwise-multiplier-two-negative-zero",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: []",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "native-depthwise-padded-infinite-first-tap",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: []",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "all-negative-zero-products.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: both; tf32: equal; ieee: equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'fma.tf32-rna', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.tf32-rna', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "fma.tf32-rna",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.tf32-rna",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "minimum-forwarded-kernel-negative-zero.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: neither; tf32: output 0: 8 mismatching element(s); first at 0: got np.float32(0.0) want np.float32(-0.0); ieee: output 0: 8 mismatching element(s); first at 0: got np.float32(0.0) want np.float32(-0.0); exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': False, 'detail': 'output 0: 8 mismatching element(s); first at 0: got np.float32(0.0) want np.float32(-0.0)'}, {'graph': 'single-product.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'fma.tf32-rna', 'matches': False, 'detail': 'output 0: 8 mismatching element(s); first at 0: got np.float32(0.0) want np.float32(-0.0)'}, {'graph': 'single-product.tf32-rna', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': False, 'detail': 'output 0: 8 mismatching element(s); first at 0: got np.float32(0.0) want np.float32(-0.0)'}, {'graph': 'ftz-add.tf32-rna', 'matches': False, 'detail': 'output 0: 8 mismatching element(s); first at 0: got np.float32(0.0) want np.float32(-0.0)'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "output 0: 8 mismatching element(s); first at 0: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "fma.ieee",
+      "matches": false
+     },
+     {
+      "detail": "equal",
+      "graph": "single-product.ieee",
+      "matches": true
+     },
+     {
+      "detail": "output 0: 8 mismatching element(s); first at 0: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "fma.tf32-rna",
+      "matches": false
+     },
+     {
+      "detail": "equal",
+      "graph": "single-product.tf32-rna",
+      "matches": true
+     },
+     {
+      "detail": "output 0: 8 mismatching element(s); first at 0: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "ftz-add.ieee",
+      "matches": false
+     },
+     {
+      "detail": "output 0: 8 mismatching element(s); first at 0: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "ftz-add.tf32-rna",
+      "matches": false
+     }
+    ]
+   },
+   {
+    "case": "inf-read-with-zero-weight.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: both; tf32: equal; ieee: equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'fma.tf32-rna', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.tf32-rna', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "fma.tf32-rna",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.tf32-rna",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "nan-read-with-zero-weight.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: both; tf32: equal; ieee: equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'fma.tf32-rna', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.tf32-rna', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "fma.tf32-rna",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.tf32-rna",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "nan-input-propagation.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: both; tf32: equal; ieee: equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'fma.tf32-rna', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.tf32-rna', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "fma.tf32-rna",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.tf32-rna",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "subnormal-read-products.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: tf32-rna; tf32: equal; ieee: output 0: 8 mismatching element(s); first at 0: got np.float32(1.1e-44) want np.float32(0.0); exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': False, 'detail': 'output 0: 8 mismatching element(s); first at 0: got np.float32(1.1e-44) want np.float32(0.0)'}, {'graph': 'fma.tf32-rna', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.tf32-rna', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "output 0: 8 mismatching element(s); first at 0: got np.float32(1.1e-44) want np.float32(0.0)",
+      "graph": "fma.ieee",
+      "matches": false
+     },
+     {
+      "detail": "equal",
+      "graph": "fma.tf32-rna",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.tf32-rna",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "zero-times-infinite-weights.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: both; tf32: equal; ieee: equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'fma.tf32-rna', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.tf32-rna', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "fma.tf32-rna",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.tf32-rna",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "padding-and-stride-holes-zero-times-inf.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: both; tf32: equal; ieee: equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'fma.tf32-rna', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.tf32-rna', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "fma.tf32-rna",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.tf32-rna",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "padded-infinite-first-tap.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: both; tf32: equal; ieee: equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'fma.tf32-rna', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.tf32-rna', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "fma.tf32-rna",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.tf32-rna",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "native-depthwise-multiplier-two-fused-cancellation.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: both; tf32: equal; ieee: equal; exact whole-output task graphs: []",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "native-depthwise-multiplier-two-bias-association.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: both; tf32: equal; ieee: equal; exact whole-output task graphs: []",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "native-depthwise-multiplier-two-negative-zero.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: both; tf32: equal; ieee: equal; exact whole-output task graphs: []",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "native-depthwise-padded-infinite-first-tap.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: both; tf32: equal; ieee: equal; exact whole-output task graphs: []",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "single-product-categories",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': False, 'detail': 'output 0: 2 mismatching element(s); first at 2: got np.float32(0.0) want np.float32(1e-45)'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "output 0: 2 mismatching element(s); first at 2: got np.float32(0.0) want np.float32(1e-45)",
+      "graph": "ftz-add.ieee",
+      "matches": false
+     }
+    ]
+   },
+   {
+    "case": "single-product-categories.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: neither; tf32: output 0: 5 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0); ieee: output 0: 1 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0); exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': False, 'detail': 'output 0: 1 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)'}, {'graph': 'single-product.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'fma.tf32-rna', 'matches': False, 'detail': 'output 0: 5 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)'}, {'graph': 'single-product.tf32-rna', 'matches': False, 'detail': 'output 0: 4 mismatching element(s); first at 2: got np.float32(0.0) want np.float32(1e-45)'}, {'graph': 'ftz-add.ieee', 'matches': False, 'detail': 'output 0: 3 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)'}, {'graph': 'ftz-add.tf32-rna', 'matches': False, 'detail': 'output 0: 5 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "output 0: 1 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "fma.ieee",
+      "matches": false
+     },
+     {
+      "detail": "equal",
+      "graph": "single-product.ieee",
+      "matches": true
+     },
+     {
+      "detail": "output 0: 5 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "fma.tf32-rna",
+      "matches": false
+     },
+     {
+      "detail": "output 0: 4 mismatching element(s); first at 2: got np.float32(0.0) want np.float32(1e-45)",
+      "graph": "single-product.tf32-rna",
+      "matches": false
+     },
+     {
+      "detail": "output 0: 3 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "ftz-add.ieee",
+      "matches": false
+     },
+     {
+      "detail": "output 0: 5 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "ftz-add.tf32-rna",
+      "matches": false
+     }
+    ]
+   },
+   {
+    "case": "single-product-scaled-subnormals",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "single-product-scaled-subnormals.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: neither; tf32: output 0: 5 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0); ieee: output 0: 1 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0); exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': False, 'detail': 'output 0: 1 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)'}, {'graph': 'single-product.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'fma.tf32-rna', 'matches': False, 'detail': 'output 0: 5 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)'}, {'graph': 'single-product.tf32-rna', 'matches': False, 'detail': 'output 0: 4 mismatching element(s); first at 2: got np.float32(0.0) want np.float32(1.7763568e-15)'}, {'graph': 'ftz-add.ieee', 'matches': False, 'detail': 'output 0: 1 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)'}, {'graph': 'ftz-add.tf32-rna', 'matches': False, 'detail': 'output 0: 5 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "output 0: 1 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "fma.ieee",
+      "matches": false
+     },
+     {
+      "detail": "equal",
+      "graph": "single-product.ieee",
+      "matches": true
+     },
+     {
+      "detail": "output 0: 5 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "fma.tf32-rna",
+      "matches": false
+     },
+     {
+      "detail": "output 0: 4 mismatching element(s); first at 2: got np.float32(0.0) want np.float32(1.7763568e-15)",
+      "graph": "single-product.tf32-rna",
+      "matches": false
+     },
+     {
+      "detail": "output 0: 1 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "ftz-add.ieee",
+      "matches": false
+     },
+     {
+      "detail": "output 0: 5 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "ftz-add.tf32-rna",
+      "matches": false
+     }
+    ]
+   },
+   {
+    "case": "single-product-underflow",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "output 0: 1 mismatching element(s); first at 3: got np.float32(0.0) want np.float32(-0.0); exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': False, 'detail': 'output 0: 1 mismatching element(s); first at 3: got np.float32(0.0) want np.float32(-0.0)'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "output 0: 1 mismatching element(s); first at 3: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "ftz-add.ieee",
+      "matches": false
+     }
+    ]
+   },
+   {
+    "case": "single-product-underflow.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: neither; tf32: output 0: 4 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0); ieee: output 0: 2 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0); exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': False, 'detail': 'output 0: 1 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)'}, {'graph': 'single-product.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'fma.tf32-rna', 'matches': False, 'detail': 'output 0: 4 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)'}, {'graph': 'single-product.tf32-rna', 'matches': False, 'detail': 'output 0: 2 mismatching element(s); first at 4: got np.float32(0.5004883) want np.float32(0.50024414)'}, {'graph': 'ftz-add.ieee', 'matches': False, 'detail': 'output 0: 2 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)'}, {'graph': 'ftz-add.tf32-rna', 'matches': False, 'detail': 'output 0: 4 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "output 0: 1 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "fma.ieee",
+      "matches": false
+     },
+     {
+      "detail": "equal",
+      "graph": "single-product.ieee",
+      "matches": true
+     },
+     {
+      "detail": "output 0: 4 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "fma.tf32-rna",
+      "matches": false
+     },
+     {
+      "detail": "output 0: 2 mismatching element(s); first at 4: got np.float32(0.5004883) want np.float32(0.50024414)",
+      "graph": "single-product.tf32-rna",
+      "matches": false
+     },
+     {
+      "detail": "output 0: 2 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "ftz-add.ieee",
+      "matches": false
+     },
+     {
+      "detail": "output 0: 4 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "ftz-add.tf32-rna",
+      "matches": false
+     }
+    ]
+   },
+   {
+    "case": "all-negative-zero-products.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "minimum-forwarded-kernel-negative-zero.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "inf-read-with-zero-weight.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "nan-read-with-zero-weight.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "nan-input-propagation.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "subnormal-read-products.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': False, 'detail': 'output 0: 8 mismatching element(s); first at 0: got np.float32(0.0) want np.float32(1.1e-44)'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "output 0: 8 mismatching element(s); first at 0: got np.float32(0.0) want np.float32(1.1e-44)",
+      "graph": "ftz-add.ieee",
+      "matches": false
+     }
+    ]
+   },
+   {
+    "case": "zero-times-infinite-weights.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "padding-and-stride-holes-zero-times-inf.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "padded-infinite-first-tap.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "native-depthwise-multiplier-two-fused-cancellation.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: []",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "native-depthwise-multiplier-two-bias-association.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: []",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "native-depthwise-multiplier-two-negative-zero.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: []",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "native-depthwise-padded-infinite-first-tap.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: []",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "all-negative-zero-products.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: both; tf32: equal; ieee: equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'fma.tf32-rna', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.tf32-rna', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "fma.tf32-rna",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.tf32-rna",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "minimum-forwarded-kernel-negative-zero.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: neither; tf32: output 0: 8 mismatching element(s); first at 0: got np.float32(0.0) want np.float32(-0.0); ieee: output 0: 8 mismatching element(s); first at 0: got np.float32(0.0) want np.float32(-0.0); exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': False, 'detail': 'output 0: 8 mismatching element(s); first at 0: got np.float32(0.0) want np.float32(-0.0)'}, {'graph': 'single-product.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'fma.tf32-rna', 'matches': False, 'detail': 'output 0: 8 mismatching element(s); first at 0: got np.float32(0.0) want np.float32(-0.0)'}, {'graph': 'single-product.tf32-rna', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': False, 'detail': 'output 0: 8 mismatching element(s); first at 0: got np.float32(0.0) want np.float32(-0.0)'}, {'graph': 'ftz-add.tf32-rna', 'matches': False, 'detail': 'output 0: 8 mismatching element(s); first at 0: got np.float32(0.0) want np.float32(-0.0)'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "output 0: 8 mismatching element(s); first at 0: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "fma.ieee",
+      "matches": false
+     },
+     {
+      "detail": "equal",
+      "graph": "single-product.ieee",
+      "matches": true
+     },
+     {
+      "detail": "output 0: 8 mismatching element(s); first at 0: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "fma.tf32-rna",
+      "matches": false
+     },
+     {
+      "detail": "equal",
+      "graph": "single-product.tf32-rna",
+      "matches": true
+     },
+     {
+      "detail": "output 0: 8 mismatching element(s); first at 0: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "ftz-add.ieee",
+      "matches": false
+     },
+     {
+      "detail": "output 0: 8 mismatching element(s); first at 0: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "ftz-add.tf32-rna",
+      "matches": false
+     }
+    ]
+   },
+   {
+    "case": "inf-read-with-zero-weight.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: both; tf32: equal; ieee: equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'fma.tf32-rna', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.tf32-rna', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "fma.tf32-rna",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.tf32-rna",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "nan-read-with-zero-weight.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: both; tf32: equal; ieee: equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'fma.tf32-rna', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.tf32-rna', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "fma.tf32-rna",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.tf32-rna",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "nan-input-propagation.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: both; tf32: equal; ieee: equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'fma.tf32-rna', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.tf32-rna', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "fma.tf32-rna",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.tf32-rna",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "subnormal-read-products.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: tf32-rna; tf32: equal; ieee: output 0: 8 mismatching element(s); first at 0: got np.float32(1.1e-44) want np.float32(0.0); exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': False, 'detail': 'output 0: 8 mismatching element(s); first at 0: got np.float32(1.1e-44) want np.float32(0.0)'}, {'graph': 'fma.tf32-rna', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.tf32-rna', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "output 0: 8 mismatching element(s); first at 0: got np.float32(1.1e-44) want np.float32(0.0)",
+      "graph": "fma.ieee",
+      "matches": false
+     },
+     {
+      "detail": "equal",
+      "graph": "fma.tf32-rna",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.tf32-rna",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "zero-times-infinite-weights.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: both; tf32: equal; ieee: equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'fma.tf32-rna', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.tf32-rna', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "fma.tf32-rna",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.tf32-rna",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "padding-and-stride-holes-zero-times-inf.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: both; tf32: equal; ieee: equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'fma.tf32-rna', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.tf32-rna', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "fma.tf32-rna",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.tf32-rna",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "padded-infinite-first-tap.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: both; tf32: equal; ieee: equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'fma.tf32-rna', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.tf32-rna', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "fma.tf32-rna",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.tf32-rna",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "native-depthwise-multiplier-two-fused-cancellation.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: both; tf32: equal; ieee: equal; exact whole-output task graphs: []",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "native-depthwise-multiplier-two-bias-association.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: both; tf32: equal; ieee: equal; exact whole-output task graphs: []",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "native-depthwise-multiplier-two-negative-zero.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: both; tf32: equal; ieee: equal; exact whole-output task graphs: []",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "native-depthwise-padded-infinite-first-tap.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: both; tf32: equal; ieee: equal; exact whole-output task graphs: []",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "single-product-categories.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': False, 'detail': 'output 0: 2 mismatching element(s); first at 2: got np.float32(0.0) want np.float32(1e-45)'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "output 0: 2 mismatching element(s); first at 2: got np.float32(0.0) want np.float32(1e-45)",
+      "graph": "ftz-add.ieee",
+      "matches": false
+     }
+    ]
+   },
+   {
+    "case": "single-product-categories.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: neither; tf32: output 0: 5 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0); ieee: output 0: 1 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0); exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': False, 'detail': 'output 0: 1 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)'}, {'graph': 'single-product.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'fma.tf32-rna', 'matches': False, 'detail': 'output 0: 5 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)'}, {'graph': 'single-product.tf32-rna', 'matches': False, 'detail': 'output 0: 4 mismatching element(s); first at 2: got np.float32(0.0) want np.float32(1e-45)'}, {'graph': 'ftz-add.ieee', 'matches': False, 'detail': 'output 0: 3 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)'}, {'graph': 'ftz-add.tf32-rna', 'matches': False, 'detail': 'output 0: 5 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "output 0: 1 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "fma.ieee",
+      "matches": false
+     },
+     {
+      "detail": "equal",
+      "graph": "single-product.ieee",
+      "matches": true
+     },
+     {
+      "detail": "output 0: 5 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "fma.tf32-rna",
+      "matches": false
+     },
+     {
+      "detail": "output 0: 4 mismatching element(s); first at 2: got np.float32(0.0) want np.float32(1e-45)",
+      "graph": "single-product.tf32-rna",
+      "matches": false
+     },
+     {
+      "detail": "output 0: 3 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "ftz-add.ieee",
+      "matches": false
+     },
+     {
+      "detail": "output 0: 5 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "ftz-add.tf32-rna",
+      "matches": false
+     }
+    ]
+   },
+   {
+    "case": "single-product-scaled-subnormals.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "detail": "equal; exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': True, 'detail': 'equal'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "equal",
+      "graph": "ftz-add.ieee",
+      "matches": true
+     }
+    ]
+   },
+   {
+    "case": "single-product-scaled-subnormals.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: neither; tf32: output 0: 5 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0); ieee: output 0: 1 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0); exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': False, 'detail': 'output 0: 1 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)'}, {'graph': 'single-product.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'fma.tf32-rna', 'matches': False, 'detail': 'output 0: 5 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)'}, {'graph': 'single-product.tf32-rna', 'matches': False, 'detail': 'output 0: 4 mismatching element(s); first at 2: got np.float32(0.0) want np.float32(1.7763568e-15)'}, {'graph': 'ftz-add.ieee', 'matches': False, 'detail': 'output 0: 1 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)'}, {'graph': 'ftz-add.tf32-rna', 'matches': False, 'detail': 'output 0: 5 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "output 0: 1 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "fma.ieee",
+      "matches": false
+     },
+     {
+      "detail": "equal",
+      "graph": "single-product.ieee",
+      "matches": true
+     },
+     {
+      "detail": "output 0: 5 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "fma.tf32-rna",
+      "matches": false
+     },
+     {
+      "detail": "output 0: 4 mismatching element(s); first at 2: got np.float32(0.0) want np.float32(1.7763568e-15)",
+      "graph": "single-product.tf32-rna",
+      "matches": false
+     },
+     {
+      "detail": "output 0: 1 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "ftz-add.ieee",
+      "matches": false
+     },
+     {
+      "detail": "output 0: 5 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "ftz-add.tf32-rna",
+      "matches": false
+     }
+    ]
+   },
+   {
+    "case": "single-product-underflow.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "detail": "output 0: 1 mismatching element(s); first at 3: got np.float32(0.0) want np.float32(-0.0); exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'ftz-add.ieee', 'matches': False, 'detail': 'output 0: 1 mismatching element(s); first at 3: got np.float32(0.0) want np.float32(-0.0)'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "equal",
+      "graph": "fma.ieee",
+      "matches": true
+     },
+     {
+      "detail": "output 0: 1 mismatching element(s); first at 3: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "ftz-add.ieee",
+      "matches": false
+     }
+    ]
+   },
+   {
+    "case": "single-product-underflow.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "detail": "uniform precision graph membership: neither; tf32: output 0: 4 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0); ieee: output 0: 2 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0); exact whole-output task graphs: [{'graph': 'fma.ieee', 'matches': False, 'detail': 'output 0: 1 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)'}, {'graph': 'single-product.ieee', 'matches': True, 'detail': 'equal'}, {'graph': 'fma.tf32-rna', 'matches': False, 'detail': 'output 0: 4 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)'}, {'graph': 'single-product.tf32-rna', 'matches': False, 'detail': 'output 0: 2 mismatching element(s); first at 4: got np.float32(0.5004883) want np.float32(0.50024414)'}, {'graph': 'ftz-add.ieee', 'matches': False, 'detail': 'output 0: 2 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)'}, {'graph': 'ftz-add.tf32-rna', 'matches': False, 'detail': 'output 0: 4 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)'}]",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": [
+     {
+      "detail": "output 0: 1 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "fma.ieee",
+      "matches": false
+     },
+     {
+      "detail": "equal",
+      "graph": "single-product.ieee",
+      "matches": true
+     },
+     {
+      "detail": "output 0: 4 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "fma.tf32-rna",
+      "matches": false
+     },
+     {
+      "detail": "output 0: 2 mismatching element(s); first at 4: got np.float32(0.5004883) want np.float32(0.50024414)",
+      "graph": "single-product.tf32-rna",
+      "matches": false
+     },
+     {
+      "detail": "output 0: 2 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "ftz-add.ieee",
+      "matches": false
+     },
+     {
+      "detail": "output 0: 4 mismatching element(s); first at 1: got np.float32(0.0) want np.float32(-0.0)",
+      "graph": "ftz-add.tf32-rna",
+      "matches": false
+     }
+    ]
+   }
+  ],
+  "v2b64": {
+   "cases": [
+    {
+     "case": "unequal-axis-integers",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2a"
+    },
+    {
+     "case": "nonzero-bias-when-forwarded",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2a"
+    },
+    {
+     "case": "original-contraction-length-dyadic",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2a"
+    },
+    {
+     "case": "original-constructor-small-spatial",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2a"
+    },
+    {
+     "case": "empty-batch",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2a"
+    },
+    {
+     "case": "unequal-axis-integers.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2a"
+    },
+    {
+     "case": "nonzero-bias-when-forwarded.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2a"
+    },
+    {
+     "case": "original-contraction-length-dyadic.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2a"
+    },
+    {
+     "case": "original-constructor-small-spatial.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2a"
+    },
+    {
+     "case": "empty-batch.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2a"
+    },
+    {
+     "case": "unequal-axis-integers.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2a"
+    },
+    {
+     "case": "nonzero-bias-when-forwarded.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2a"
+    },
+    {
+     "case": "original-contraction-length-dyadic.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2a"
+    },
+    {
+     "case": "original-constructor-small-spatial.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2a"
+    },
+    {
+     "case": "empty-batch.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2a"
+    },
+    {
+     "case": "unequal-axis-integers.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2a"
+    },
+    {
+     "case": "nonzero-bias-when-forwarded.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2a"
+    },
+    {
+     "case": "original-contraction-length-dyadic.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2a"
+    },
+    {
+     "case": "original-constructor-small-spatial.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2a"
+    },
+    {
+     "case": "empty-batch.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2a"
+    },
+    {
+     "case": "all-negative-zero-products",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "minimum-forwarded-kernel-negative-zero",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "inf-read-with-zero-weight",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "nan-read-with-zero-weight",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "nan-input-propagation",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "subnormal-read-products",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "zero-times-infinite-weights",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "padding-and-stride-holes-zero-times-inf",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "padded-infinite-first-tap",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "native-depthwise-multiplier-two-fused-cancellation",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "native-depthwise-multiplier-two-bias-association",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "native-depthwise-multiplier-two-negative-zero",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "native-depthwise-padded-infinite-first-tap",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "all-negative-zero-products.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "minimum-forwarded-kernel-negative-zero.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "inf-read-with-zero-weight.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "nan-read-with-zero-weight.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "nan-input-propagation.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "subnormal-read-products.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "zero-times-infinite-weights.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "padding-and-stride-holes-zero-times-inf.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "padded-infinite-first-tap.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "native-depthwise-multiplier-two-fused-cancellation.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "native-depthwise-multiplier-two-bias-association.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "native-depthwise-multiplier-two-negative-zero.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "native-depthwise-padded-infinite-first-tap.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "single-product-categories",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "single-product-categories.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "single-product-scaled-subnormals",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "single-product-scaled-subnormals.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "single-product-underflow",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "single-product-underflow.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "all-negative-zero-products.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "minimum-forwarded-kernel-negative-zero.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "inf-read-with-zero-weight.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "nan-read-with-zero-weight.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "nan-input-propagation.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "subnormal-read-products.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "zero-times-infinite-weights.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "padding-and-stride-holes-zero-times-inf.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "padded-infinite-first-tap.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "native-depthwise-multiplier-two-fused-cancellation.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "native-depthwise-multiplier-two-bias-association.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "native-depthwise-multiplier-two-negative-zero.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "native-depthwise-padded-infinite-first-tap.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "all-negative-zero-products.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "minimum-forwarded-kernel-negative-zero.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "inf-read-with-zero-weight.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "nan-read-with-zero-weight.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "nan-input-propagation.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "subnormal-read-products.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "zero-times-infinite-weights.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "padding-and-stride-holes-zero-times-inf.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "padded-infinite-first-tap.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "native-depthwise-multiplier-two-fused-cancellation.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "native-depthwise-multiplier-two-bias-association.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "native-depthwise-multiplier-two-negative-zero.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "native-depthwise-padded-infinite-first-tap.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "single-product-categories.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "single-product-categories.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "single-product-scaled-subnormals.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "single-product-scaled-subnormals.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "single-product-underflow.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "single-product-underflow.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "original-contraction-dyadic",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2b"
+    },
+    {
+     "case": "original-contraction-dyadic.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2b"
+    },
+    {
+     "case": "original-contraction-dyadic.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2b"
+    },
+    {
+     "case": "original-contraction-dyadic.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "v2b"
+    },
+    {
+     "case": "unequal-axis-integers",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "nonzero-bias-when-forwarded",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "original-contraction-length-dyadic",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "original-constructor-small-spatial",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "empty-batch",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "unequal-axis-integers.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "nonzero-bias-when-forwarded.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "original-contraction-length-dyadic.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "original-constructor-small-spatial.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "empty-batch.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "unequal-axis-integers.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "nonzero-bias-when-forwarded.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "original-contraction-length-dyadic.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "original-constructor-small-spatial.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "empty-batch.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "unequal-axis-integers.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "nonzero-bias-when-forwarded.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "original-contraction-length-dyadic.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "original-constructor-small-spatial.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "empty-batch.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "all-negative-zero-products",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "minimum-forwarded-kernel-negative-zero",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "inf-read-with-zero-weight",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "nan-read-with-zero-weight",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "nan-input-propagation",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "subnormal-read-products",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "zero-times-infinite-weights",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "padding-and-stride-holes-zero-times-inf",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "padded-infinite-first-tap",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "native-depthwise-multiplier-two-fused-cancellation",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "native-depthwise-multiplier-two-bias-association",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "native-depthwise-multiplier-two-negative-zero",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "native-depthwise-padded-infinite-first-tap",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "all-negative-zero-products.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "minimum-forwarded-kernel-negative-zero.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "inf-read-with-zero-weight.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "nan-read-with-zero-weight.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "nan-input-propagation.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "subnormal-read-products.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "zero-times-infinite-weights.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "padding-and-stride-holes-zero-times-inf.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "padded-infinite-first-tap.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "native-depthwise-multiplier-two-fused-cancellation.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "native-depthwise-multiplier-two-bias-association.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "native-depthwise-multiplier-two-negative-zero.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "native-depthwise-padded-infinite-first-tap.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "single-product-categories",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "single-product-categories.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "single-product-scaled-subnormals",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "single-product-scaled-subnormals.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "single-product-underflow",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "single-product-underflow.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "all-negative-zero-products.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "minimum-forwarded-kernel-negative-zero.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "inf-read-with-zero-weight.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "nan-read-with-zero-weight.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "nan-input-propagation.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "subnormal-read-products.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "zero-times-infinite-weights.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "padding-and-stride-holes-zero-times-inf.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "padded-infinite-first-tap.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "native-depthwise-multiplier-two-fused-cancellation.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "native-depthwise-multiplier-two-bias-association.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "native-depthwise-multiplier-two-negative-zero.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "native-depthwise-padded-infinite-first-tap.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "all-negative-zero-products.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "minimum-forwarded-kernel-negative-zero.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "inf-read-with-zero-weight.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "nan-read-with-zero-weight.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "nan-input-propagation.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "subnormal-read-products.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "zero-times-infinite-weights.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "padding-and-stride-holes-zero-times-inf.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "padded-infinite-first-tap.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "native-depthwise-multiplier-two-fused-cancellation.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "native-depthwise-multiplier-two-bias-association.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "native-depthwise-multiplier-two-negative-zero.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "native-depthwise-padded-infinite-first-tap.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "single-product-categories.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "single-product-categories.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "single-product-scaled-subnormals.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "single-product-scaled-subnormals.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "single-product-underflow.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "single-product-underflow.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "group-isolation",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "tile-tail-spatial",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "unequal-axis-integers.cudnn-deterministic.cudnn-tf32",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "nonzero-bias-when-forwarded.cudnn-deterministic.cudnn-tf32",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "original-contraction-length-dyadic.cudnn-deterministic.cudnn-tf32",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "original-constructor-small-spatial.cudnn-deterministic.cudnn-tf32",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "empty-batch.cudnn-deterministic.cudnn-tf32",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "all-negative-zero-products.cudnn-deterministic.cudnn-tf32",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "minimum-forwarded-kernel-negative-zero.cudnn-deterministic.cudnn-tf32",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "inf-read-with-zero-weight.cudnn-deterministic.cudnn-tf32",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "nan-read-with-zero-weight.cudnn-deterministic.cudnn-tf32",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "nan-input-propagation.cudnn-deterministic.cudnn-tf32",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "subnormal-read-products.cudnn-deterministic.cudnn-tf32",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "zero-times-infinite-weights.cudnn-deterministic.cudnn-tf32",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "padding-and-stride-holes-zero-times-inf.cudnn-deterministic.cudnn-tf32",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "padded-infinite-first-tap.cudnn-deterministic.cudnn-tf32",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "native-depthwise-multiplier-two-fused-cancellation.cudnn-deterministic.cudnn-tf32",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "native-depthwise-multiplier-two-bias-association.cudnn-deterministic.cudnn-tf32",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "native-depthwise-multiplier-two-negative-zero.cudnn-deterministic.cudnn-tf32",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "native-depthwise-padded-infinite-first-tap.cudnn-deterministic.cudnn-tf32",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "single-product-categories.cudnn-deterministic.cudnn-tf32",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "single-product-scaled-subnormals.cudnn-deterministic.cudnn-tf32",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "single-product-underflow.cudnn-deterministic.cudnn-tf32",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "group-isolation.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "tile-tail-spatial.cudnn-tf32",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "group-isolation.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "tile-tail-spatial.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "group-isolation.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "tile-tail-spatial.cudnn-tf32.cudnn-deterministic",
+     "cudnn_deterministic": true,
+     "cudnn_tf32": true,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA double explicit +0 contraction seed and bias after contraction",
+     "result": "PASS",
+     "suite": "stress"
+    }
+   ],
+   "exp": "fdlibm float64 ports (e_exp, e_log, s_log1p, s_expm1, s_tanh, s_erf) in harness/kbv/v2b64.py",
+   "not_applicable": [],
+   "oracle": "CUDA float64 oracles recorded per case; TF32 permission cases compose the selected TF32 operand formula",
+   "result": "PASS",
+   "tol": [
+    1e-09,
+    0.0
+   ]
+  },
+  "v2b_tol": null,
+  "v3": [
+   {
+    "case": "unequal-axis-integers",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 5,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "nonzero-bias-when-forwarded",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "original-contraction-length-dyadic",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "original-constructor-small-spatial",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "empty-batch",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 0,
+    "rejected": [],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "unequal-axis-integers.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 5,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "nonzero-bias-when-forwarded.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "original-contraction-length-dyadic.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "original-constructor-small-spatial.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "empty-batch.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 0,
+    "rejected": [],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "unequal-axis-integers.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 5,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "nonzero-bias-when-forwarded.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "original-contraction-length-dyadic.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "original-constructor-small-spatial.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "empty-batch.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 0,
+    "rejected": [],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "unequal-axis-integers.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 5,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "nonzero-bias-when-forwarded.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "original-contraction-length-dyadic.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "original-constructor-small-spatial.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "empty-batch.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 0,
+    "rejected": [],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "all-negative-zero-products",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 2,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "minimum-forwarded-kernel-negative-zero",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 2,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "inf-read-with-zero-weight",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 1,
+    "rejected": [
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "nan-read-with-zero-weight",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 1,
+    "rejected": [
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "nan-input-propagation",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 1,
+    "rejected": [
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "subnormal-read-products",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 3,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "zero-times-infinite-weights",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 1,
+    "rejected": [
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "padding-and-stride-holes-zero-times-inf",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 1,
+    "rejected": [
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "padded-infinite-first-tap",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 5,
+    "rejected": [
+     "flip-lowest-bit",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "native-depthwise-multiplier-two-fused-cancellation",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 3,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "native-depthwise-multiplier-two-bias-association",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 2,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "native-depthwise-multiplier-two-negative-zero",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 2,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "native-depthwise-padded-infinite-first-tap",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "all-negative-zero-products.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 2,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "minimum-forwarded-kernel-negative-zero.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 2,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "inf-read-with-zero-weight.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 1,
+    "rejected": [
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "nan-read-with-zero-weight.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 1,
+    "rejected": [
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "nan-input-propagation.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 1,
+    "rejected": [
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "subnormal-read-products.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 2,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "zero-times-infinite-weights.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 1,
+    "rejected": [
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "padding-and-stride-holes-zero-times-inf.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 1,
+    "rejected": [
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "padded-infinite-first-tap.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 5,
+    "rejected": [
+     "flip-lowest-bit",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "native-depthwise-multiplier-two-fused-cancellation.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 3,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "native-depthwise-multiplier-two-bias-association.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 2,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "native-depthwise-multiplier-two-negative-zero.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 2,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "native-depthwise-padded-infinite-first-tap.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "single-product-categories",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "single-product-categories.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "single-product-scaled-subnormals",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "single-product-scaled-subnormals.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "single-product-underflow",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "single-product-underflow.cudnn-tf32",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "all-negative-zero-products.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 2,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "minimum-forwarded-kernel-negative-zero.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 2,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "inf-read-with-zero-weight.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 1,
+    "rejected": [
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "nan-read-with-zero-weight.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 1,
+    "rejected": [
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "nan-input-propagation.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 1,
+    "rejected": [
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "subnormal-read-products.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 3,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "zero-times-infinite-weights.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 1,
+    "rejected": [
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "padding-and-stride-holes-zero-times-inf.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 1,
+    "rejected": [
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "padded-infinite-first-tap.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 5,
+    "rejected": [
+     "flip-lowest-bit",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "native-depthwise-multiplier-two-fused-cancellation.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 3,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "native-depthwise-multiplier-two-bias-association.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 2,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "native-depthwise-multiplier-two-negative-zero.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 2,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "native-depthwise-padded-infinite-first-tap.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "all-negative-zero-products.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 2,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "minimum-forwarded-kernel-negative-zero.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 2,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "inf-read-with-zero-weight.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 1,
+    "rejected": [
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "nan-read-with-zero-weight.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 1,
+    "rejected": [
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "nan-input-propagation.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 1,
+    "rejected": [
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "subnormal-read-products.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 2,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "zero-times-infinite-weights.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 1,
+    "rejected": [
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "padding-and-stride-holes-zero-times-inf.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 1,
+    "rejected": [
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "padded-infinite-first-tap.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 5,
+    "rejected": [
+     "flip-lowest-bit",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "native-depthwise-multiplier-two-fused-cancellation.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 3,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "native-depthwise-multiplier-two-bias-association.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 2,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "native-depthwise-multiplier-two-negative-zero.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 2,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "native-depthwise-padded-infinite-first-tap.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "single-product-categories.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "single-product-categories.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "single-product-scaled-subnormals.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "single-product-scaled-subnormals.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "single-product-underflow.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "single-product-underflow.cudnn-tf32.cudnn-deterministic",
+    "cudnn_deterministic": true,
+    "cudnn_tf32": true,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   }
+  ]
+ },
+ "entry": "L1-054-conv-standard-3d-square-input-square-kernel",
+ "generated_by": "kbv 0.1.0",
+ "result": "PASS",
+ "sources": {
+  "TCB.toml": "221dac6752eb077646bd5c92773a94922583eff3de5465b5af50e8cd82af07bd",
+  "adapter.py": "20496a4b3856aa7b53d3c015bddf84998572e7df3342ac8dd599fa5660ede861",
+  "kbv.toml": "071dc427a12ab918633a8e10041e4e56fce12c4f10d9284eb157da82bde7b1e4",
+  "lib/kbv_conv/src/lib.rs": "9d9def6374344bf96c5eba97d454583fac32f04070acee58b7a47e34dc39ba40",
+  "lib/kbv_idx/src/lib.rs": "3e2861d3f78fe3f796bbc641bb5cbd6b0d3095f3fb7703ecafed1e44181ad2d0",
+  "lib/kbv_moments/src/lib.rs": "c9451de309efa9092f654f8b65573ed98de492846e6880878157f2de2f228a3d",
+  "lib/kbv_moments_gpu/src/lib.rs": "50b1d81e2cf7be074bff9ea3c68aa32fd85aba83fd5a7ee408d3d25a511a994c",
+  "lib/kbv_orders/src/lib.rs": "c2f3aff29588cbf632b3a85a5252d6773479d549bc601b203f06e849b16cc8b9",
+  "lib/kbv_plans/src/lib.rs": "50e6f0d441979d5c6de0a2327771eb19538118d8818d23476955db531823208b",
+  "lib/kbv_pool/src/lib.rs": "2657409022f83c590ce1d5651f0d0868d4310cd62e4c186279795f5fa5ff40f9",
+  "lib/kbv_skeleton/src/lib.rs": "963d134dc71848fd4f9ecbe1d3ae1d0600f622c0081e5ea54646db33e5609b36",
+  "provenance/reference.py": "98b074edf89802ed79b9b99c37d94eb1d781ab46037614390046ebf92a1f2f0d",
+  "semantics.md": "4b3f0a9072924aa3f0125baf35170847fe342650b3ecf464abd02ad2a65c9371",
+  "spec/ref_exec.rs": "ae15009dab3aef2edcda02d4a6f02f0248ae7e6ccec3d7740f6bf2c08f7c5ce2",
+  "spec/spec.rs": "6faabd40ead67e31adeae1251ad4b153339bf9e0ec3d97a2724ece130ea232be"
+ },
+ "stage": "spec_check",
+ "tcb_version": "0.15-kfloat-reproducible-toolchain",
+ "toolchain": {
+  "rustc": "1.99.1-x86_64-unknown-linux-gnu",
+  "verus": "0.2026.10.18.7d82994"
+ }
+}

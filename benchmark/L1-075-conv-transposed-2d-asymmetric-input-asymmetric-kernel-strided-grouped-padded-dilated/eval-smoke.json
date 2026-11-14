@@ -1,0 +1,262 @@
+{
+  "valid_inputs": [
+    {
+      "id": "singleton",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          true,
+          false
+        ]
+      ]
+    }
+  ],
+  "invalid_inputs": [
+    {
+      "id": "singleton-weight-size",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [
+          {
+            "f32_bits": 1077936128
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          true,
+          false
+        ]
+      ]
+    }
+  ],
+  "legitimate_pairs": [
+    {
+      "id": "singleton",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          true,
+          false
+        ],
+        [
+          {
+            "f32_bits": 1086324736
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ],
+      "origin": "independent exact singleton products, bias addition, asymmetric scatter and stride-hole controls"
+    }
+  ],
+  "invalid_pairs": [
+    {
+      "id": "singleton-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          true,
+          false
+        ],
+        [
+          {
+            "f32_bits": 1099431936
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ],
+      "origin": "changed output violates independent exact control"
+    }
+  ],
+  "gpu_cases": [
+    {
+      "id": "singleton",
+      "scalars": {
+        "n": 1,
+        "ic": 1,
+        "oc": 1,
+        "groups": 1,
+        "i0": 1,
+        "i1": 1,
+        "i2": 1,
+        "k0": 1,
+        "k1": 1,
+        "k2": 1,
+        "s0": 1,
+        "s1": 1,
+        "s2": 1,
+        "p0": 0,
+        "p1": 0,
+        "p2": 0,
+        "d0": 1,
+        "d1": 1,
+        "d2": 1,
+        "op0": 0,
+        "op1": 0,
+        "op2": 0,
+        "o0": 1,
+        "o1": 1,
+        "o2": 1,
+        "has_bias": 0
+      },
+      "inputs": {
+        "x": [
+          1073741824
+        ],
+        "w": [
+          1077936128
+        ],
+        "bias": []
+      },
+      "expected": {
+        "y": [
+          1086324736
+        ]
+      }
+    }
+  ]
+}

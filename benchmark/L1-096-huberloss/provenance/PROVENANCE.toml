@@ -1,0 +1,8 @@
+# Written by `kbv import`. The reference program is a verbatim copy (MIT, see THIRD_PARTY_NOTICES.md).
+repo = "https://github.com/ScalingIntelligence/KernelBench"
+commit = "423217d9fda91e0c2d67e4a43bf62f96f6d104f1"
+path = "KernelBench/level1/96_HuberLoss.py"
+git_blob_sha1 = "5e60d5df3b1110fb0c53466b0298b672b0c01b39"
+sha256 = "51a7c78a527206ba8da2b24cbbfd3c8a043146a9d690d4304c5e95a199425747"
+license = "MIT"
+retrieved = "2026-10-15"

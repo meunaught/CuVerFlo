@@ -1,0 +1,93 @@
+{
+  "invalid_inputs": [
+    {
+      "arguments": [
+        [
+          {
+            "f32_bits": 2147483648
+          }
+        ],
+        1,
+        2,
+        1
+      ],
+      "id": "000-minus-zero-column-shape"
+    }
+  ],
+  "invalid_pairs": [
+    {
+      "arguments": [
+        [
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 2147483648
+          }
+        ],
+        1,
+        2,
+        1,
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ],
+      "id": "000-minus-zero-column-cell-0-3f800000",
+      "origin": "independent reference predicate rejects changed output"
+    }
+  ],
+  "legitimate_pairs": [
+    {
+      "arguments": [
+        [
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 2147483648
+          }
+        ],
+        1,
+        2,
+        1,
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ],
+      "id": "000-minus-zero-column",
+      "origin": "verified CPU reference replay"
+    }
+  ],
+  "valid_inputs": [
+    {
+      "arguments": [
+        [
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 2147483648
+          }
+        ],
+        1,
+        2,
+        1
+      ],
+      "id": "000-minus-zero-column"
+    }
+  ]
+}

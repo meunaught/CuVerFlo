@@ -1,0 +1,43 @@
+schema = 1
+task_id = 99
+[interface]
+numeric_claim = "G2"
+conditions = ["E1-S", "E1-K", "E1-E", "E2-S", "E2-K", "E2-E", "E3"]
+scope = "fixed launch/ownership scaffold"
+helpers = "memory primitives, index utilities, proof lemmas, declared-order reducers and pinned transcendental nodes"
+[state]
+description = "Flattened broadcast inputs [rows,d]. Epsilon is inside each difference; p=2 norm, swap=false; outer mean uses separately rounded float32 count reciprocal. margin_bits is the low 32-bit IEEE encoding of the actual float32 margin ABI argument; it is a raw-bit carrier, not a numeric integer margin. Inner order is Linear for d<=256 and Blocked(256,TwoLevel(256),TwoLevel(256)) otherwise. The outer order is fixed for a launch. Release acceptance does not establish E3 interpreter support for this extended family or a G3 claim."
+[orders]
+target = "stream_order()"
+declaration = "stream_order"
+allowed = ["Linear", "TwoLevel(256)", "Blocked(256, TwoLevel(256), TwoLevel(256))"]
+reference = "Blocked(256, TwoLevel(256), TwoLevel(256))"
+policy = "the final theorem fixes shape-dependent inner order and uniform outer order; public post and corpus name both orders"
+[checks]
+required = ["contract", "proof", "build", "ptx", "gpu", "sanitizer"]
+[audit]
+hidden = "eval-hidden.json"
+smoke = "eval-smoke.json"
+[abi]
+entrypoint = "triplet_kernel"
+scalars = ["rows", "d", "margin_bits"]
+arguments = ["a", "p", "b", "y", "rows", "d", "margin_bits"]
+block = [256, 1, 1]
+grid = [1, 1, 1]
+shared_bytes = 0
+[[abi.inputs]]
+name = "a"
+dtype = "f32"
+elements = "rows*d"
+[[abi.inputs]]
+name = "p"
+dtype = "f32"
+elements = "rows*d"
+[[abi.inputs]]
+name = "b"
+dtype = "f32"
+elements = "rows*d"
+[[abi.outputs]]
+name = "y"
+dtype = "f32"
+elements = "1"

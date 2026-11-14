@@ -1,0 +1,6 @@
+{
+  "allowNonWorkspaceAccess": false,
+  "permissions": {
+    "deny": ["read_url(*)", "execute_url(*)", "mcp(*)"]
+  }
+}

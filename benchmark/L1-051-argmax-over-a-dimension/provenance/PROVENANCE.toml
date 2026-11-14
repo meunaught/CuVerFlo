@@ -1,0 +1,8 @@
+# Written by `kbv import`. The reference program is a verbatim copy (MIT, see THIRD_PARTY_NOTICES.md).
+repo = "https://github.com/ScalingIntelligence/KernelBench"
+commit = "423217d9fda91e0c2d67e4a43bf62f96f6d104f1"
+path = "KernelBench/level1/51_Argmax_over_a_dimension.py"
+git_blob_sha1 = "11859e43d0a0ba1ce67602e3780cacc61829d5f5"
+sha256 = "d6a2057c4c95a9737985b2b8ffda23595f812557c26a2263fec8edd594c61fbe"
+license = "MIT"
+retrieved = "2026-10-13"

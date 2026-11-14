@@ -1,0 +1,39 @@
+schema = 1
+task_id = 6
+[interface]
+numeric_claim = "G2"
+conditions = ["E1-S", "E1-K", "E1-E", "E2-S", "E2-K", "E2-E", "E3"]
+scope = "fixed launch/ownership scaffold"
+helpers = "memory primitives, index utilities, proof lemmas and declared-order reducers"
+[state]
+description = "Stateless; A[m,k], B[k,n], output [m,n], batch=1. K=1 follows the owner-resolved scalar/shape CUDA rule."
+[orders]
+target = "sorder()"
+declaration = "sorder"
+allowed = ["Linear", "TwoLevel(256)", "Blocked(256, Linear, Linear)"]
+reference = "Blocked(256, Linear, Linear)"
+policy = "one uniform order per launch, named by the final theorem; direct K=1 cells follow the shape-specific product rule"
+[checks]
+required = ["contract", "proof", "build", "ptx", "gpu", "sanitizer"]
+[audit]
+hidden = "eval-hidden.json"
+smoke = "eval-smoke.json"
+[abi]
+entrypoint = "matmul_kernel"
+scalars = ["batch", "m", "k", "n"]
+arguments = ["a", "b", "y", "batch", "m", "k", "n"]
+block = [256, 1, 1]
+grid = ["max(1,(batch*m*n+255)//256)", 1, 1]
+shared_bytes = 0
+[[abi.inputs]]
+name = "a"
+dtype = "f32"
+elements = "batch*m*k"
+[[abi.inputs]]
+name = "b"
+dtype = "f32"
+elements = "batch*k*n"
+[[abi.outputs]]
+name = "y"
+dtype = "f32"
+elements = "batch*m*n"

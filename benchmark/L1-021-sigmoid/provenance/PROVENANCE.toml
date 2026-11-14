@@ -1,0 +1,8 @@
+# Written by `kbv import`. The reference program is a verbatim copy (MIT, see THIRD_PARTY_NOTICES.md).
+repo = "https://github.com/ScalingIntelligence/KernelBench"
+commit = "423217d9fda91e0c2d67e4a43bf62f96f6d104f1"
+path = "KernelBench/level1/21_Sigmoid.py"
+git_blob_sha1 = "2da3a601881c5893bfd7b7c876cee1a378ff37f3"
+sha256 = "8f3ae78284ddd70b5c2fff66e066e967780245dee262fbf8cd2432498833796a"
+license = "MIT"
+retrieved = "2026-10-15"

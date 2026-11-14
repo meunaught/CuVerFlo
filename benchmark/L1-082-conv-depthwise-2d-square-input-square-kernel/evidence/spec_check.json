@@ -1,0 +1,1596 @@
+{
+ "date": "2026-11-08",
+ "details": {
+  "claim": "G2",
+  "cuda_memory": {
+   "capabilities": {
+    "concurrent_managed_access": true,
+    "managed_memory": true
+   },
+   "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+   "cublas_workspaces_released_after_execution": true,
+   "cuda_allocator_error": 0,
+   "cuda_runtime_sha256": "96c42e418cec19054186b9429c321603cc190bf26a18104e19408117a2a817b0",
+   "device_capacity_bytes": 8219328512,
+   "host_reserve_bytes": 4294967296,
+   "initial_host_available_bytes": 55261839360,
+   "library_sha256": "f71c2530b02b203de92e47dbeb44dae5cc8aba6c153ff44884dd7b91e4ba07d8",
+   "limit_bytes": 47244640256,
+   "live_backing_bytes_after_cleanup": 0,
+   "mode": "managed",
+   "paging": "CUDA managed global attachment; GPU operations unchanged",
+   "peak_backing_bytes": 23068672,
+   "performance_measured": false,
+   "source_sha256": "a1b9f17717d48bf4a6fbe52060140007a8af1109357969a144ef2d597358f507"
+  },
+  "cudnn_benchmark": false,
+  "cudnn_deterministic": false,
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3070",
+  "math_protocol": "cuda-fp32-backend-states-v4",
+  "order": "Linear",
+  "pytorch": "2.14.0+cu130",
+  "specdiff": {
+   "against_frozen": null,
+   "self_check": {
+    "controls": {
+     "CTL_POST_NEW": "not detected",
+     "CTL_PRE_OLD": "not detected"
+    },
+    "detail": "",
+    "not_weaker": true,
+    "obligations": {
+     "A1": "PROVED",
+     "A2": "PROVED",
+     "B1": "PROVED",
+     "B2": "PROVED"
+    },
+    "shared": [
+     "axis_input",
+     "axis_shape",
+     "cell_ok",
+     "count",
+     "depthwise_prefix",
+     "geometry",
+     "iv",
+     "kv",
+     "native_depthwise",
+     "ni",
+     "no",
+     "nw",
+     "och",
+     "operands",
+     "ov",
+     "pad_weight",
+     "post",
+     "pre",
+     "task_geometry",
+     "terms",
+     "terms_prefix",
+     "value"
+    ],
+    "verdict": "EQUIVALENT"
+   }
+  },
+  "stage_complete": true,
+  "tf32": {
+   "cuda.matmul.allow_tf32": false,
+   "cudnn.allow_tf32": false
+  },
+  "v2": [
+   {
+    "case": "unequal-axis-integers",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": []
+   },
+   {
+    "case": "nonzero-bias-when-forwarded",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": []
+   },
+   {
+    "case": "original-contraction-length-dyadic",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": []
+   },
+   {
+    "case": "original-constructor-small-spatial",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": []
+   },
+   {
+    "case": "empty-batch",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": []
+   },
+   {
+    "case": "retained-82-rectangular-spatial",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": []
+   },
+   {
+    "case": "retained-82-original-count9",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": []
+   },
+   {
+    "case": "retained-82-singleton-output",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": []
+   },
+   {
+    "case": "retained-82-empty-batch",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": []
+   },
+   {
+    "case": "retained-82-distinct-channel-filters",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": []
+   },
+   {
+    "case": "all-negative-zero-products",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "minimum-forwarded-kernel-negative-zero",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "inf-read-with-zero-weight",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "nan-read-with-zero-weight",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "nan-input-propagation",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "subnormal-read-products",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "zero-times-infinite-weights",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "padding-and-stride-holes-zero-times-inf",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "padded-infinite-first-tap",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "original-channels-padded-infinite-first-tap",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "negative-zero-bias-zero-convolution",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "1-channel-fused-cancellation",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "1-channel-bias-first-cancellation",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "2-channel-fused-cancellation",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "2-channel-bias-first-cancellation",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "retained-82-negative-zero",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "retained-82-nan-channel-isolation",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "retained-82-infinity-times-zero",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "retained-82-opposite-infinite-taps",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "retained-82-subnormal-contributions",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   }
+  ],
+  "v2b64": {
+   "cases": [
+    {
+     "case": "unequal-axis-integers",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "v2a"
+    },
+    {
+     "case": "nonzero-bias-when-forwarded",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "v2a"
+    },
+    {
+     "case": "original-contraction-length-dyadic",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "v2a"
+    },
+    {
+     "case": "original-constructor-small-spatial",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "v2a"
+    },
+    {
+     "case": "empty-batch",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "v2a"
+    },
+    {
+     "case": "retained-82-rectangular-spatial",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "v2a"
+    },
+    {
+     "case": "retained-82-original-count9",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "v2a"
+    },
+    {
+     "case": "retained-82-singleton-output",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "v2a"
+    },
+    {
+     "case": "retained-82-empty-batch",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "v2a"
+    },
+    {
+     "case": "retained-82-distinct-channel-filters",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "v2a"
+    },
+    {
+     "case": "all-negative-zero-products",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "minimum-forwarded-kernel-negative-zero",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "inf-read-with-zero-weight",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "nan-read-with-zero-weight",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "nan-input-propagation",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "subnormal-read-products",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "zero-times-infinite-weights",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "padding-and-stride-holes-zero-times-inf",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "padded-infinite-first-tap",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "original-channels-padded-infinite-first-tap",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "negative-zero-bias-zero-convolution",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "1-channel-fused-cancellation",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "1-channel-bias-first-cancellation",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "2-channel-fused-cancellation",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "2-channel-bias-first-cancellation",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "retained-82-negative-zero",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "retained-82-nan-channel-isolation",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "retained-82-infinity-times-zero",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "retained-82-opposite-infinite-taps",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "retained-82-subnormal-contributions",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "v2c"
+    },
+    {
+     "case": "original-contraction-dyadic",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "v2b"
+    },
+    {
+     "case": "unequal-axis-integers",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "nonzero-bias-when-forwarded",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "original-contraction-length-dyadic",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "original-constructor-small-spatial",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "empty-batch",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "retained-82-rectangular-spatial",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "retained-82-original-count9",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "retained-82-singleton-output",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "retained-82-empty-batch",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "retained-82-distinct-channel-filters",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "all-negative-zero-products",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "minimum-forwarded-kernel-negative-zero",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "inf-read-with-zero-weight",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "nan-read-with-zero-weight",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "nan-input-propagation",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "subnormal-read-products",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "zero-times-infinite-weights",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "padding-and-stride-holes-zero-times-inf",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "padded-infinite-first-tap",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "original-channels-padded-infinite-first-tap",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "negative-zero-bias-zero-convolution",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "1-channel-fused-cancellation",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "1-channel-bias-first-cancellation",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "2-channel-fused-cancellation",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "2-channel-bias-first-cancellation",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "retained-82-negative-zero",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "retained-82-nan-channel-isolation",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "retained-82-infinity-times-zero",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "retained-82-opposite-infinite-taps",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "retained-82-subnormal-contributions",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "group-isolation",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "tile-tail-spatial",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "retained-82-normal-tail257",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    },
+    {
+     "case": "retained-82-original-spatial",
+     "cudnn_deterministic": false,
+     "cudnn_tf32": false,
+     "detail": "equal",
+     "max_abs_err": 0.0,
+     "max_rel_err": 0.0,
+     "oracle": "CUDA PyTorch double forward",
+     "result": "PASS",
+     "suite": "stress"
+    }
+   ],
+   "exp": "fdlibm float64 ports (e_exp, e_log, s_log1p, s_expm1, s_tanh, s_erf) in harness/kbv/v2b64.py",
+   "not_applicable": [],
+   "oracle": "CUDA float64 oracles recorded per case; TF32 permission cases compose the selected TF32 operand formula",
+   "result": "PASS",
+   "tol": [
+    1e-09,
+    0.0
+   ]
+  },
+  "v2b_tol": null,
+  "v3": [
+   {
+    "case": "unequal-axis-integers",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "nonzero-bias-when-forwarded",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "original-contraction-length-dyadic",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "original-constructor-small-spatial",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "empty-batch",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 0,
+    "rejected": [],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "retained-82-rectangular-spatial",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "retained-82-original-count9",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "retained-82-singleton-output",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 5,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "retained-82-empty-batch",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 0,
+    "rejected": [],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "retained-82-distinct-channel-filters",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 5,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "all-negative-zero-products",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 2,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "minimum-forwarded-kernel-negative-zero",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 2,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "inf-read-with-zero-weight",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 1,
+    "rejected": [
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "nan-read-with-zero-weight",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 1,
+    "rejected": [
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "nan-input-propagation",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 1,
+    "rejected": [
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "subnormal-read-products",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 3,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "zero-times-infinite-weights",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 1,
+    "rejected": [
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "padding-and-stride-holes-zero-times-inf",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 1,
+    "rejected": [
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "padded-infinite-first-tap",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 5,
+    "rejected": [
+     "flip-lowest-bit",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "original-channels-padded-infinite-first-tap",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "negative-zero-bias-zero-convolution",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 2,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "1-channel-fused-cancellation",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "1-channel-bias-first-cancellation",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 2,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "2-channel-fused-cancellation",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one",
+     "wrong-spatial-index"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "2-channel-bias-first-cancellation",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 3,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "retained-82-negative-zero",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 2,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "retained-82-nan-channel-isolation",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 4,
+    "rejected": [
+     "flip-lowest-bit",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "retained-82-infinity-times-zero",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 1,
+    "rejected": [
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "retained-82-opposite-infinite-taps",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 1,
+    "rejected": [
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "retained-82-subnormal-contributions",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 3,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   }
+  ]
+ },
+ "entry": "L1-082-conv-depthwise-2d-square-input-square-kernel",
+ "generated_by": "kbv 0.1.0",
+ "result": "PASS",
+ "sources": {
+  "TCB.toml": "221dac6752eb077646bd5c92773a94922583eff3de5465b5af50e8cd82af07bd",
+  "adapter.py": "a13735ec13b8c7d58397cab609fb8549e5934141262272a6f02e3ce2e715fd00",
+  "kbv.toml": "071dc427a12ab918633a8e10041e4e56fce12c4f10d9284eb157da82bde7b1e4",
+  "lib/kbv_conv/src/lib.rs": "9d9def6374344bf96c5eba97d454583fac32f04070acee58b7a47e34dc39ba40",
+  "lib/kbv_idx/src/lib.rs": "3e2861d3f78fe3f796bbc641bb5cbd6b0d3095f3fb7703ecafed1e44181ad2d0",
+  "lib/kbv_moments/src/lib.rs": "c9451de309efa9092f654f8b65573ed98de492846e6880878157f2de2f228a3d",
+  "lib/kbv_moments_gpu/src/lib.rs": "50b1d81e2cf7be074bff9ea3c68aa32fd85aba83fd5a7ee408d3d25a511a994c",
+  "lib/kbv_orders/src/lib.rs": "c2f3aff29588cbf632b3a85a5252d6773479d549bc601b203f06e849b16cc8b9",
+  "lib/kbv_plans/src/lib.rs": "50e6f0d441979d5c6de0a2327771eb19538118d8818d23476955db531823208b",
+  "lib/kbv_pool/src/lib.rs": "2657409022f83c590ce1d5651f0d0868d4310cd62e4c186279795f5fa5ff40f9",
+  "lib/kbv_skeleton/src/lib.rs": "963d134dc71848fd4f9ecbe1d3ae1d0600f622c0081e5ea54646db33e5609b36",
+  "provenance/reference.py": "23578d4c1257ee9c2b86ab8969eb91292aca2b9699ab15b2b72ea7e8d438078f",
+  "semantics.md": "a8a94bc146aeba18d3f15aa64e4317de6c4ecaaa7b40546205241ff74a331e4c",
+  "spec/ref_exec.rs": "43666214060e7e0d3a141230e9de7c11a58dc8142160fad3cbd9a0eaaabe6a77",
+  "spec/spec.rs": "5dbdb7e7efe2283b22bd745c3ef2f19c1db19f22e6ce9dca5a2ad29536f7ae67"
+ },
+ "stage": "spec_check",
+ "tcb_version": "0.15-kfloat-reproducible-toolchain",
+ "toolchain": {
+  "rustc": "1.99.1-x86_64-unknown-linux-gnu",
+  "verus": "0.2026.10.18.7d82994"
+ }
+}

@@ -1,0 +1,43 @@
+schema = 1
+task_id = 75
+[interface]
+numeric_claim = "G2"
+conditions = ["E1-S", "E1-K", "E1-E", "E2-S", "E2-K", "E2-E", "E3"]
+scope = "fixed launch/ownership scaffold"
+helpers = "memory primitives, index utilities and proof lemmas"
+[state]
+description = "Input, transposed weight [IC,OC/groups,KH,KW] and optional bias are explicit variable data. Geometry is the public 27-tuple in spec.rs: 25 extents, transposed=true, has_bias. E3 interpretation of tuple projections requires separate coverage; no E3 or G3 result is claimed by release acceptance."
+[orders]
+target = "Order::Linear"
+declaration = "kbv_order"
+allowed = ["Linear", "TwoLevel(256)", "Blocked(256, Linear, Linear)"]
+reference = "Linear"
+policy = "one uniform order per launch over valid tap/channel gathers"
+[checks]
+required = ["contract", "proof", "build", "ptx", "gpu", "sanitizer"]
+[audit]
+hidden = "eval-hidden.json"
+smoke = "eval-smoke.json"
+[abi]
+entrypoint = "conv_kernel"
+scalars = ["n", "ic", "oc", "groups", "i0", "i1", "i2", "k0", "k1", "k2", "s0", "s1", "s2", "p0", "p1", "p2", "d0", "d1", "d2", "op0", "op1", "op2", "o0", "o1", "o2", "has_bias"]
+arguments = ["x", "w", "bias", "y", "n", "ic", "oc", "groups", "i0", "i1", "i2", "k0", "k1", "k2", "s0", "s1", "s2", "p0", "p1", "p2", "d0", "d1", "d2", "op0", "op1", "op2", "o0", "o1", "o2", "has_bias"]
+block = [256, 1, 1]
+grid = ["max(1,(n*oc*o0*o1*o2+255)//256)", 1, 1]
+shared_bytes = 0
+[[abi.inputs]]
+name = "x"
+dtype = "f32"
+elements = "n*ic*i0*i1*i2"
+[[abi.inputs]]
+name = "w"
+dtype = "f32"
+elements = "ic*(oc//groups)*k0*k1*k2"
+[[abi.inputs]]
+name = "bias"
+dtype = "f32"
+elements = "oc*has_bias"
+[[abi.outputs]]
+name = "y"
+dtype = "f32"
+elements = "n*oc*o0*o1*o2"

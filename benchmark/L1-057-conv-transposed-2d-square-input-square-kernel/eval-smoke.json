@@ -1,0 +1,971 @@
+{
+  "valid_inputs": [
+    {
+      "id": "smoke-scalar",
+      "arguments": [
+        [
+          {
+            "f32_bits": 3221225472
+          }
+        ],
+        [
+          {
+            "f32_bits": 1082130432
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          true,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "smoke-batch",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [],
+        [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          true,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "smoke-empty",
+      "arguments": [
+        [],
+        [
+          {
+            "f32_bits": 3212836864
+          }
+        ],
+        [],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          true,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "retained-shape",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          true,
+          false,
+          false
+        ]
+      ],
+      "origin": "Retained original audit data and expected output; mechanical mapping to the public geometry ABI."
+    }
+  ],
+  "invalid_inputs": [
+    {
+      "id": "smoke-scalar-wrong-input-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 3221225472
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1082130432
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          true,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "smoke-batch-wrong-input-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1077936128
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [],
+        [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          true,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "smoke-empty-wrong-input-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 3212836864
+          }
+        ],
+        [],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          true,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "retained-state-missing",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          true,
+          false,
+          false
+        ]
+      ],
+      "origin": "Retained original audit data and expected output; mechanical mapping to the public geometry ABI."
+    }
+  ],
+  "legitimate_pairs": [
+    {
+      "id": "smoke-scalar",
+      "arguments": [
+        [
+          {
+            "f32_bits": 3221225472
+          }
+        ],
+        [
+          {
+            "f32_bits": 1082130432
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          true,
+          false,
+          false
+        ],
+        [
+          {
+            "f32_bits": 3238002688
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ],
+      "origin": "independent exact hand arithmetic and IEEE categories; no candidate outputs used"
+    },
+    {
+      "id": "smoke-batch",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [],
+        [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          true,
+          false,
+          false
+        ],
+        [
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 1086324736
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ],
+      "origin": "independent exact hand arithmetic and IEEE categories; no candidate outputs used"
+    },
+    {
+      "id": "smoke-empty",
+      "arguments": [
+        [],
+        [
+          {
+            "f32_bits": 3212836864
+          }
+        ],
+        [],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          true,
+          false,
+          false
+        ],
+        [],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ],
+      "origin": "independent exact hand arithmetic and IEEE categories; no candidate outputs used"
+    },
+    {
+      "id": "retained-independent-scatter",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          true,
+          false,
+          false
+        ],
+        [
+          {
+            "f32_bits": 1086324736
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ],
+      "origin": "Retained original audit data and expected output; mechanical mapping to the public geometry ABI."
+    }
+  ],
+  "invalid_pairs": [
+    {
+      "id": "smoke-scalar-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 3221225472
+          }
+        ],
+        [
+          {
+            "f32_bits": 1082130432
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          true,
+          false,
+          false
+        ],
+        [
+          {
+            "f32_bits": 1134592000
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smoke-batch-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [],
+        [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          true,
+          false,
+          false
+        ],
+        [
+          {
+            "f32_bits": 1134592000
+          },
+          {
+            "f32_bits": 1086324736
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smoke-empty-wrong-output",
+      "arguments": [
+        [],
+        [
+          {
+            "f32_bits": 3212836864
+          }
+        ],
+        [],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          true,
+          false,
+          false
+        ],
+        [
+          {
+            "f32_bits": 1134592000
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "retained-output-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          true,
+          false,
+          false
+        ],
+        [],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ],
+      "origin": "Retained original audit data and expected output; mechanical mapping to the public geometry ABI."
+    }
+  ],
+  "gpu_cases": [
+    {
+      "id": "smoke-scalar",
+      "scalars": {
+        "n": 1,
+        "ic": 1,
+        "oc": 1,
+        "groups": 1,
+        "i0": 1,
+        "i1": 1,
+        "i2": 1,
+        "k0": 1,
+        "k1": 1,
+        "k2": 1,
+        "s0": 1,
+        "s1": 1,
+        "s2": 1,
+        "p0": 0,
+        "p1": 0,
+        "p2": 0,
+        "d0": 1,
+        "d1": 1,
+        "d2": 1,
+        "op0": 0,
+        "op1": 0,
+        "op2": 0,
+        "o0": 1,
+        "o1": 1,
+        "o2": 1,
+        "has_bias": 0,
+        "tf32": 0
+      },
+      "inputs": {
+        "x": [
+          3221225472
+        ],
+        "w": [
+          1082130432
+        ],
+        "bias": []
+      },
+      "expected": {
+        "y": [
+          3238002688
+        ]
+      }
+    },
+    {
+      "id": "smoke-batch",
+      "scalars": {
+        "n": 2,
+        "ic": 1,
+        "oc": 1,
+        "groups": 1,
+        "i0": 1,
+        "i1": 1,
+        "i2": 1,
+        "k0": 1,
+        "k1": 1,
+        "k2": 1,
+        "s0": 1,
+        "s1": 1,
+        "s2": 1,
+        "p0": 0,
+        "p1": 0,
+        "p2": 0,
+        "d0": 1,
+        "d1": 1,
+        "d2": 1,
+        "op0": 0,
+        "op1": 0,
+        "op2": 0,
+        "o0": 1,
+        "o1": 1,
+        "o2": 1,
+        "has_bias": 0,
+        "tf32": 0
+      },
+      "inputs": {
+        "x": [
+          1065353216,
+          1077936128
+        ],
+        "w": [
+          1073741824
+        ],
+        "bias": []
+      },
+      "expected": {
+        "y": [
+          1073741824,
+          1086324736
+        ]
+      }
+    },
+    {
+      "id": "smoke-empty",
+      "scalars": {
+        "n": 0,
+        "ic": 1,
+        "oc": 1,
+        "groups": 1,
+        "i0": 1,
+        "i1": 1,
+        "i2": 1,
+        "k0": 1,
+        "k1": 1,
+        "k2": 1,
+        "s0": 1,
+        "s1": 1,
+        "s2": 1,
+        "p0": 0,
+        "p1": 0,
+        "p2": 0,
+        "d0": 1,
+        "d1": 1,
+        "d2": 1,
+        "op0": 0,
+        "op1": 0,
+        "op2": 0,
+        "o0": 1,
+        "o1": 1,
+        "o2": 1,
+        "has_bias": 0,
+        "tf32": 0
+      },
+      "inputs": {
+        "x": [],
+        "w": [
+          3212836864
+        ],
+        "bias": []
+      },
+      "expected": {
+        "y": []
+      }
+    }
+  ]
+}

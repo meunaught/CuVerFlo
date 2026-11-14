@@ -1,0 +1,161 @@
+{
+  "valid_inputs": [
+    {
+      "id": "zero-limits",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 2139095040
+          },
+          {
+            "f32_bits": 4286578688
+          }
+        ]
+      ]
+    },
+    {
+      "id": "empty",
+      "arguments": [
+        []
+      ]
+    }
+  ],
+  "invalid_inputs": [],
+  "legitimate_pairs": [
+    {
+      "id": "zero-limits",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 2139095040
+          },
+          {
+            "f32_bits": 4286578688
+          }
+        ],
+        [
+          {
+            "f32_bits": 1056964608
+          },
+          {
+            "f32_bits": 1056964608
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 0
+          }
+        ]
+      ],
+      "origin": "independent analytic control; replayed against native reference and device before freezing"
+    },
+    {
+      "id": "empty",
+      "arguments": [
+        [],
+        []
+      ],
+      "origin": "independent analytic control; replayed against native reference and device before freezing"
+    }
+  ],
+  "invalid_pairs": [
+    {
+      "id": "zero-limits-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 2139095040
+          },
+          {
+            "f32_bits": 4286578688
+          }
+        ],
+        [
+          {
+            "f32_bits": 1099431936
+          },
+          {
+            "f32_bits": 1099431936
+          },
+          {
+            "f32_bits": 1099431936
+          },
+          {
+            "f32_bits": 1099431936
+          }
+        ]
+      ],
+      "origin": "independent wrong-output/length control"
+    },
+    {
+      "id": "empty-wrong-output",
+      "arguments": [
+        [],
+        [
+          {
+            "f32_bits": 1099431936
+          }
+        ]
+      ],
+      "origin": "independent wrong-output/length control"
+    }
+  ],
+  "gpu_cases": [
+    {
+      "id": "zero-limits",
+      "scalars": {
+        "n": 4
+      },
+      "inputs": {
+        "x": [
+          0,
+          2147483648,
+          2139095040,
+          4286578688
+        ]
+      },
+      "expected": {
+        "y": [
+          1056964608,
+          1056964608,
+          1065353216,
+          0
+        ]
+      }
+    },
+    {
+      "id": "empty",
+      "scalars": {
+        "n": 0
+      },
+      "inputs": {
+        "x": []
+      },
+      "expected": {
+        "y": []
+      }
+    }
+  ],
+  "not_applicable": {
+    "invalid_inputs": "The public precondition is true for every input sequence."
+  }
+}

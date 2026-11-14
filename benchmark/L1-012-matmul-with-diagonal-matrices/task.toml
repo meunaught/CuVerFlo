@@ -1,0 +1,36 @@
+schema = 1
+task_id = 12
+[interface]
+numeric_claim = "G2"
+conditions = ["E1-S", "E1-K", "E1-E", "E2-S", "E2-K", "E2-E", "E3"]
+scope = "fixed launch/ownership scaffold"
+helpers = "memory primitives, index utilities and proof lemmas"
+[state]
+description = "Stateless; vector a[n] broadcasts over rows of the matrix x[n,m]. Each output is one rounded product."
+[orders]
+reference = "not applicable"
+policy = "one direct product per output; no additive reduction"
+[checks]
+required = ["contract", "proof", "build", "ptx", "gpu", "sanitizer"]
+[audit]
+hidden = "eval-hidden.json"
+smoke = "eval-smoke.json"
+[abi]
+entrypoint = "diag_kernel"
+scalars = ["n", "m"]
+arguments = ["a", "x", "y", "n", "m"]
+block = [256, 1, 1]
+grid = ["max(1,(n*m+255)//256)", 1, 1]
+shared_bytes = 0
+[[abi.inputs]]
+name = "a"
+dtype = "f32"
+elements = "n"
+[[abi.inputs]]
+name = "x"
+dtype = "f32"
+elements = "n*m"
+[[abi.outputs]]
+name = "y"
+dtype = "f32"
+elements = "n*m"

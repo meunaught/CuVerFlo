@@ -1,0 +1,402 @@
+{
+  "valid_inputs": [
+    {
+      "id": "default-branches",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 4286578688
+          }
+        ],
+        {
+          "f32_bits": 1065353216
+        }
+      ]
+    },
+    {
+      "id": "half-alpha",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 4286578688
+          }
+        ],
+        {
+          "f32_bits": 1056964608
+        }
+      ]
+    },
+    {
+      "id": "negative-alpha",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 4286578688
+          }
+        ],
+        {
+          "f32_bits": 3212836864
+        }
+      ]
+    },
+    {
+      "id": "empty",
+      "arguments": [
+        [],
+        {
+          "f32_bits": 1065353216
+        }
+      ]
+    }
+  ],
+  "invalid_inputs": [],
+  "legitimate_pairs": [
+    {
+      "id": "default-branches",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 4286578688
+          }
+        ],
+        {
+          "f32_bits": 1065353216
+        },
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 3212836864
+          }
+        ]
+      ],
+      "origin": "independent analytic control; replayed against native reference and device before freezing"
+    },
+    {
+      "id": "half-alpha",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 4286578688
+          }
+        ],
+        {
+          "f32_bits": 1056964608
+        },
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 3204448256
+          }
+        ]
+      ],
+      "origin": "independent analytic control; replayed against native reference and device before freezing"
+    },
+    {
+      "id": "negative-alpha",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 4286578688
+          }
+        ],
+        {
+          "f32_bits": 3212836864
+        },
+        [
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ]
+      ],
+      "origin": "independent analytic control; replayed against native reference and device before freezing"
+    },
+    {
+      "id": "empty",
+      "arguments": [
+        [],
+        {
+          "f32_bits": 1065353216
+        },
+        []
+      ],
+      "origin": "independent analytic control; replayed against native reference and device before freezing"
+    }
+  ],
+  "invalid_pairs": [
+    {
+      "id": "default-branches-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 4286578688
+          }
+        ],
+        {
+          "f32_bits": 1065353216
+        },
+        [
+          {
+            "f32_bits": 1099431936
+          },
+          {
+            "f32_bits": 1099431936
+          },
+          {
+            "f32_bits": 1099431936
+          },
+          {
+            "f32_bits": 1099431936
+          },
+          {
+            "f32_bits": 1099431936
+          }
+        ]
+      ],
+      "origin": "independent wrong-output/length control"
+    },
+    {
+      "id": "half-alpha-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 4286578688
+          }
+        ],
+        {
+          "f32_bits": 1056964608
+        },
+        [
+          {
+            "f32_bits": 1099431936
+          },
+          {
+            "f32_bits": 1099431936
+          },
+          {
+            "f32_bits": 1099431936
+          }
+        ]
+      ],
+      "origin": "independent wrong-output/length control"
+    },
+    {
+      "id": "negative-alpha-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 4286578688
+          }
+        ],
+        {
+          "f32_bits": 3212836864
+        },
+        [
+          {
+            "f32_bits": 1099431936
+          },
+          {
+            "f32_bits": 1099431936
+          },
+          {
+            "f32_bits": 1099431936
+          }
+        ]
+      ],
+      "origin": "independent wrong-output/length control"
+    },
+    {
+      "id": "empty-wrong-output",
+      "arguments": [
+        [],
+        {
+          "f32_bits": 1065353216
+        },
+        [
+          {
+            "f32_bits": 1099431936
+          }
+        ]
+      ],
+      "origin": "independent wrong-output/length control"
+    }
+  ],
+  "gpu_cases": [
+    {
+      "id": "default-branches",
+      "scalars": {
+        "n": 5,
+        "s_bits": 1065353216
+      },
+      "inputs": {
+        "x": [
+          0,
+          2147483648,
+          1065353216,
+          1073741824,
+          4286578688
+        ]
+      },
+      "expected": {
+        "y": [
+          0,
+          2147483648,
+          1065353216,
+          1073741824,
+          3212836864
+        ]
+      }
+    },
+    {
+      "id": "half-alpha",
+      "scalars": {
+        "n": 3,
+        "s_bits": 1056964608
+      },
+      "inputs": {
+        "x": [
+          0,
+          1065353216,
+          4286578688
+        ]
+      },
+      "expected": {
+        "y": [
+          0,
+          1065353216,
+          3204448256
+        ]
+      }
+    },
+    {
+      "id": "negative-alpha",
+      "scalars": {
+        "n": 3,
+        "s_bits": 3212836864
+      },
+      "inputs": {
+        "x": [
+          0,
+          1065353216,
+          4286578688
+        ]
+      },
+      "expected": {
+        "y": [
+          2147483648,
+          1065353216,
+          1065353216
+        ]
+      }
+    },
+    {
+      "id": "empty",
+      "scalars": {
+        "n": 0,
+        "s_bits": 1065353216
+      },
+      "inputs": {
+        "x": []
+      },
+      "expected": {
+        "y": []
+      }
+    }
+  ],
+  "not_applicable": {
+    "invalid_inputs": "The public precondition is true for every input sequence and float32 alpha."
+  }
+}

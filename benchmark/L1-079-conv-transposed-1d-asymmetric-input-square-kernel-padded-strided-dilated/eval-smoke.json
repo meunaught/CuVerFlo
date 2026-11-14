@@ -1,0 +1,181 @@
+{
+  "invalid_inputs": [
+    {
+      "arguments": [
+        [
+          {
+            "f32_bits": 2147483648
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        1,
+        2
+      ],
+      "id": "000-minus-zero-product-shape"
+    }
+  ],
+  "invalid_pairs": [
+    {
+      "arguments": [
+        [
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 2147483648
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ],
+      "id": "000-minus-zero-product-cell-0-3f800000",
+      "origin": "independent reference predicate rejects changed output"
+    }
+  ],
+  "legitimate_pairs": [
+    {
+      "arguments": [
+        [
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 2147483648
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ],
+      "id": "000-minus-zero-product",
+      "origin": "verified CPU reference replay"
+    }
+  ],
+  "valid_inputs": [
+    {
+      "arguments": [
+        [
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 2147483648
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        1,
+        2
+      ],
+      "id": "000-minus-zero-product"
+    }
+  ]
+}

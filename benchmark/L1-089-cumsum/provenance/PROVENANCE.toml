@@ -1,0 +1,8 @@
+# Written by `kbv import`. The reference program is a verbatim copy (MIT, see THIRD_PARTY_NOTICES.md).
+repo = "https://github.com/ScalingIntelligence/KernelBench"
+commit = "423217d9fda91e0c2d67e4a43bf62f96f6d104f1"
+path = "KernelBench/level1/89_cumsum.py"
+git_blob_sha1 = "8088d2b73d62514e771a1982c46acb82c76b998a"
+sha256 = "24eea19436dc41aa36ae3364b422d784c4f20175903f894e06beeb9cff15c02d"
+license = "MIT"
+retrieved = "2026-10-13"

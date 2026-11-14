@@ -1,0 +1,30 @@
+# The same for every run. Web search is off: the agent has the task pack and the verifier, nothing else.
+web_search = "disabled"
+model_reasoning_effort = "medium"
+check_for_update_on_startup = false
+cli_auth_credentials_store = "file"
+
+[analytics]
+enabled = false
+
+[feedback]
+enabled = false
+
+# Off, as for every agent: skills, plugins, apps (connectors), hooks, memory, browser, image generation.
+# Codex 0.167.1 turns these on by default (`codex features list`); its bundled skills were listed to the
+# model in the first preflight.
+[skills.bundled]
+enabled = false
+
+[features]
+apps = false
+plugins = false
+remote_plugin = false
+hooks = false
+memories = false
+browser_use = false
+in_app_browser = false
+computer_use = false
+image_generation = false
+skill_search = false
+tool_suggest = false

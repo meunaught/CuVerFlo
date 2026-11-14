@@ -1,0 +1,44 @@
+# Public task interface; kbv records acceptance.
+schema = 1
+task_id = 44
+
+[interface]
+numeric_claim = "G2"
+conditions = ["E1-S", "E1-K", "E1-E", "E2-S", "E2-K", "E2-E", "E3"]
+scope = "fixed launch/ownership scaffold"
+helpers = "memory primitives, index utilities, proof lemmas, order reducers, pinned exponential"
+
+[state]
+description = "Stateless average pooling with count_include_pad=True and ceil_mode=False: sum only in-input values, then divide by the full kernel width. All constructor parameters and plane dimensions stay explicit. Release acceptance does not establish E3 support for all numeric primitives or G3."
+
+[orders]
+target = "declared_order()"
+declaration = "declared_order"
+allowed = ["Linear"]
+reference = "Linear"
+policy = "One uniform Linear order over the in-input window, followed by division by the full kernel width."
+
+[checks]
+required = ["contract", "proof", "build", "ptx", "gpu", "sanitizer"]
+
+[audit]
+hidden = "eval-hidden.json"
+smoke = "eval-smoke.json"
+
+[abi]
+entrypoint = "candidate_kernel"
+scalars = ["bc", "length", "k", "stride", "pad", "ow"]
+arguments = ["x", "y", "bc", "length", "k", "stride", "pad", "ow"]
+block = [256, 1, 1]
+grid = ["max(1,(bc*ow+255)//256)", 1, 1]
+shared_bytes = 0
+
+[[abi.inputs]]
+name = "x"
+dtype = "f32"
+elements = "bc*length"
+
+[[abi.outputs]]
+name = "y"
+dtype = "f32"
+elements = "bc*ow"

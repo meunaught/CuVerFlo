@@ -1,0 +1,127 @@
+{
+  "invalid_inputs": [
+    {
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 2143289345
+          }
+        ],
+        1,
+        3
+      ],
+      "id": "000-NaN in a row-shape"
+    }
+  ],
+  "invalid_pairs": [
+    {
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 2143289345
+          },
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        1,
+        3,
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 2143289345
+          },
+          {
+            "f32_bits": 2143289345
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "Linear"
+            ],
+            [
+              "Linear"
+            ]
+          ]
+        }
+      ],
+      "id": "000-NaN in a row-cell-0-00000000",
+      "origin": "independent reference predicate rejects changed output"
+    }
+  ],
+  "legitimate_pairs": [
+    {
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 2143289345
+          },
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        1,
+        3,
+        [
+          {
+            "f32_bits": 2143289345
+          },
+          {
+            "f32_bits": 2143289345
+          },
+          {
+            "f32_bits": 2143289345
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "Linear"
+            ],
+            [
+              "Linear"
+            ]
+          ]
+        }
+      ],
+      "id": "000-NaN in a row",
+      "origin": "verified CPU reference replay"
+    }
+  ],
+  "valid_inputs": [
+    {
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 2143289345
+          },
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        1,
+        3
+      ],
+      "id": "000-NaN in a row"
+    }
+  ]
+}

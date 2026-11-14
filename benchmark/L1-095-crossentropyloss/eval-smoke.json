@@ -1,0 +1,156 @@
+{
+  "valid_inputs": [
+    {
+      "id": "one-supported-class",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 4286578688
+          }
+        ],
+        [
+          0
+        ],
+        1,
+        2
+      ]
+    }
+  ],
+  "invalid_inputs": [
+    {
+      "id": "one-supported-class-label-range",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 4286578688
+          }
+        ],
+        [
+          2
+        ],
+        1,
+        2
+      ]
+    }
+  ],
+  "legitimate_pairs": [
+    {
+      "id": "one-supported-class",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 4286578688
+          }
+        ],
+        [
+          0
+        ],
+        1,
+        2,
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        },
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              8
+            ],
+            [
+              "TwoLevel",
+              8
+            ]
+          ]
+        }
+      ],
+      "origin": "independent supported-class, ignored-label and infinite-selected-loss controls"
+    }
+  ],
+  "invalid_pairs": [
+    {
+      "id": "one-supported-class-wrong-loss",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 4286578688
+          }
+        ],
+        [
+          0
+        ],
+        1,
+        2,
+        [
+          {
+            "f32_bits": 1099431936
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        },
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              8
+            ],
+            [
+              "TwoLevel",
+              8
+            ]
+          ]
+        }
+      ],
+      "origin": "changed scalar loss"
+    }
+  ],
+  "gpu_cases": [
+    {
+      "id": "one-supported-class",
+      "scalars": {
+        "rows": 1,
+        "d": 2
+      },
+      "inputs": {
+        "x": [
+          0,
+          4286578688
+        ],
+        "t": [
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "y": [
+          0
+        ]
+      }
+    }
+  ]
+}

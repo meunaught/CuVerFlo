@@ -1,0 +1,39 @@
+schema = 1
+task_id = 98
+[interface]
+numeric_claim = "G2"
+conditions = ["E1-S", "E1-K", "E1-E", "E2-S", "E2-K", "E2-E", "E3"]
+scope = "fixed launch/ownership scaffold"
+helpers = "memory primitives, index utilities, proof lemmas, declared-order reducers and pinned transcendental nodes"
+[state]
+description = "Stateless KL divergence: flattened broadcast predictions and targets retain their first-axis batch count. Each term is xlogy(target,target)-target*log(prediction); sum first, then divide by the float32 batch count. Zero targets and empty dimensions follow the explicit specification. E3 support for pinned log is not established by release acceptance; no G3 claim."
+[orders]
+target = "declared_order()"
+declaration = "declared_order"
+allowed = ["Linear", "TwoLevel(256)", "Blocked(256, TwoLevel(256), TwoLevel(256))"]
+reference = "Blocked(256, TwoLevel(256), TwoLevel(256))"
+policy = "one uniform reduction order per launch, followed by batch division"
+[checks]
+required = ["contract", "proof", "build", "ptx", "gpu", "sanitizer"]
+[audit]
+hidden = "eval-hidden.json"
+smoke = "eval-smoke.json"
+[abi]
+entrypoint = "candidate_kernel"
+scalars = ["n", "rows"]
+arguments = ["a", "b", "y", "n", "rows"]
+block = [256, 1, 1]
+grid = [1, 1, 1]
+shared_bytes = 0
+[[abi.inputs]]
+name = "a"
+dtype = "f32"
+elements = "n"
+[[abi.inputs]]
+name = "b"
+dtype = "f32"
+elements = "n"
+[[abi.outputs]]
+name = "y"
+dtype = "f32"
+elements = "1"

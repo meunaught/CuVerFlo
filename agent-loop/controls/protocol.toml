@@ -1,0 +1,11 @@
+# The protocol the controls run under. Small limits, so the budget and the wall-time cap are reached
+# in seconds. Each control is its own "agent": a scripted dummy bound to one task.
+
+[study]
+seed = 20261110
+rounds = 1
+infra_retries = 0
+
+[limits]
+verifier_calls = 5
+wall_seconds = 90

@@ -1,0 +1,95 @@
+# Model regression suite (docs/04-trusted-model.md §6). `kbv model-test` runs every case.
+#
+# positive: must verify with 0 errors.
+# negative: must be REJECTED, and one of the rejecting diagnostics must point at a gpu_model clause
+#           labelled `// @check: <label>` for a label in `expect` (a string, or a list of labels that
+#           all name the protection the case targets); `rust:<code>` means that rustc error. A
+#           rejection for any other reason fails the suite: the case no longer tests what it claims.
+# Labels sit on the FIRST line of a (possibly multi-line) clause; Verus reports that line.
+
+[[positive]]
+file = "templates/kernels/block_reduce.rs"
+
+[[negative]]
+file = "tests/model/neg01_uninitialised_read.rs"
+expect = ["plan.reads-defined", "read.defined"]
+
+[[negative]]
+file = "tests/model/neg02_cross_allocation.rs"
+expect = "read.alloc"
+
+[[negative]]
+file = "tests/model/neg03_duplicate_start.rs"
+expect = "rust:E0382"
+
+[[negative]]
+file = "tests/model/neg04_racy_plan.rs"
+expect = "plan.race-free"
+
+[[negative]]
+file = "tests/model/neg05_out_of_bounds.rs"
+expect = ["plan.bounds", "write.bounds"]
+
+[[negative]]
+file = "tests/model/neg06_stale_token.rs"
+expect = "read.phase"
+
+[[negative]]
+file = "tests/model/neg07_write_readonly.rs"
+expect = "write.writable"
+
+[[negative]]
+file = "tests/model/neg08_skip_planned_write.rs"
+expect = "sync.planned-writes"
+
+[[negative]]
+file = "tests/model/neg09_extra_barrier.rs"
+expect = "sync.phase-bound"
+
+[[negative]]
+file = "tests/model/neg10_double_output_write.rs"
+expect = "out.write-once"
+
+[[negative]]
+file = "tests/model/neg11_coverage_gap.rs"
+expect = ["grid.covers", "start.grid-covers"]
+
+[[positive]]
+file = "tests/model/pos02_tiled_reads.rs"
+
+[[negative]]
+file = "tests/model/neg12_output_rewrite_later_phase.rs"
+expect = "out.write-once"
+
+[[negative]]
+file = "tests/model/neg13_tile_read_before_barrier.rs"
+expect = "plan.race-free"
+
+[[positive]]
+file = "tests/model/pos03_integer_float_conversion.rs"
+
+[[positive]]
+file = "tests/model/pos04_i64_output.rs"
+
+[[negative]]
+file = "tests/model/neg14_i64_double_output_write.rs"
+expect = "out-i64.write-once"
+
+[[positive]]
+file = "tests/model/pos05_attention_scale.rs"
+
+[[negative]]
+file = "tests/model/neg15_i64_cross_allocation.rs"
+expect = "out-i64.alloc"
+
+[[positive]]
+file = "tests/model/pos06_fma.rs"
+
+[[positive]]
+file = "tests/model/pos07_kfloat_plain_ops.rs"
+
+[[positive]]
+file = "tests/model/pos_tf32_binding.rs"
+
+[[positive]]
+file = "tests/model/pos_ftz_binding.rs"

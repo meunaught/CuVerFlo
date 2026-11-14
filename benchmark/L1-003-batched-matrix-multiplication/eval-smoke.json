@@ -1,0 +1,102 @@
+{
+  "valid_inputs": [
+    {
+      "id": "product",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "invalid_inputs": [
+    {
+      "id": "wrong-length",
+      "arguments": [
+        [],
+        [
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "legitimate_pairs": [
+    {
+      "id": "two-times-three",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        1,
+        1,
+        1,
+        1,
+        [
+          {
+            "f32_bits": 1086324736
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ]
+    }
+  ],
+  "invalid_pairs": [
+    {
+      "id": "identity",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        1,
+        1,
+        1,
+        1,
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ]
+    }
+  ]
+}

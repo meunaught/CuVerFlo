@@ -1,0 +1,35 @@
+schema = 1
+task_id = 49
+[interface]
+numeric_claim = "G2E"
+conditions = ["E1-S", "E1-K", "E1-E", "E2-S", "E2-K", "E2-E", "E3"]
+scope = "fixed launch/ownership scaffold"
+helpers = "memory primitives, index utilities, proof lemmas, declared-order reducers and pinned transcendental nodes"
+[state]
+description = "Stateless max over dimension 1 of contiguous float32 [d0,d1,d2]; output [d0,d2], preserving first-winner bits including NaNs and signed zeros."
+[orders]
+reference = "Linear"
+policy = "The final theorem and reference use the same declared order where applicable; release claims do not establish E3 interpreter coverage or G3."
+target = "declared_order()"
+declaration = "declared_order"
+allowed = ["Linear"]
+[checks]
+required = ["contract", "proof", "build", "ptx", "gpu", "sanitizer"]
+[audit]
+hidden = "eval-hidden.json"
+smoke = "eval-smoke.json"
+[abi]
+entrypoint = "candidate_kernel"
+scalars = ["d0", "d1", "d2"]
+arguments = ["x", "y", "d0", "d1", "d2"]
+block = [256, 1, 1]
+grid = ["max(1,(d0*d2+255)//256)", 1, 1]
+shared_bytes = 0
+[[abi.inputs]]
+name = "x"
+dtype = "f32"
+elements = "d0*d1*d2"
+[[abi.outputs]]
+name = "y"
+dtype = "f32"
+elements = "d0*d2"

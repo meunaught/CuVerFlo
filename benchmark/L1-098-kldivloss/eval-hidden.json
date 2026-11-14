@@ -1,0 +1,2022 @@
+{
+  "valid_inputs": [
+    {
+      "id": "unit",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1
+      ]
+    },
+    {
+      "id": "positive-log-half",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1056964608
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1
+      ]
+    },
+    {
+      "id": "negative-log-two",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1
+      ]
+    },
+    {
+      "id": "batch-division",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1056964608
+          },
+          {
+            "f32_bits": 1056964608
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        2,
+        2
+      ]
+    },
+    {
+      "id": "batchmean-not-elementmean",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1056964608
+          },
+          {
+            "f32_bits": 1056964608
+          },
+          {
+            "f32_bits": 1056964608
+          },
+          {
+            "f32_bits": 1056964608
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        4,
+        2
+      ]
+    },
+    {
+      "id": "target-log-two",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        1,
+        1
+      ]
+    },
+    {
+      "id": "self-cancellation",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        1,
+        1
+      ]
+    },
+    {
+      "id": "signed-zero-targets",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 1056964608
+          }
+        ],
+        [
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        2,
+        1
+      ]
+    },
+    {
+      "id": "zero-target-zero-input",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1,
+        1
+      ]
+    },
+    {
+      "id": "zero-target-nan-input",
+      "arguments": [
+        [
+          {
+            "f32_bits": 2143289344
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1,
+        1
+      ]
+    },
+    {
+      "id": "negative-target",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 3212836864
+          }
+        ],
+        1,
+        1
+      ]
+    },
+    {
+      "id": "infinite-log",
+      "arguments": [
+        [
+          {
+            "f32_bits": 2139095040
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1
+      ]
+    },
+    {
+      "id": "negative-infinite-log",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1
+      ]
+    },
+    {
+      "id": "empty-nonbatch",
+      "arguments": [
+        [],
+        [],
+        0,
+        2
+      ]
+    },
+    {
+      "id": "empty-batch",
+      "arguments": [
+        [],
+        [],
+        0,
+        0
+      ]
+    }
+  ],
+  "invalid_inputs": [
+    {
+      "id": "unit-wrong-input-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1
+      ]
+    },
+    {
+      "id": "positive-log-half-wrong-input-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1056964608
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1
+      ]
+    },
+    {
+      "id": "negative-log-two-wrong-input-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1
+      ]
+    },
+    {
+      "id": "batch-division-wrong-input-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1056964608
+          },
+          {
+            "f32_bits": 1056964608
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        2,
+        2
+      ]
+    },
+    {
+      "id": "batchmean-not-elementmean-wrong-input-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1056964608
+          },
+          {
+            "f32_bits": 1056964608
+          },
+          {
+            "f32_bits": 1056964608
+          },
+          {
+            "f32_bits": 1056964608
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        4,
+        2
+      ]
+    },
+    {
+      "id": "target-log-two-wrong-input-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        1,
+        1
+      ]
+    },
+    {
+      "id": "self-cancellation-wrong-input-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        1,
+        1
+      ]
+    },
+    {
+      "id": "signed-zero-targets-wrong-input-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 1056964608
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        2,
+        1
+      ]
+    },
+    {
+      "id": "zero-target-zero-input-wrong-input-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1,
+        1
+      ]
+    },
+    {
+      "id": "zero-target-nan-input-wrong-input-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 2143289344
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1,
+        1
+      ]
+    },
+    {
+      "id": "negative-target-wrong-input-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 3212836864
+          }
+        ],
+        1,
+        1
+      ]
+    },
+    {
+      "id": "infinite-log-wrong-input-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 2139095040
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1
+      ]
+    },
+    {
+      "id": "negative-infinite-log-wrong-input-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1
+      ]
+    },
+    {
+      "id": "empty-nonbatch-wrong-input-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [],
+        0,
+        2
+      ]
+    },
+    {
+      "id": "empty-batch-wrong-input-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [],
+        0,
+        0
+      ]
+    }
+  ],
+  "legitimate_pairs": [
+    {
+      "id": "unit",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1,
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ],
+      "origin": "Independent IEEE category and exact arithmetic controls; log(2) rounded from a 100-digit decimal calculation, never a candidate output."
+    },
+    {
+      "id": "positive-log-half",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1056964608
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1,
+        [
+          {
+            "f32_bits": 1060205080
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ],
+      "origin": "Independent IEEE category and exact arithmetic controls; log(2) rounded from a 100-digit decimal calculation, never a candidate output."
+    },
+    {
+      "id": "negative-log-two",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1,
+        [
+          {
+            "f32_bits": 3207688728
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ],
+      "origin": "Independent IEEE category and exact arithmetic controls; log(2) rounded from a 100-digit decimal calculation, never a candidate output."
+    },
+    {
+      "id": "batch-division",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1056964608
+          },
+          {
+            "f32_bits": 1056964608
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        2,
+        2,
+        [
+          {
+            "f32_bits": 1060205080
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ],
+      "origin": "Independent IEEE category and exact arithmetic controls; log(2) rounded from a 100-digit decimal calculation, never a candidate output."
+    },
+    {
+      "id": "batchmean-not-elementmean",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1056964608
+          },
+          {
+            "f32_bits": 1056964608
+          },
+          {
+            "f32_bits": 1056964608
+          },
+          {
+            "f32_bits": 1056964608
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        4,
+        2,
+        [
+          {
+            "f32_bits": 1068593688
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ],
+      "origin": "Independent IEEE category and exact arithmetic controls; log(2) rounded from a 100-digit decimal calculation, never a candidate output."
+    },
+    {
+      "id": "target-log-two",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        1,
+        1,
+        [
+          {
+            "f32_bits": 1068593688
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ],
+      "origin": "Independent IEEE category and exact arithmetic controls; log(2) rounded from a 100-digit decimal calculation, never a candidate output."
+    },
+    {
+      "id": "self-cancellation",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        1,
+        1,
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ],
+      "origin": "Independent IEEE category and exact arithmetic controls; log(2) rounded from a 100-digit decimal calculation, never a candidate output."
+    },
+    {
+      "id": "signed-zero-targets",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 1056964608
+          }
+        ],
+        [
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        2,
+        1,
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ],
+      "origin": "Independent IEEE category and exact arithmetic controls; log(2) rounded from a 100-digit decimal calculation, never a candidate output."
+    },
+    {
+      "id": "zero-target-zero-input",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1,
+        1,
+        [
+          {
+            "f32_bits": 2143289344
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ],
+      "origin": "Independent IEEE category and exact arithmetic controls; log(2) rounded from a 100-digit decimal calculation, never a candidate output."
+    },
+    {
+      "id": "zero-target-nan-input",
+      "arguments": [
+        [
+          {
+            "f32_bits": 2143289344
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1,
+        1,
+        [
+          {
+            "f32_bits": 2143289344
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ],
+      "origin": "Independent IEEE category and exact arithmetic controls; log(2) rounded from a 100-digit decimal calculation, never a candidate output."
+    },
+    {
+      "id": "negative-target",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 3212836864
+          }
+        ],
+        1,
+        1,
+        [
+          {
+            "f32_bits": 2143289344
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ],
+      "origin": "Independent IEEE category and exact arithmetic controls; log(2) rounded from a 100-digit decimal calculation, never a candidate output."
+    },
+    {
+      "id": "infinite-log",
+      "arguments": [
+        [
+          {
+            "f32_bits": 2139095040
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1,
+        [
+          {
+            "f32_bits": 4286578688
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ],
+      "origin": "Independent IEEE category and exact arithmetic controls; log(2) rounded from a 100-digit decimal calculation, never a candidate output."
+    },
+    {
+      "id": "negative-infinite-log",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1,
+        [
+          {
+            "f32_bits": 2139095040
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ],
+      "origin": "Independent IEEE category and exact arithmetic controls; log(2) rounded from a 100-digit decimal calculation, never a candidate output."
+    },
+    {
+      "id": "empty-nonbatch",
+      "arguments": [
+        [],
+        [],
+        0,
+        2,
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ],
+      "origin": "Independent IEEE category and exact arithmetic controls; log(2) rounded from a 100-digit decimal calculation, never a candidate output."
+    },
+    {
+      "id": "empty-batch",
+      "arguments": [
+        [],
+        [],
+        0,
+        0,
+        [
+          {
+            "f32_bits": 2143289344
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ],
+      "origin": "Independent IEEE category and exact arithmetic controls; log(2) rounded from a 100-digit decimal calculation, never a candidate output."
+    }
+  ],
+  "invalid_pairs": [
+    {
+      "id": "unit-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1,
+        [
+          {
+            "f32_bits": 1134592000
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "positive-log-half-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1056964608
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1,
+        [
+          {
+            "f32_bits": 1134592000
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "negative-log-two-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1,
+        [
+          {
+            "f32_bits": 1134592000
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "batch-division-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1056964608
+          },
+          {
+            "f32_bits": 1056964608
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        2,
+        2,
+        [
+          {
+            "f32_bits": 1134592000
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "batchmean-not-elementmean-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1056964608
+          },
+          {
+            "f32_bits": 1056964608
+          },
+          {
+            "f32_bits": 1056964608
+          },
+          {
+            "f32_bits": 1056964608
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        4,
+        2,
+        [
+          {
+            "f32_bits": 1134592000
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "target-log-two-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        1,
+        1,
+        [
+          {
+            "f32_bits": 1134592000
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "self-cancellation-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        1,
+        1,
+        [
+          {
+            "f32_bits": 1134592000
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "signed-zero-targets-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 1056964608
+          }
+        ],
+        [
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        2,
+        1,
+        [
+          {
+            "f32_bits": 1134592000
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zero-target-zero-input-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1,
+        1,
+        [
+          {
+            "f32_bits": 1134592000
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zero-target-nan-input-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 2143289344
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1,
+        1,
+        [
+          {
+            "f32_bits": 1134592000
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "negative-target-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 3212836864
+          }
+        ],
+        1,
+        1,
+        [
+          {
+            "f32_bits": 1134592000
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "infinite-log-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 2139095040
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1,
+        [
+          {
+            "f32_bits": 1134592000
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "negative-infinite-log-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1,
+        [
+          {
+            "f32_bits": 1134592000
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "empty-nonbatch-wrong-output",
+      "arguments": [
+        [],
+        [],
+        0,
+        2,
+        [
+          {
+            "f32_bits": 1134592000
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "empty-batch-wrong-output",
+      "arguments": [
+        [],
+        [],
+        0,
+        0,
+        [
+          {
+            "f32_bits": 1134592000
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "gpu_cases": [
+    {
+      "id": "unit",
+      "scalars": {
+        "n": 1,
+        "rows": 1
+      },
+      "inputs": {
+        "a": [
+          1065353216
+        ],
+        "b": [
+          1065353216
+        ]
+      },
+      "expected": {
+        "y": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "positive-log-half",
+      "scalars": {
+        "n": 1,
+        "rows": 1
+      },
+      "inputs": {
+        "a": [
+          1056964608
+        ],
+        "b": [
+          1065353216
+        ]
+      },
+      "expected": {
+        "y": [
+          1060205080
+        ]
+      }
+    },
+    {
+      "id": "negative-log-two",
+      "scalars": {
+        "n": 1,
+        "rows": 1
+      },
+      "inputs": {
+        "a": [
+          1073741824
+        ],
+        "b": [
+          1065353216
+        ]
+      },
+      "expected": {
+        "y": [
+          3207688728
+        ]
+      }
+    },
+    {
+      "id": "batch-division",
+      "scalars": {
+        "n": 2,
+        "rows": 2
+      },
+      "inputs": {
+        "a": [
+          1056964608,
+          1056964608
+        ],
+        "b": [
+          1065353216,
+          1065353216
+        ]
+      },
+      "expected": {
+        "y": [
+          1060205080
+        ]
+      }
+    },
+    {
+      "id": "batchmean-not-elementmean",
+      "scalars": {
+        "n": 4,
+        "rows": 2
+      },
+      "inputs": {
+        "a": [
+          1056964608,
+          1056964608,
+          1056964608,
+          1056964608
+        ],
+        "b": [
+          1065353216,
+          1065353216,
+          1065353216,
+          1065353216
+        ]
+      },
+      "expected": {
+        "y": [
+          1068593688
+        ]
+      }
+    },
+    {
+      "id": "target-log-two",
+      "scalars": {
+        "n": 1,
+        "rows": 1
+      },
+      "inputs": {
+        "a": [
+          1065353216
+        ],
+        "b": [
+          1073741824
+        ]
+      },
+      "expected": {
+        "y": [
+          1068593688
+        ]
+      }
+    },
+    {
+      "id": "self-cancellation",
+      "scalars": {
+        "n": 1,
+        "rows": 1
+      },
+      "inputs": {
+        "a": [
+          1073741824
+        ],
+        "b": [
+          1073741824
+        ]
+      },
+      "expected": {
+        "y": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "signed-zero-targets",
+      "scalars": {
+        "n": 2,
+        "rows": 1
+      },
+      "inputs": {
+        "a": [
+          1073741824,
+          1056964608
+        ],
+        "b": [
+          2147483648,
+          0
+        ]
+      },
+      "expected": {
+        "y": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "zero-target-zero-input",
+      "scalars": {
+        "n": 1,
+        "rows": 1
+      },
+      "inputs": {
+        "a": [
+          0
+        ],
+        "b": [
+          0
+        ]
+      },
+      "expected": {
+        "y": [
+          2143289344
+        ]
+      }
+    },
+    {
+      "id": "zero-target-nan-input",
+      "scalars": {
+        "n": 1,
+        "rows": 1
+      },
+      "inputs": {
+        "a": [
+          2143289344
+        ],
+        "b": [
+          0
+        ]
+      },
+      "expected": {
+        "y": [
+          2143289344
+        ]
+      }
+    },
+    {
+      "id": "negative-target",
+      "scalars": {
+        "n": 1,
+        "rows": 1
+      },
+      "inputs": {
+        "a": [
+          1065353216
+        ],
+        "b": [
+          3212836864
+        ]
+      },
+      "expected": {
+        "y": [
+          2143289344
+        ]
+      }
+    },
+    {
+      "id": "infinite-log",
+      "scalars": {
+        "n": 1,
+        "rows": 1
+      },
+      "inputs": {
+        "a": [
+          2139095040
+        ],
+        "b": [
+          1065353216
+        ]
+      },
+      "expected": {
+        "y": [
+          4286578688
+        ]
+      }
+    },
+    {
+      "id": "negative-infinite-log",
+      "scalars": {
+        "n": 1,
+        "rows": 1
+      },
+      "inputs": {
+        "a": [
+          0
+        ],
+        "b": [
+          1065353216
+        ]
+      },
+      "expected": {
+        "y": [
+          2139095040
+        ]
+      }
+    },
+    {
+      "id": "empty-nonbatch",
+      "scalars": {
+        "n": 0,
+        "rows": 2
+      },
+      "inputs": {
+        "a": [],
+        "b": []
+      },
+      "expected": {
+        "y": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "empty-batch",
+      "scalars": {
+        "n": 0,
+        "rows": 0
+      },
+      "inputs": {
+        "a": [],
+        "b": []
+      },
+      "expected": {
+        "y": [
+          2143289344
+        ]
+      }
+    }
+  ]
+}

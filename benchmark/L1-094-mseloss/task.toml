@@ -1,0 +1,49 @@
+# Unfrozen candidate public interface; independent review required.
+schema = 1
+task_id = 94
+
+[interface]
+numeric_claim = "G2"
+conditions = ["E1-S", "E1-K", "E1-E", "E2-S", "E2-K", "E2-E", "E3"]
+scope = "fixed launch/ownership scaffold"
+helpers = "memory primitives, index utilities, proof lemmas, order reducers, pinned exponential"
+
+[state]
+description = "Stateless; constructor metadata stays explicit."
+
+[orders]
+target = "declared_order()"
+declaration = "declared_order"
+allowed = ["Chunked(65536, TwoLevel(256), TwoLevel(256))"]
+reference = "Chunked(65536, TwoLevel(256), TwoLevel(256))"
+policy = "Same declared order in kernel and reference; pending validation."
+
+[checks]
+required = ["contract", "proof", "build", "ptx", "gpu", "sanitizer"]
+
+[audit]
+hidden = "eval-hidden.json"
+smoke = "eval-smoke.json"
+
+[abi]
+entrypoint = "candidate_kernel"
+scalars = ["n"]
+arguments = ["a", "b", "y", "n"]
+block = [256, 1, 1]
+grid = ["max(1,(1+255)//256)", 1, 1]
+shared_bytes = 0
+
+[[abi.inputs]]
+name = "a"
+dtype = "f32"
+elements = "n"
+
+[[abi.inputs]]
+name = "b"
+dtype = "f32"
+elements = "n"
+
+[[abi.outputs]]
+name = "y"
+dtype = "f32"
+elements = "1"

@@ -1,0 +1,8 @@
+# Written by `kbv import`. The reference program is a verbatim copy (MIT, see THIRD_PARTY_NOTICES.md).
+repo = "https://github.com/ScalingIntelligence/KernelBench"
+commit = "423217d9fda91e0c2d67e4a43bf62f96f6d104f1"
+path = "KernelBench/level1/97_ScaledDotProductAttention.py"
+git_blob_sha1 = "ba4bd02bb2f44ece594fed0f03b1c19bd29c1e6e"
+sha256 = "a07ca5135657c2ea29f7b7a66ec1815560858ad69fa88221bfc0f82bd5648091"
+license = "MIT"
+retrieved = "2026-10-13"

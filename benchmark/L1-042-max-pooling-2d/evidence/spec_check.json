@@ -1,0 +1,477 @@
+{
+ "date": "2026-11-07",
+ "details": {
+  "claim": "G2E",
+  "cuda_memory": {
+   "capabilities": {
+    "concurrent_managed_access": true,
+    "managed_memory": true
+   },
+   "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+   "cublas_workspaces_released_after_execution": true,
+   "cuda_allocator_error": 0,
+   "cuda_runtime_sha256": "96c42e418cec19054186b9429c321603cc190bf26a18104e19408117a2a817b0",
+   "device_capacity_bytes": 8219328512,
+   "host_reserve_bytes": 4294967296,
+   "initial_host_available_bytes": 54396776448,
+   "library_sha256": "7e2791097931382faf0abb2f8c6fd93e4eaaffc7def7b1eb5d1cfd467682e686",
+   "limit_bytes": 47244640256,
+   "live_backing_bytes_after_cleanup": 0,
+   "mode": "managed",
+   "paging": "CUDA managed global attachment; GPU operations unchanged",
+   "peak_backing_bytes": 2097152,
+   "performance_measured": false,
+   "source_sha256": "a1b9f17717d48bf4a6fbe52060140007a8af1109357969a144ef2d597358f507"
+  },
+  "cudnn_benchmark": false,
+  "cudnn_deterministic": false,
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3070",
+  "math_protocol": "cuda-fp32-backend-states-v4",
+  "order": null,
+  "pytorch": "2.14.0+cu130",
+  "specdiff": {
+   "against_frozen": null,
+   "self_check": {
+    "controls": {
+     "CTL_POST_NEW": "not detected",
+     "CTL_PRE_OLD": "not detected"
+    },
+    "detail": "",
+    "not_weaker": true,
+    "obligations": {
+     "A1": "PROVED",
+     "A2": "PROVED",
+     "B1": "PROVED",
+     "B2": "PROVED"
+    },
+    "shared": [
+     "cell_ok",
+     "pool_bits",
+     "post",
+     "pre",
+     "step",
+     "win"
+    ],
+    "verdict": "EQUIVALENT"
+   }
+  },
+  "stage_complete": true,
+  "tf32": {
+   "cuda.matmul.allow_tf32": false,
+   "cudnn.allow_tf32": false
+  },
+  "v2": [
+   {
+    "case": "task params (2,3,17,19)",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": []
+   },
+   {
+    "case": "k3 s2 p1 d2 (1,2,23,20)",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": []
+   },
+   {
+    "case": "k2 s2 p0 d1 (2,2,16,15)",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": []
+   },
+   {
+    "case": "k5 s3 p2 d1 (1,3,31,29)",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": []
+   },
+   {
+    "case": "k1 s1 p0 d1 (1,1,4,5)",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": []
+   },
+   {
+    "case": "all negative (1,2,9,9)",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "-inf padding, not 0",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": []
+   },
+   {
+    "case": "original distribution (2,4,32,32)",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2a",
+    "task_graphs": []
+   },
+   {
+    "case": "tie -0 then +0",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "ties keep the earlier value",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "tie +0 then -0",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "two NaNs",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "the last NaN in scan order wins, payload preserved",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "NaN then number",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "signalling NaN",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "not quieted",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "all -inf",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   },
+   {
+    "case": "padding is -inf",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "detail": "equal",
+    "note": "",
+    "result": "PASS",
+    "suite": "v2c",
+    "task_graphs": []
+   }
+  ],
+  "v2b64": {
+   "reason": "no floating-point arithmetic; every V2 probe compares bitwise at float32",
+   "result": "N/A"
+  },
+  "v2b_tol": null,
+  "v3": [
+   {
+    "case": "task params (2,3,17,19)",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "window-missing-last-row",
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "k3 s2 p1 d2 (1,2,23,20)",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 7,
+    "rejected": [
+     "zero-padding",
+     "window-missing-last-row",
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "k2 s2 p0 d1 (2,2,16,15)",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "window-missing-last-row",
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "k5 s3 p2 d1 (1,3,31,29)",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "window-missing-last-row",
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "k1 s1 p0 d1 (1,1,4,5)",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 5,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "all negative (1,2,9,9)",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 7,
+    "rejected": [
+     "zero-padding",
+     "window-missing-last-row",
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "original distribution (2,4,32,32)",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 6,
+    "rejected": [
+     "window-missing-last-row",
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros",
+     "swap-first-last",
+     "shift-by-one"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "tie -0 then +0",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 4,
+    "rejected": [
+     "ties-keep-later",
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "tie +0 then -0",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 3,
+    "rejected": [
+     "ties-keep-later",
+     "flip-lowest-bit",
+     "flip-sign-first"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "two NaNs",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 5,
+    "rejected": [
+     "first-nan-wins",
+     "nan-ignored",
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "NaN then number",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 3,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "signalling NaN",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 3,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "all -inf",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 3,
+    "rejected": [
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   },
+   {
+    "case": "padding is -inf",
+    "cudnn_deterministic": false,
+    "cudnn_tf32": false,
+    "framework_witness_satisfies_post": true,
+    "output_mutants": 5,
+    "rejected": [
+     "zero-padding",
+     "window-missing-last-row",
+     "flip-lowest-bit",
+     "flip-sign-first",
+     "all-zeros"
+    ],
+    "result": "PASS",
+    "survivors": [],
+    "witness_satisfies_post": true
+   }
+  ]
+ },
+ "entry": "L1-042-max-pooling-2d",
+ "generated_by": "kbv 0.1.0",
+ "result": "PASS",
+ "sources": {
+  "TCB.toml": "221dac6752eb077646bd5c92773a94922583eff3de5465b5af50e8cd82af07bd",
+  "adapter.py": "3e588c837fe862d951e04c05de105f6700721981c61a15e2d06c5cace27f3993",
+  "kbv.toml": "071dc427a12ab918633a8e10041e4e56fce12c4f10d9284eb157da82bde7b1e4",
+  "lib/kbv_conv/src/lib.rs": "9d9def6374344bf96c5eba97d454583fac32f04070acee58b7a47e34dc39ba40",
+  "lib/kbv_idx/src/lib.rs": "3e2861d3f78fe3f796bbc641bb5cbd6b0d3095f3fb7703ecafed1e44181ad2d0",
+  "lib/kbv_moments/src/lib.rs": "c9451de309efa9092f654f8b65573ed98de492846e6880878157f2de2f228a3d",
+  "lib/kbv_moments_gpu/src/lib.rs": "50b1d81e2cf7be074bff9ea3c68aa32fd85aba83fd5a7ee408d3d25a511a994c",
+  "lib/kbv_orders/src/lib.rs": "c2f3aff29588cbf632b3a85a5252d6773479d549bc601b203f06e849b16cc8b9",
+  "lib/kbv_plans/src/lib.rs": "50e6f0d441979d5c6de0a2327771eb19538118d8818d23476955db531823208b",
+  "lib/kbv_pool/src/lib.rs": "2657409022f83c590ce1d5651f0d0868d4310cd62e4c186279795f5fa5ff40f9",
+  "lib/kbv_skeleton/src/lib.rs": "963d134dc71848fd4f9ecbe1d3ae1d0600f622c0081e5ea54646db33e5609b36",
+  "provenance/reference.py": "615a5a6d6baa0d13774cc17b305dd0588625e13a829bdef16395f5cd101e06bc",
+  "semantics.md": "146161b5de559dca7bd0c58e6136892ceb96d00eec23369fe0787901db97e4b4",
+  "spec/ref_exec.rs": "874985b4b846073f4853871764363f724c840bba7258cfc3d596c4c0fed2a80e",
+  "spec/spec.rs": "f533dd107f4affe1376299ea70a6bd5900923c6f7e096aef308d56f43dd1e798"
+ },
+ "stage": "spec_check",
+ "tcb_version": "0.15-kfloat-reproducible-toolchain",
+ "toolchain": {
+  "rustc": "1.99.1-x86_64-unknown-linux-gnu",
+  "verus": "0.2026.10.18.7d82994"
+ }
+}

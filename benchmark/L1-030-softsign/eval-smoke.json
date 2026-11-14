@@ -1,0 +1,157 @@
+{
+  "valid_inputs": [
+    {
+      "id": "dyadic-signs",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 3212836864
+          },
+          {
+            "f32_bits": 1077936128
+          },
+          {
+            "f32_bits": 3225419776
+          }
+        ]
+      ]
+    }
+  ],
+  "invalid_inputs": [],
+  "legitimate_pairs": [
+    {
+      "id": "dyadic-signs",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 3212836864
+          },
+          {
+            "f32_bits": 1077936128
+          },
+          {
+            "f32_bits": 3225419776
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 1056964608
+          },
+          {
+            "f32_bits": 3204448256
+          },
+          {
+            "f32_bits": 1061158912
+          },
+          {
+            "f32_bits": 3208642560
+          }
+        ]
+      ],
+      "origin": "independent analytic control; replayed against native reference and device before freezing"
+    }
+  ],
+  "invalid_pairs": [
+    {
+      "id": "dyadic-signs-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 3212836864
+          },
+          {
+            "f32_bits": 1077936128
+          },
+          {
+            "f32_bits": 3225419776
+          }
+        ],
+        [
+          {
+            "f32_bits": 1099431936
+          },
+          {
+            "f32_bits": 1099431936
+          },
+          {
+            "f32_bits": 1099431936
+          },
+          {
+            "f32_bits": 1099431936
+          },
+          {
+            "f32_bits": 1099431936
+          },
+          {
+            "f32_bits": 1099431936
+          }
+        ]
+      ],
+      "origin": "independent wrong-output/length control"
+    }
+  ],
+  "gpu_cases": [
+    {
+      "id": "dyadic-signs",
+      "scalars": {
+        "n": 6
+      },
+      "inputs": {
+        "x": [
+          0,
+          2147483648,
+          1065353216,
+          3212836864,
+          1077936128,
+          3225419776
+        ]
+      },
+      "expected": {
+        "y": [
+          0,
+          2147483648,
+          1056964608,
+          3204448256,
+          1061158912,
+          3208642560
+        ]
+      }
+    }
+  ],
+  "not_applicable": {
+    "invalid_inputs": "The public precondition is true for every input sequence."
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "invalid_inputs": [
+    {
+      "arguments": [
+        [
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 3212836864
+          }
+        ],
+        1,
+        2,
+        2,
+        2,
+        1,
+        0,
+        1
+      ],
+      "id": "000-tie -0 then +0-shape"
+    }
+  ],
+  "invalid_pairs": [
+    {
+      "arguments": [
+        [
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 3212836864
+          },
+          {
+            "f32_bits": 3212836864
+          }
+        ],
+        1,
+        2,
+        2,
+        2,
+        1,
+        0,
+        1,
+        [
+          {
+            "f32_bits": 0
+          }
+        ]
+      ],
+      "id": "000-tie -0 then +0-cell-0-00000000",
+      "origin": "independent reference predicate rejects changed output"
+    }
+  ],
+  "legitimate_pairs": [
+    {
+      "arguments": [
+        [
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 3212836864
+          },
+          {
+            "f32_bits": 3212836864
+          }
+        ],
+        1,
+        2,
+        2,
+        2,
+        1,
+        0,
+        1,
+        [
+          {
+            "f32_bits": 2147483648
+          }
+        ]
+      ],
+      "id": "000-tie -0 then +0",
+      "origin": "verified CPU reference replay"
+    }
+  ],
+  "valid_inputs": [
+    {
+      "arguments": [
+        [
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 3212836864
+          },
+          {
+            "f32_bits": 3212836864
+          }
+        ],
+        1,
+        2,
+        2,
+        2,
+        1,
+        0,
+        1
+      ],
+      "id": "000-tie -0 then +0"
+    }
+  ]
+}

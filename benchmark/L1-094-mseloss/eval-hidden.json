@@ -1,0 +1,323 @@
+{
+  "valid_inputs": [
+    {
+      "id": "hidden-analytic-valid",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 1077936128
+          },
+          {
+            "f32_bits": 1082130432
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        4
+      ]
+    },
+    {
+      "id": "independent-rule-input",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        2
+      ]
+    }
+  ],
+  "invalid_inputs": [
+    {
+      "id": "hidden-wrong-input-length",
+      "arguments": [
+        [],
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        4
+      ]
+    }
+  ],
+  "legitimate_pairs": [
+    {
+      "id": "hidden-analytic-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 1077936128
+          },
+          {
+            "f32_bits": 1082130432
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        4,
+        [
+          {
+            "f32_bits": 1089470464
+          }
+        ],
+        {
+          "order": [
+            "Chunked",
+            65536,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "independent-rule-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        2,
+        [
+          {
+            "f32_bits": 1056964608
+          }
+        ],
+        {
+          "order": [
+            "Chunked",
+            65536,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "invalid_pairs": [
+    {
+      "id": "hidden-perturbed-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 1077936128
+          },
+          {
+            "f32_bits": 1082130432
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        4,
+        [
+          {
+            "f32_bits": 1092091904
+          }
+        ],
+        {
+          "order": [
+            "Chunked",
+            65536,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "independent-rule-control",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        2,
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        {
+          "order": [
+            "Chunked",
+            65536,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "gpu_cases": [
+    {
+      "id": "hidden-analytic-output",
+      "inputs": {
+        "a": [
+          1065353216,
+          1073741824,
+          1077936128,
+          1082130432
+        ],
+        "b": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "scalars": {
+        "n": 4
+      },
+      "expected": {
+        "y": [
+          1089470464
+        ]
+      }
+    },
+    {
+      "id": "independent-rule-output",
+      "inputs": {
+        "a": [
+          1065353216,
+          0
+        ],
+        "b": [
+          0,
+          0
+        ]
+      },
+      "scalars": {
+        "n": 2
+      },
+      "expected": {
+        "y": [
+          1056964608
+        ]
+      }
+    }
+  ]
+}

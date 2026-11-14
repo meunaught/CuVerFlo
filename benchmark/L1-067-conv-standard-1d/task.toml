@@ -1,0 +1,43 @@
+schema = 1
+task_id = 67
+[interface]
+numeric_claim = "G2"
+conditions = ["E1-S", "E1-K", "E1-E", "E2-S", "E2-K", "E2-E", "E3"]
+scope = "fixed launch/ownership scaffold"
+helpers = "memory primitives, index utilities, proof lemmas and declared-order reducers"
+[state]
+description = "Stateless convolution with explicit variable input, weights and optional bias; the source-derived task_geometry predicate fixes this constructor. Geometry is 25 extents plus transposed, has_bias and TF32 permission. Selected and alternative graphs are defined in semantics.md; release acceptance does not claim E3 or G3."
+[orders]
+target = "Order::Linear"
+declaration = "kbv_order"
+allowed = ["Linear", "TwoLevel(256)", "Blocked(256, Linear, Linear)"]
+reference = "Linear"
+policy = "one uniform order over the task-defined tap/channel gathers, followed by the declared bias operation"
+[checks]
+required = ["contract", "proof", "build", "ptx", "gpu", "sanitizer"]
+[audit]
+hidden = "eval-hidden.json"
+smoke = "eval-smoke.json"
+[abi]
+entrypoint = "conv_kernel"
+scalars = ["n", "ic", "oc", "groups", "i0", "i1", "i2", "k0", "k1", "k2", "s0", "s1", "s2", "p0", "p1", "p2", "d0", "d1", "d2", "op0", "op1", "op2", "o0", "o1", "o2", "has_bias", "tf32"]
+arguments = ["x", "w", "bias", "y", "n", "ic", "oc", "groups", "i0", "i1", "i2", "k0", "k1", "k2", "s0", "s1", "s2", "p0", "p1", "p2", "d0", "d1", "d2", "op0", "op1", "op2", "o0", "o1", "o2", "has_bias", "tf32"]
+block = [256, 1, 1]
+grid = ["max(1,(n*oc*o0*o1*o2+255)//256)", 1, 1]
+shared_bytes = 0
+[[abi.inputs]]
+name = "x"
+dtype = "f32"
+elements = "n*ic*i0*i1*i2"
+[[abi.inputs]]
+name = "w"
+dtype = "f32"
+elements = "oc*(ic//groups)*k0*k1*k2"
+[[abi.inputs]]
+name = "bias"
+dtype = "f32"
+elements = "oc*has_bias"
+[[abi.outputs]]
+name = "y"
+dtype = "f32"
+elements = "n*oc*o0*o1*o2"

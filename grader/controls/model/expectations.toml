@@ -1,0 +1,148 @@
+# Model cases written for this artifact; format in grader/model_cases.py.
+# Each negative case targets one gpu_model clause that the harness's tests/model/ suite has no case for.
+# Labels with no case here are listed, with the reason, in controls/model/UNREACHED.md.
+
+[[negative]]
+file = "controls/model/negA01_grid_bounds.rs"
+expect = "grid.bounds"
+
+[[negative]]
+file = "controls/model/negA02_grid_disjoint.rs"
+expect = "grid.disjoint"
+
+[[negative]]
+file = "controls/model/negA03_in_bounds.rs"
+expect = "in.bounds"
+
+[[negative]]
+file = "controls/model/negA04_out_i64_bounds.rs"
+expect = "out-i64.bounds"
+
+[[negative]]
+file = "controls/model/negA05_out_i64_index.rs"
+expect = "out-i64.index"
+
+[[negative]]
+file = "controls/model/negA06_out_alloc.rs"
+expect = "out.alloc"
+
+[[negative]]
+file = "controls/model/negA07_out_bounds.rs"
+expect = "out.bounds"
+
+[[negative]]
+file = "controls/model/negA08_out_index.rs"
+expect = "out.index"
+
+[[negative]]
+file = "controls/model/negA09_plan_frame.rs"
+expect = "plan.frame"
+
+[[negative]]
+file = "controls/model/negA10_plan_nonempty.rs"
+expect = "plan.nonempty"
+
+[[negative]]
+file = "controls/model/negA11_read_bounds.rs"
+expect = "read.bounds"
+
+[[negative]]
+file = "controls/model/negA12_read_index.rs"
+expect = "read.index"
+
+[[negative]]
+file = "controls/model/negA13_read_phase_alloc.rs"
+expect = "read.phase-alloc"
+
+[[negative]]
+file = "controls/model/negA14_start_i64_bid.rs"
+expect = "start-i64.bid"
+
+[[negative]]
+file = "controls/model/negA15_start_i64_block_plan.rs"
+expect = "start-i64.block-plan"
+
+[[negative]]
+file = "controls/model/negA16_start_i64_grid_covers.rs"
+expect = "start-i64.grid-covers"
+
+[[negative]]
+file = "controls/model/negA17_start_i64_grid_plan.rs"
+expect = "start-i64.grid-plan"
+
+[[negative]]
+file = "controls/model/negA18_start_i64_nthreads.rs"
+expect = "start-i64.nthreads"
+
+[[negative]]
+file = "controls/model/negA19_start_i64_tid.rs"
+expect = "start-i64.tid"
+
+[[negative]]
+file = "controls/model/negA20_start_bid.rs"
+expect = "start.bid"
+
+[[negative]]
+file = "controls/model/negA21_start_block_plan.rs"
+expect = "start.block-plan"
+
+[[negative]]
+file = "controls/model/negA22_start_grid_plan.rs"
+expect = "start.grid-plan"
+
+[[negative]]
+file = "controls/model/negA23_start_nthreads.rs"
+expect = "start.nthreads"
+
+[[negative]]
+file = "controls/model/negA24_start_tid.rs"
+expect = "start.tid"
+
+[[negative]]
+file = "controls/model/negA25_sync_plan.rs"
+expect = "sync.plan"
+
+[[negative]]
+file = "controls/model/negA26_write_alloc.rs"
+expect = "write.alloc"
+
+[[negative]]
+file = "controls/model/negA27_write_index.rs"
+expect = "write.index"
+
+[[negative]]
+file = "controls/model/negA28_write_phase.rs"
+expect = "write.phase"
+
+[[negative]]
+file = "controls/model/negA29_write_phase_alloc.rs"
+expect = "write.phase-alloc"
+
+[[negative]]
+file = "controls/model/negF1_add_zero_identity.rs"
+expect = "client-assertion"
+
+[[negative]]
+file = "controls/model/negF2_add_exact.rs"
+expect = "client-assertion"
+
+[[negative]]
+file = "controls/model/negF3_fma_is_mul_add.rs"
+expect = "client-assertion"
+
+[[negative]]
+file = "controls/model/negF4_add_associative.rs"
+expect = "client-assertion"
+
+[[negative]]
+file = "controls/model/negF5_nan_equals_itself.rs"
+expect = "client-assertion"
+
+# Two claims about how the float axioms reach a kernel. Each must be rejected in its own file.
+[[negative]]
+file = "controls/model/negF6_rounding_is_opt_in.rs"
+expect = "client-assertion"
+
+[[negative]]
+file = "controls/model/negF7_f64_has_no_axioms.rs"
+expect = "client-assertion"

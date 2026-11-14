@@ -1,0 +1,3406 @@
+{
+  "valid_inputs": [
+    {
+      "id": "singleton",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "channel-map",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 3212836864
+          }
+        ],
+        [
+          {
+            "f32_bits": 1077936128
+          },
+          {
+            "f32_bits": 1084227584
+          },
+          {
+            "f32_bits": 1088421888
+          },
+          {
+            "f32_bits": 1093664768
+          },
+          {
+            "f32_bits": 1095761920
+          },
+          {
+            "f32_bits": 1099431936
+          }
+        ],
+        [],
+        [
+          1,
+          2,
+          3,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "batch-and-spatial-map",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 1077936128
+          },
+          {
+            "f32_bits": 1082130432
+          },
+          {
+            "f32_bits": 1084227584
+          },
+          {
+            "f32_bits": 1086324736
+          },
+          {
+            "f32_bits": 1088421888
+          },
+          {
+            "f32_bits": 1090519040
+          }
+        ],
+        [
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 3212836864
+          },
+          {
+            "f32_bits": 3225419776
+          },
+          {
+            "f32_bits": 1082130432
+          }
+        ],
+        [],
+        [
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "zero-signs",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 2147483648
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "gradual-smallest-subnormal",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "overflow",
+      "arguments": [
+        [
+          {
+            "f32_bits": 2139095039
+          }
+        ],
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "nan-times-zero",
+      "arguments": [
+        [
+          {
+            "f32_bits": 2143289344
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "inf-times-zero",
+      "arguments": [
+        [
+          {
+            "f32_bits": 2139095040
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "infinite-product",
+      "arguments": [
+        [
+          {
+            "f32_bits": 4286578688
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "empty-batch",
+      "arguments": [
+        [],
+        [
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "nonpalindromic-spatial-filter",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "retained-shape",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [
+          {
+            "f32_bits": 1082130432
+          },
+          {
+            "f32_bits": 1084227584
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          false,
+          false,
+          false
+        ]
+      ],
+      "origin": "Retained original audit data and expected output; mechanical mapping to the public geometry ABI."
+    }
+  ],
+  "invalid_inputs": [
+    {
+      "id": "singleton-wrong-input-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "channel-map-wrong-input-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 3212836864
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1077936128
+          },
+          {
+            "f32_bits": 1084227584
+          },
+          {
+            "f32_bits": 1088421888
+          },
+          {
+            "f32_bits": 1093664768
+          },
+          {
+            "f32_bits": 1095761920
+          },
+          {
+            "f32_bits": 1099431936
+          }
+        ],
+        [],
+        [
+          1,
+          2,
+          3,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "batch-and-spatial-map-wrong-input-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 1077936128
+          },
+          {
+            "f32_bits": 1082130432
+          },
+          {
+            "f32_bits": 1084227584
+          },
+          {
+            "f32_bits": 1086324736
+          },
+          {
+            "f32_bits": 1088421888
+          },
+          {
+            "f32_bits": 1090519040
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 3212836864
+          },
+          {
+            "f32_bits": 3225419776
+          },
+          {
+            "f32_bits": 1082130432
+          }
+        ],
+        [],
+        [
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "zero-signs-wrong-input-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "gradual-smallest-subnormal-wrong-input-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "overflow-wrong-input-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 2139095039
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "nan-times-zero-wrong-input-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 2143289344
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "inf-times-zero-wrong-input-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 2139095040
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "infinite-product-wrong-input-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 4286578688
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "empty-batch-wrong-input-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "nonpalindromic-spatial-filter-wrong-input-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 1077936128
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "retained-state-missing",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          false,
+          false,
+          false
+        ]
+      ],
+      "origin": "Retained original audit data and expected output; mechanical mapping to the public geometry ABI."
+    }
+  ],
+  "legitimate_pairs": [
+    {
+      "id": "singleton",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false,
+          false
+        ],
+        [
+          {
+            "f32_bits": 1086324736
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ],
+      "origin": "independent exact hand arithmetic and IEEE categories; no candidate outputs used"
+    },
+    {
+      "id": "channel-map",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 3212836864
+          }
+        ],
+        [
+          {
+            "f32_bits": 1077936128
+          },
+          {
+            "f32_bits": 1084227584
+          },
+          {
+            "f32_bits": 1088421888
+          },
+          {
+            "f32_bits": 1093664768
+          },
+          {
+            "f32_bits": 1095761920
+          },
+          {
+            "f32_bits": 1099431936
+          }
+        ],
+        [],
+        [
+          1,
+          2,
+          3,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false,
+          false
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1077936128
+          },
+          {
+            "f32_bits": 1091567616
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ],
+      "origin": "independent exact hand arithmetic and IEEE categories; no candidate outputs used"
+    },
+    {
+      "id": "batch-and-spatial-map",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 1077936128
+          },
+          {
+            "f32_bits": 1082130432
+          },
+          {
+            "f32_bits": 1084227584
+          },
+          {
+            "f32_bits": 1086324736
+          },
+          {
+            "f32_bits": 1088421888
+          },
+          {
+            "f32_bits": 1090519040
+          }
+        ],
+        [
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 3212836864
+          },
+          {
+            "f32_bits": 3225419776
+          },
+          {
+            "f32_bits": 1082130432
+          }
+        ],
+        [],
+        [
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          false,
+          false,
+          false
+        ],
+        [
+          {
+            "f32_bits": 3212836864
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 1091567616
+          },
+          {
+            "f32_bits": 1092616192
+          },
+          {
+            "f32_bits": 1077936128
+          },
+          {
+            "f32_bits": 1082130432
+          },
+          {
+            "f32_bits": 1095761920
+          },
+          {
+            "f32_bits": 1096810496
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ],
+      "origin": "independent exact hand arithmetic and IEEE categories; no candidate outputs used"
+    },
+    {
+      "id": "zero-signs",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 2147483648
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          false,
+          false,
+          false
+        ],
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ],
+      "origin": "independent exact hand arithmetic and IEEE categories; no candidate outputs used"
+    },
+    {
+      "id": "gradual-smallest-subnormal",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false,
+          false
+        ],
+        [
+          {
+            "f32_bits": 1
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ],
+      "origin": "independent exact hand arithmetic and IEEE categories; no candidate outputs used"
+    },
+    {
+      "id": "overflow",
+      "arguments": [
+        [
+          {
+            "f32_bits": 2139095039
+          }
+        ],
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false,
+          false
+        ],
+        [
+          {
+            "f32_bits": 2139095040
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ],
+      "origin": "independent exact hand arithmetic and IEEE categories; no candidate outputs used"
+    },
+    {
+      "id": "nan-times-zero",
+      "arguments": [
+        [
+          {
+            "f32_bits": 2143289344
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false,
+          false
+        ],
+        [
+          {
+            "f32_bits": 2143289344
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ],
+      "origin": "independent exact hand arithmetic and IEEE categories; no candidate outputs used"
+    },
+    {
+      "id": "inf-times-zero",
+      "arguments": [
+        [
+          {
+            "f32_bits": 2139095040
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false,
+          false
+        ],
+        [
+          {
+            "f32_bits": 2143289344
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ],
+      "origin": "independent exact hand arithmetic and IEEE categories; no candidate outputs used"
+    },
+    {
+      "id": "infinite-product",
+      "arguments": [
+        [
+          {
+            "f32_bits": 4286578688
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false,
+          false
+        ],
+        [
+          {
+            "f32_bits": 4286578688
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ],
+      "origin": "independent exact hand arithmetic and IEEE categories; no candidate outputs used"
+    },
+    {
+      "id": "empty-batch",
+      "arguments": [
+        [],
+        [
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false,
+          false
+        ],
+        [],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ],
+      "origin": "independent exact hand arithmetic and IEEE categories; no candidate outputs used"
+    },
+    {
+      "id": "nonpalindromic-spatial-filter",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          false,
+          false,
+          false
+        ],
+        [
+          {
+            "f32_bits": 1088421888
+          },
+          {
+            "f32_bits": 1093664768
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ],
+      "origin": "independent exact hand arithmetic and IEEE categories; no candidate outputs used"
+    },
+    {
+      "id": "retained-independent-filter",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [
+          {
+            "f32_bits": 1082130432
+          },
+          {
+            "f32_bits": 1084227584
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          false,
+          false,
+          false
+        ],
+        [
+          {
+            "f32_bits": 1096810496
+          },
+          {
+            "f32_bits": 1102577664
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ],
+      "origin": "Retained original audit data and expected output; mechanical mapping to the public geometry ABI."
+    }
+  ],
+  "invalid_pairs": [
+    {
+      "id": "singleton-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false,
+          false
+        ],
+        [
+          {
+            "f32_bits": 1134592000
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "channel-map-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 3212836864
+          }
+        ],
+        [
+          {
+            "f32_bits": 1077936128
+          },
+          {
+            "f32_bits": 1084227584
+          },
+          {
+            "f32_bits": 1088421888
+          },
+          {
+            "f32_bits": 1093664768
+          },
+          {
+            "f32_bits": 1095761920
+          },
+          {
+            "f32_bits": 1099431936
+          }
+        ],
+        [],
+        [
+          1,
+          2,
+          3,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false,
+          false
+        ],
+        [
+          {
+            "f32_bits": 1134592000
+          },
+          {
+            "f32_bits": 1077936128
+          },
+          {
+            "f32_bits": 1091567616
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "batch-and-spatial-map-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 1077936128
+          },
+          {
+            "f32_bits": 1082130432
+          },
+          {
+            "f32_bits": 1084227584
+          },
+          {
+            "f32_bits": 1086324736
+          },
+          {
+            "f32_bits": 1088421888
+          },
+          {
+            "f32_bits": 1090519040
+          }
+        ],
+        [
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 3212836864
+          },
+          {
+            "f32_bits": 3225419776
+          },
+          {
+            "f32_bits": 1082130432
+          }
+        ],
+        [],
+        [
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          false,
+          false,
+          false
+        ],
+        [
+          {
+            "f32_bits": 1134592000
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 1091567616
+          },
+          {
+            "f32_bits": 1092616192
+          },
+          {
+            "f32_bits": 1077936128
+          },
+          {
+            "f32_bits": 1082130432
+          },
+          {
+            "f32_bits": 1095761920
+          },
+          {
+            "f32_bits": 1096810496
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zero-signs-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 2147483648
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          false,
+          false,
+          false
+        ],
+        [
+          {
+            "f32_bits": 1134592000
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gradual-smallest-subnormal-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false,
+          false
+        ],
+        [
+          {
+            "f32_bits": 1134592000
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "overflow-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 2139095039
+          }
+        ],
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false,
+          false
+        ],
+        [
+          {
+            "f32_bits": 1134592000
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nan-times-zero-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 2143289344
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false,
+          false
+        ],
+        [
+          {
+            "f32_bits": 1134592000
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf-times-zero-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 2139095040
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false,
+          false
+        ],
+        [
+          {
+            "f32_bits": 1134592000
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "infinite-product-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 4286578688
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false,
+          false
+        ],
+        [
+          {
+            "f32_bits": 1134592000
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "empty-batch-wrong-output",
+      "arguments": [
+        [],
+        [
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false,
+          false
+        ],
+        [
+          {
+            "f32_bits": 1134592000
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nonpalindromic-spatial-filter-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          false,
+          false,
+          false
+        ],
+        [
+          {
+            "f32_bits": 1134592000
+          },
+          {
+            "f32_bits": 1093664768
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "retained-output-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [
+          {
+            "f32_bits": 1082130432
+          },
+          {
+            "f32_bits": 1084227584
+          }
+        ],
+        [],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          false,
+          false,
+          false
+        ],
+        [],
+        {
+          "order": [
+            "Linear"
+          ]
+        }
+      ],
+      "origin": "Retained original audit data and expected output; mechanical mapping to the public geometry ABI."
+    }
+  ],
+  "gpu_cases": [
+    {
+      "id": "singleton",
+      "scalars": {
+        "n": 1,
+        "ic": 1,
+        "oc": 1,
+        "groups": 1,
+        "i0": 1,
+        "i1": 1,
+        "i2": 1,
+        "k0": 1,
+        "k1": 1,
+        "k2": 1,
+        "s0": 1,
+        "s1": 1,
+        "s2": 1,
+        "p0": 0,
+        "p1": 0,
+        "p2": 0,
+        "d0": 1,
+        "d1": 1,
+        "d2": 1,
+        "op0": 0,
+        "op1": 0,
+        "op2": 0,
+        "o0": 1,
+        "o1": 1,
+        "o2": 1,
+        "has_bias": 0,
+        "tf32": 0
+      },
+      "inputs": {
+        "x": [
+          1073741824
+        ],
+        "w": [
+          1077936128
+        ],
+        "bias": []
+      },
+      "expected": {
+        "y": [
+          1086324736
+        ]
+      }
+    },
+    {
+      "id": "channel-map",
+      "scalars": {
+        "n": 1,
+        "ic": 2,
+        "oc": 3,
+        "groups": 1,
+        "i0": 1,
+        "i1": 1,
+        "i2": 1,
+        "k0": 1,
+        "k1": 1,
+        "k2": 1,
+        "s0": 1,
+        "s1": 1,
+        "s2": 1,
+        "p0": 0,
+        "p1": 0,
+        "p2": 0,
+        "d0": 1,
+        "d1": 1,
+        "d2": 1,
+        "op0": 0,
+        "op1": 0,
+        "op2": 0,
+        "o0": 1,
+        "o1": 1,
+        "o2": 1,
+        "has_bias": 0,
+        "tf32": 0
+      },
+      "inputs": {
+        "x": [
+          1073741824,
+          3212836864
+        ],
+        "w": [
+          1077936128,
+          1084227584,
+          1088421888,
+          1093664768,
+          1095761920,
+          1099431936
+        ],
+        "bias": []
+      },
+      "expected": {
+        "y": [
+          1065353216,
+          1077936128,
+          1091567616
+        ]
+      }
+    },
+    {
+      "id": "batch-and-spatial-map",
+      "scalars": {
+        "n": 2,
+        "ic": 2,
+        "oc": 2,
+        "groups": 1,
+        "i0": 1,
+        "i1": 1,
+        "i2": 2,
+        "k0": 1,
+        "k1": 1,
+        "k2": 1,
+        "s0": 1,
+        "s1": 1,
+        "s2": 1,
+        "p0": 0,
+        "p1": 0,
+        "p2": 0,
+        "d0": 1,
+        "d1": 1,
+        "d2": 1,
+        "op0": 0,
+        "op1": 0,
+        "op2": 0,
+        "o0": 1,
+        "o1": 1,
+        "o2": 2,
+        "has_bias": 0,
+        "tf32": 0
+      },
+      "inputs": {
+        "x": [
+          1065353216,
+          1073741824,
+          1077936128,
+          1082130432,
+          1084227584,
+          1086324736,
+          1088421888,
+          1090519040
+        ],
+        "w": [
+          1073741824,
+          3212836864,
+          3225419776,
+          1082130432
+        ],
+        "bias": []
+      },
+      "expected": {
+        "y": [
+          3212836864,
+          0,
+          1091567616,
+          1092616192,
+          1077936128,
+          1082130432,
+          1095761920,
+          1096810496
+        ]
+      }
+    },
+    {
+      "id": "zero-signs",
+      "scalars": {
+        "n": 1,
+        "ic": 1,
+        "oc": 1,
+        "groups": 1,
+        "i0": 1,
+        "i1": 1,
+        "i2": 2,
+        "k0": 1,
+        "k1": 1,
+        "k2": 1,
+        "s0": 1,
+        "s1": 1,
+        "s2": 1,
+        "p0": 0,
+        "p1": 0,
+        "p2": 0,
+        "d0": 1,
+        "d1": 1,
+        "d2": 1,
+        "op0": 0,
+        "op1": 0,
+        "op2": 0,
+        "o0": 1,
+        "o1": 1,
+        "o2": 2,
+        "has_bias": 0,
+        "tf32": 0
+      },
+      "inputs": {
+        "x": [
+          0,
+          2147483648
+        ],
+        "w": [
+          1065353216
+        ],
+        "bias": []
+      },
+      "expected": {
+        "y": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "gradual-smallest-subnormal",
+      "scalars": {
+        "n": 1,
+        "ic": 1,
+        "oc": 1,
+        "groups": 1,
+        "i0": 1,
+        "i1": 1,
+        "i2": 1,
+        "k0": 1,
+        "k1": 1,
+        "k2": 1,
+        "s0": 1,
+        "s1": 1,
+        "s2": 1,
+        "p0": 0,
+        "p1": 0,
+        "p2": 0,
+        "d0": 1,
+        "d1": 1,
+        "d2": 1,
+        "op0": 0,
+        "op1": 0,
+        "op2": 0,
+        "o0": 1,
+        "o1": 1,
+        "o2": 1,
+        "has_bias": 0,
+        "tf32": 0
+      },
+      "inputs": {
+        "x": [
+          1
+        ],
+        "w": [
+          1065353216
+        ],
+        "bias": []
+      },
+      "expected": {
+        "y": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "overflow",
+      "scalars": {
+        "n": 1,
+        "ic": 1,
+        "oc": 1,
+        "groups": 1,
+        "i0": 1,
+        "i1": 1,
+        "i2": 1,
+        "k0": 1,
+        "k1": 1,
+        "k2": 1,
+        "s0": 1,
+        "s1": 1,
+        "s2": 1,
+        "p0": 0,
+        "p1": 0,
+        "p2": 0,
+        "d0": 1,
+        "d1": 1,
+        "d2": 1,
+        "op0": 0,
+        "op1": 0,
+        "op2": 0,
+        "o0": 1,
+        "o1": 1,
+        "o2": 1,
+        "has_bias": 0,
+        "tf32": 0
+      },
+      "inputs": {
+        "x": [
+          2139095039
+        ],
+        "w": [
+          1073741824
+        ],
+        "bias": []
+      },
+      "expected": {
+        "y": [
+          2139095040
+        ]
+      }
+    },
+    {
+      "id": "nan-times-zero",
+      "scalars": {
+        "n": 1,
+        "ic": 1,
+        "oc": 1,
+        "groups": 1,
+        "i0": 1,
+        "i1": 1,
+        "i2": 1,
+        "k0": 1,
+        "k1": 1,
+        "k2": 1,
+        "s0": 1,
+        "s1": 1,
+        "s2": 1,
+        "p0": 0,
+        "p1": 0,
+        "p2": 0,
+        "d0": 1,
+        "d1": 1,
+        "d2": 1,
+        "op0": 0,
+        "op1": 0,
+        "op2": 0,
+        "o0": 1,
+        "o1": 1,
+        "o2": 1,
+        "has_bias": 0,
+        "tf32": 0
+      },
+      "inputs": {
+        "x": [
+          2143289344
+        ],
+        "w": [
+          0
+        ],
+        "bias": []
+      },
+      "expected": {
+        "y": [
+          2143289344
+        ]
+      }
+    },
+    {
+      "id": "inf-times-zero",
+      "scalars": {
+        "n": 1,
+        "ic": 1,
+        "oc": 1,
+        "groups": 1,
+        "i0": 1,
+        "i1": 1,
+        "i2": 1,
+        "k0": 1,
+        "k1": 1,
+        "k2": 1,
+        "s0": 1,
+        "s1": 1,
+        "s2": 1,
+        "p0": 0,
+        "p1": 0,
+        "p2": 0,
+        "d0": 1,
+        "d1": 1,
+        "d2": 1,
+        "op0": 0,
+        "op1": 0,
+        "op2": 0,
+        "o0": 1,
+        "o1": 1,
+        "o2": 1,
+        "has_bias": 0,
+        "tf32": 0
+      },
+      "inputs": {
+        "x": [
+          2139095040
+        ],
+        "w": [
+          0
+        ],
+        "bias": []
+      },
+      "expected": {
+        "y": [
+          2143289344
+        ]
+      }
+    },
+    {
+      "id": "infinite-product",
+      "scalars": {
+        "n": 1,
+        "ic": 1,
+        "oc": 1,
+        "groups": 1,
+        "i0": 1,
+        "i1": 1,
+        "i2": 1,
+        "k0": 1,
+        "k1": 1,
+        "k2": 1,
+        "s0": 1,
+        "s1": 1,
+        "s2": 1,
+        "p0": 0,
+        "p1": 0,
+        "p2": 0,
+        "d0": 1,
+        "d1": 1,
+        "d2": 1,
+        "op0": 0,
+        "op1": 0,
+        "op2": 0,
+        "o0": 1,
+        "o1": 1,
+        "o2": 1,
+        "has_bias": 0,
+        "tf32": 0
+      },
+      "inputs": {
+        "x": [
+          4286578688
+        ],
+        "w": [
+          1065353216
+        ],
+        "bias": []
+      },
+      "expected": {
+        "y": [
+          4286578688
+        ]
+      }
+    },
+    {
+      "id": "empty-batch",
+      "scalars": {
+        "n": 0,
+        "ic": 1,
+        "oc": 1,
+        "groups": 1,
+        "i0": 1,
+        "i1": 1,
+        "i2": 1,
+        "k0": 1,
+        "k1": 1,
+        "k2": 1,
+        "s0": 1,
+        "s1": 1,
+        "s2": 1,
+        "p0": 0,
+        "p1": 0,
+        "p2": 0,
+        "d0": 1,
+        "d1": 1,
+        "d2": 1,
+        "op0": 0,
+        "op1": 0,
+        "op2": 0,
+        "o0": 1,
+        "o1": 1,
+        "o2": 1,
+        "has_bias": 0,
+        "tf32": 0
+      },
+      "inputs": {
+        "x": [],
+        "w": [
+          1077936128
+        ],
+        "bias": []
+      },
+      "expected": {
+        "y": []
+      }
+    },
+    {
+      "id": "nonpalindromic-spatial-filter",
+      "scalars": {
+        "n": 1,
+        "ic": 1,
+        "oc": 1,
+        "groups": 1,
+        "i0": 1,
+        "i1": 1,
+        "i2": 3,
+        "k0": 1,
+        "k1": 1,
+        "k2": 2,
+        "s0": 1,
+        "s1": 1,
+        "s2": 1,
+        "p0": 0,
+        "p1": 0,
+        "p2": 0,
+        "d0": 1,
+        "d1": 1,
+        "d2": 1,
+        "op0": 0,
+        "op1": 0,
+        "op2": 0,
+        "o0": 1,
+        "o1": 1,
+        "o2": 2,
+        "has_bias": 0,
+        "tf32": 0
+      },
+      "inputs": {
+        "x": [
+          1065353216,
+          1073741824,
+          1077936128
+        ],
+        "w": [
+          1065353216,
+          1077936128
+        ],
+        "bias": []
+      },
+      "expected": {
+        "y": [
+          1088421888,
+          1093664768
+        ]
+      }
+    },
+    {
+      "id": "retained-independent-filter",
+      "scalars": {
+        "n": 1,
+        "ic": 1,
+        "oc": 1,
+        "groups": 1,
+        "i0": 1,
+        "i1": 1,
+        "i2": 3,
+        "k0": 1,
+        "k1": 1,
+        "k2": 2,
+        "s0": 1,
+        "s1": 1,
+        "s2": 1,
+        "p0": 0,
+        "p1": 0,
+        "p2": 0,
+        "d0": 1,
+        "d1": 1,
+        "d2": 1,
+        "op0": 0,
+        "op1": 0,
+        "op2": 0,
+        "o0": 1,
+        "o1": 1,
+        "o2": 2,
+        "has_bias": 0,
+        "tf32": 0
+      },
+      "inputs": {
+        "x": [
+          1065353216,
+          1073741824,
+          1077936128
+        ],
+        "w": [
+          1082130432,
+          1084227584
+        ],
+        "bias": []
+      },
+      "expected": {
+        "y": [
+          1096810496,
+          1102577664
+        ]
+      }
+    }
+  ]
+}

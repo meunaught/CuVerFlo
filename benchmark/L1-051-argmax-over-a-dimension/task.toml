@@ -1,0 +1,44 @@
+# Unfrozen candidate public interface; independent review required.
+schema = 1
+task_id = 51
+
+[interface]
+numeric_claim = "G2E"
+conditions = ["E1-S", "E1-K", "E1-E", "E2-S", "E2-K", "E2-E", "E3"]
+scope = "fixed launch/ownership scaffold"
+helpers = "memory primitives, index utilities, proof lemmas, order reducers, pinned exponential"
+
+[state]
+description = "Stateless argmax over dimension 1 of [d0,d1,d2]. The y buffer carries each exact int64 index as two little-endian raw 32-bit words; f32 describes transport only, not numeric conversion. Public predicates and native reference retain integer indices."
+
+[orders]
+target = "declared_order()"
+declaration = "declared_order"
+allowed = ["Linear"]
+reference = "Linear"
+policy = "Exact int64 first-index selection; no additive order."
+
+[checks]
+required = ["contract", "proof", "build", "ptx", "gpu", "sanitizer"]
+
+[audit]
+hidden = "eval-hidden.json"
+smoke = "eval-smoke.json"
+
+[abi]
+entrypoint = "candidate_kernel"
+scalars = ["d0", "d1", "d2"]
+arguments = ["x", "y", "d0", "d1", "d2"]
+block = [256, 1, 1]
+grid = ["max(1,(d0*d2+255)//256)", 1, 1]
+shared_bytes = 0
+
+[[abi.inputs]]
+name = "x"
+dtype = "f32"
+elements = "d0*d1*d2"
+
+[[abi.outputs]]
+name = "y"
+dtype = "f32"
+elements = "2*d0*d2"

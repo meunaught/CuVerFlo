@@ -1,0 +1,183 @@
+{
+  "valid_inputs": [
+    {
+      "id": "equal-distances",
+      "arguments": [
+        [
+          {
+            "f32_bits": 3045472189
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1,
+        1
+      ]
+    }
+  ],
+  "invalid_inputs": [
+    {
+      "id": "equal-distances-shape",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1,
+        1
+      ]
+    }
+  ],
+  "legitimate_pairs": [
+    {
+      "id": "equal-distances",
+      "arguments": [
+        [
+          {
+            "f32_bits": 3045472189
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1,
+        1,
+        {
+          "f32_bits": 1065353216
+        },
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        },
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              8
+            ],
+            [
+              "TwoLevel",
+              8
+            ]
+          ]
+        }
+      ],
+      "origin": "identical distances cancel exactly; independent margin and outer-mean controls"
+    }
+  ],
+  "invalid_pairs": [
+    {
+      "id": "equal-distances-wrong-loss",
+      "arguments": [
+        [
+          {
+            "f32_bits": 3045472189
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1,
+        1,
+        {
+          "f32_bits": 1065353216
+        },
+        [
+          {
+            "f32_bits": 1099431936
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        },
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              8
+            ],
+            [
+              "TwoLevel",
+              8
+            ]
+          ]
+        }
+      ],
+      "origin": "changed scalar loss"
+    }
+  ],
+  "gpu_cases": [
+    {
+      "id": "equal-distances",
+      "scalars": {
+        "rows": 1,
+        "d": 1,
+        "margin_bits": 1065353216
+      },
+      "inputs": {
+        "a": [
+          3045472189
+        ],
+        "p": [
+          0
+        ],
+        "b": [
+          0
+        ]
+      },
+      "expected": {
+        "y": [
+          1065353216
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Entry point for reviewers. Every command builds a fresh temporary workspace; nothing here is modified.
+#   bench setup [--gpu]                   fetch the pinned tools (checksum-checked) into the tool directory
+#   bench check [--quick]                 CPU tier: trusted files, unit tests, model cases, rounding axioms, task oracles
+#   bench grade <task> <kernel.rs>        grade one answer (stages 1-8; --tier cpu stops after stage 4;
+#                                         --skip-kernelbench leaves out stage 7)
+#   bench grade-many <list>               grade many answers in one workspace: the libraries are verified once
+#   bench run-controls [--tier cpu|all]   grade every control and compare with controls/expectations.toml
+#   bench gpu-selftests                   GPU tier: the device-binding self-tests (exp, FTZ, TF32, IEEE ops)
+#   bench validate <task>                 the task's specification against PyTorch on the GPU, all allowed orders
+#   bench model-cases [FILE ...]          the model regression files only
+#   bench kfloat-cases [--list]           the trusted rounding axioms at boundary inputs, and their mutants
+#   bench ptx-cases                       the PTX-scan controls only
+#   bench compare <dir>                   compare your records with the recorded ones in expected/
+#   bench inventory [--markdown]          list every axiom, binding and uninterpreted function in the model
+#   bench tasks [--markdown]              list the tasks: claim, allowed orders, tolerance, hidden cases
+# Common options: --tools DIR (pinned tools; default $KBV_TOOLS or ./.tools). Python: $KBV_PYTHON or python3.
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+PY="${KBV_PYTHON:-python3}"
+cmd="${1:-help}"; shift || true
+case "$cmd" in
+  setup)        exec $PY "$HERE/grader/setup.py" "$@" ;;
+  check)        exec $PY "$HERE/grader/check.py" "$@" ;;
+  grade)        exec $PY "$HERE/grader/grade.py" "$@" ;;
+  grade-many)   exec $PY "$HERE/grader/grade_many.py" "$@" ;;
+  run-controls) exec $PY "$HERE/grader/run_controls.py" "$@" ;;
+  gpu-selftests) exec $PY "$HERE/grader/gpu_selftests.py" "$@" ;;
+  validate)     exec $PY "$HERE/grader/validate.py" "$@" ;;
+  ptx-cases)    exec $PY "$HERE/grader/ptx_cases.py" "$@" ;;
+  compare)      exec $PY "$HERE/grader/compare.py" "$@" ;;
+  inventory)    exec $PY "$HERE/grader/inventory.py" "$@" ;;
+  tasks)        exec $PY "$HERE/grader/tasks.py" "$@" ;;
+  model-cases)  exec $PY "$HERE/grader/model_cases.py" "$@" ;;
+  kfloat-cases) exec $PY "$HERE/grader/kfloat_cases.py" "$@" ;;
+  *) sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+esac

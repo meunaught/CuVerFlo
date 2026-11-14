@@ -1,0 +1,8 @@
+# Written by `kbv import`. The reference program is a verbatim copy (MIT, see THIRD_PARTY_NOTICES.md).
+repo = "https://github.com/ScalingIntelligence/KernelBench"
+commit = "423217d9fda91e0c2d67e4a43bf62f96f6d104f1"
+path = "KernelBench/level1/98_KLDivLoss.py"
+git_blob_sha1 = "7043a992463b8c3f41f80845b2f8ef876761fcfb"
+sha256 = "ff13e10c26851cc7262cd993dd289ad21b18dbb1dd65bb2159d7052582b1ccd5"
+license = "MIT"
+retrieved = "2026-10-15"

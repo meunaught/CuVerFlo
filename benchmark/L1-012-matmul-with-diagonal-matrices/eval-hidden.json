@@ -1,0 +1,624 @@
+{
+  "valid_inputs": [
+    {
+      "id": "rows",
+      "arguments": [
+        [
+          {
+            "f32_bits": 3221225472
+          },
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 1082130432
+          },
+          {
+            "f32_bits": 1090519040
+          },
+          {
+            "f32_bits": 1098907648
+          },
+          {
+            "f32_bits": 1107296256
+          }
+        ],
+        2,
+        3
+      ]
+    },
+    {
+      "id": "negative-zero",
+      "arguments": [
+        [
+          {
+            "f32_bits": 2147483648
+          }
+        ],
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        1,
+        1
+      ]
+    },
+    {
+      "id": "empty-columns",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [],
+        2,
+        0
+      ]
+    },
+    {
+      "id": "empty-rows",
+      "arguments": [
+        [],
+        [],
+        0,
+        3
+      ]
+    },
+    {
+      "id": "infinite-column",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 2139095040
+          },
+          {
+            "f32_bits": 2139095040
+          },
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        2,
+        2
+      ]
+    }
+  ],
+  "invalid_inputs": [
+    {
+      "id": "rows-vector-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 3221225472
+          },
+          {
+            "f32_bits": 1077936128
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 1082130432
+          },
+          {
+            "f32_bits": 1090519040
+          },
+          {
+            "f32_bits": 1098907648
+          },
+          {
+            "f32_bits": 1107296256
+          }
+        ],
+        2,
+        3
+      ]
+    },
+    {
+      "id": "negative-zero-vector-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        1,
+        1
+      ]
+    },
+    {
+      "id": "empty-columns-vector-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [],
+        2,
+        0
+      ]
+    },
+    {
+      "id": "empty-rows-vector-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [],
+        0,
+        3
+      ]
+    },
+    {
+      "id": "infinite-column-vector-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 2139095040
+          },
+          {
+            "f32_bits": 2139095040
+          },
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        2,
+        2
+      ]
+    }
+  ],
+  "legitimate_pairs": [
+    {
+      "id": "rows",
+      "arguments": [
+        [
+          {
+            "f32_bits": 3221225472
+          },
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 1082130432
+          },
+          {
+            "f32_bits": 1090519040
+          },
+          {
+            "f32_bits": 1098907648
+          },
+          {
+            "f32_bits": 1107296256
+          }
+        ],
+        2,
+        3,
+        [
+          {
+            "f32_bits": 3221225472
+          },
+          {
+            "f32_bits": 3229614080
+          },
+          {
+            "f32_bits": 3238002688
+          },
+          {
+            "f32_bits": 1103101952
+          },
+          {
+            "f32_bits": 1111490560
+          },
+          {
+            "f32_bits": 1119879168
+          }
+        ]
+      ],
+      "origin": "direct rounded products; independently specified row broadcast controls"
+    },
+    {
+      "id": "negative-zero",
+      "arguments": [
+        [
+          {
+            "f32_bits": 2147483648
+          }
+        ],
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        1,
+        1,
+        [
+          {
+            "f32_bits": 2147483648
+          }
+        ]
+      ],
+      "origin": "direct rounded products; independently specified row broadcast controls"
+    },
+    {
+      "id": "empty-columns",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [],
+        2,
+        0,
+        []
+      ],
+      "origin": "direct rounded products; independently specified row broadcast controls"
+    },
+    {
+      "id": "empty-rows",
+      "arguments": [
+        [],
+        [],
+        0,
+        3,
+        []
+      ],
+      "origin": "direct rounded products; independently specified row broadcast controls"
+    },
+    {
+      "id": "infinite-column",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 2139095040
+          },
+          {
+            "f32_bits": 2139095040
+          },
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        2,
+        2,
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 2139095040
+          },
+          {
+            "f32_bits": 2139095040
+          },
+          {
+            "f32_bits": 1086324736
+          }
+        ]
+      ],
+      "origin": "direct rounded products; independently specified row broadcast controls"
+    }
+  ],
+  "invalid_pairs": [
+    {
+      "id": "rows-wrong-value",
+      "arguments": [
+        [
+          {
+            "f32_bits": 3221225472
+          },
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 1082130432
+          },
+          {
+            "f32_bits": 1090519040
+          },
+          {
+            "f32_bits": 1098907648
+          },
+          {
+            "f32_bits": 1107296256
+          }
+        ],
+        2,
+        3,
+        [
+          {
+            "f32_bits": 1088421888
+          },
+          {
+            "f32_bits": 3229614080
+          },
+          {
+            "f32_bits": 3238002688
+          },
+          {
+            "f32_bits": 1103101952
+          },
+          {
+            "f32_bits": 1111490560
+          },
+          {
+            "f32_bits": 1119879168
+          }
+        ]
+      ],
+      "origin": "changed output violates direct product"
+    },
+    {
+      "id": "negative-zero-wrong-value",
+      "arguments": [
+        [
+          {
+            "f32_bits": 2147483648
+          }
+        ],
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        1,
+        1,
+        [
+          {
+            "f32_bits": 1088421888
+          }
+        ]
+      ],
+      "origin": "changed output violates direct product"
+    },
+    {
+      "id": "infinite-column-wrong-value",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 2139095040
+          },
+          {
+            "f32_bits": 2139095040
+          },
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        2,
+        2,
+        [
+          {
+            "f32_bits": 1088421888
+          },
+          {
+            "f32_bits": 2139095040
+          },
+          {
+            "f32_bits": 2139095040
+          },
+          {
+            "f32_bits": 1086324736
+          }
+        ]
+      ],
+      "origin": "changed output violates direct product"
+    }
+  ],
+  "gpu_cases": [
+    {
+      "id": "rows",
+      "scalars": {
+        "n": 2,
+        "m": 3
+      },
+      "inputs": {
+        "a": [
+          3221225472,
+          1077936128
+        ],
+        "x": [
+          1065353216,
+          1073741824,
+          1082130432,
+          1090519040,
+          1098907648,
+          1107296256
+        ]
+      },
+      "expected": {
+        "y": [
+          3221225472,
+          3229614080,
+          3238002688,
+          1103101952,
+          1111490560,
+          1119879168
+        ]
+      }
+    },
+    {
+      "id": "negative-zero",
+      "scalars": {
+        "n": 1,
+        "m": 1
+      },
+      "inputs": {
+        "a": [
+          2147483648
+        ],
+        "x": [
+          1073741824
+        ]
+      },
+      "expected": {
+        "y": [
+          2147483648
+        ]
+      }
+    },
+    {
+      "id": "empty-columns",
+      "scalars": {
+        "n": 2,
+        "m": 0
+      },
+      "inputs": {
+        "a": [
+          1065353216,
+          1073741824
+        ],
+        "x": []
+      },
+      "expected": {
+        "y": []
+      }
+    },
+    {
+      "id": "empty-rows",
+      "scalars": {
+        "n": 0,
+        "m": 3
+      },
+      "inputs": {
+        "a": [],
+        "x": []
+      },
+      "expected": {
+        "y": []
+      }
+    },
+    {
+      "id": "infinite-column",
+      "scalars": {
+        "n": 2,
+        "m": 2
+      },
+      "inputs": {
+        "a": [
+          1065353216,
+          1073741824
+        ],
+        "x": [
+          1065353216,
+          2139095040,
+          2139095040,
+          1077936128
+        ]
+      },
+      "expected": {
+        "y": [
+          1065353216,
+          2139095040,
+          2139095040,
+          1086324736
+        ]
+      }
+    }
+  ]
+}

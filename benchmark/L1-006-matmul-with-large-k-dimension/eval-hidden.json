@@ -1,0 +1,673 @@
+{
+  "valid_inputs": [
+    {
+      "id": "exact-index-map",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 3212836864
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [
+          {
+            "f32_bits": 1082130432
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 3221225472
+          },
+          {
+            "f32_bits": 1084227584
+          }
+        ],
+        1,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "scalar-negative-zero",
+      "arguments": [
+        [
+          {
+            "f32_bits": 2147483648
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "one-row-negative-zero",
+      "arguments": [
+        [
+          {
+            "f32_bits": 2147483648
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "empty-output",
+      "arguments": [
+        [],
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        0,
+        2,
+        3
+      ]
+    }
+  ],
+  "invalid_inputs": [
+    {
+      "id": "exact-index-map-domain",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 3212836864
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1077936128
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1082130432
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 3221225472
+          },
+          {
+            "f32_bits": 1084227584
+          }
+        ],
+        1,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "scalar-negative-zero-domain",
+      "arguments": [
+        [
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "one-row-negative-zero-domain",
+      "arguments": [
+        [
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "empty-output-domain",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        0,
+        2,
+        3
+      ]
+    }
+  ],
+  "legitimate_pairs": [
+    {
+      "id": "exact-index-map",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 3212836864
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [
+          {
+            "f32_bits": 1082130432
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 3221225472
+          },
+          {
+            "f32_bits": 1084227584
+          }
+        ],
+        1,
+        2,
+        2,
+        2,
+        [
+          {
+            "f32_bits": 1092616192
+          },
+          {
+            "f32_bits": 3212836864
+          },
+          {
+            "f32_bits": 3221225472
+          },
+          {
+            "f32_bits": 1099431936
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "Linear"
+            ],
+            [
+              "Linear"
+            ]
+          ]
+        }
+      ],
+      "origin": "independent rounded graph on exact small operands; physical index map stated in task metadata"
+    },
+    {
+      "id": "scalar-negative-zero",
+      "arguments": [
+        [
+          {
+            "f32_bits": 2147483648
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1,
+        1,
+        1,
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "Linear"
+            ],
+            [
+              "Linear"
+            ]
+          ]
+        }
+      ],
+      "origin": "independent rounded graph on exact small operands; physical index map stated in task metadata"
+    },
+    {
+      "id": "one-row-negative-zero",
+      "arguments": [
+        [
+          {
+            "f32_bits": 2147483648
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1,
+        1,
+        2,
+        [
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 2147483648
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "Linear"
+            ],
+            [
+              "Linear"
+            ]
+          ]
+        }
+      ],
+      "origin": "independent rounded graph on exact small operands; physical index map stated in task metadata"
+    },
+    {
+      "id": "empty-output",
+      "arguments": [
+        [],
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        0,
+        2,
+        3,
+        [],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "Linear"
+            ],
+            [
+              "Linear"
+            ]
+          ]
+        }
+      ],
+      "origin": "independent rounded graph on exact small operands; physical index map stated in task metadata"
+    }
+  ],
+  "invalid_pairs": [
+    {
+      "id": "exact-index-map-wrong-first-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 3212836864
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1077936128
+          }
+        ],
+        [
+          {
+            "f32_bits": 1082130432
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 3221225472
+          },
+          {
+            "f32_bits": 1084227584
+          }
+        ],
+        1,
+        2,
+        2,
+        2,
+        [
+          {
+            "f32_bits": 1088421888
+          },
+          {
+            "f32_bits": 3212836864
+          },
+          {
+            "f32_bits": 3221225472
+          },
+          {
+            "f32_bits": 1099431936
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "Linear"
+            ],
+            [
+              "Linear"
+            ]
+          ]
+        }
+      ],
+      "origin": "changed output violates exact declared-order result"
+    },
+    {
+      "id": "scalar-negative-zero-wrong-first-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 2147483648
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1,
+        1,
+        1,
+        [
+          {
+            "f32_bits": 1088421888
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "Linear"
+            ],
+            [
+              "Linear"
+            ]
+          ]
+        }
+      ],
+      "origin": "changed output violates exact declared-order result"
+    },
+    {
+      "id": "one-row-negative-zero-wrong-first-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 2147483648
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1,
+        1,
+        2,
+        [
+          {
+            "f32_bits": 1088421888
+          },
+          {
+            "f32_bits": 2147483648
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "Linear"
+            ],
+            [
+              "Linear"
+            ]
+          ]
+        }
+      ],
+      "origin": "changed output violates exact declared-order result"
+    }
+  ],
+  "gpu_cases": [
+    {
+      "id": "exact-index-map",
+      "scalars": {
+        "batch": 1,
+        "m": 2,
+        "k": 2,
+        "n": 2
+      },
+      "inputs": {
+        "a": [
+          1073741824,
+          3212836864,
+          1065353216,
+          1077936128
+        ],
+        "b": [
+          1082130432,
+          1073741824,
+          3221225472,
+          1084227584
+        ]
+      },
+      "expected": {
+        "y": [
+          1092616192,
+          3212836864,
+          3221225472,
+          1099431936
+        ]
+      }
+    },
+    {
+      "id": "scalar-negative-zero",
+      "scalars": {
+        "batch": 1,
+        "m": 1,
+        "k": 1,
+        "n": 1
+      },
+      "inputs": {
+        "a": [
+          2147483648
+        ],
+        "b": [
+          1065353216
+        ]
+      },
+      "expected": {
+        "y": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "one-row-negative-zero",
+      "scalars": {
+        "batch": 1,
+        "m": 1,
+        "k": 1,
+        "n": 2
+      },
+      "inputs": {
+        "a": [
+          2147483648
+        ],
+        "b": [
+          1065353216,
+          1065353216
+        ]
+      },
+      "expected": {
+        "y": [
+          2147483648,
+          2147483648
+        ]
+      }
+    },
+    {
+      "id": "empty-output",
+      "scalars": {
+        "batch": 1,
+        "m": 0,
+        "k": 2,
+        "n": 3
+      },
+      "inputs": {
+        "a": [],
+        "b": [
+          1065353216,
+          1065353216,
+          1065353216,
+          1065353216,
+          1065353216,
+          1065353216
+        ]
+      },
+      "expected": {
+        "y": []
+      }
+    }
+  ]
+}

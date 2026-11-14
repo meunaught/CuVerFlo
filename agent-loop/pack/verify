@@ -1,0 +1,14 @@
+#!/bin/sh
+# Send kernel.rs to the verifier and print its feedback.
+#   ./verify            checks ./kernel.rs
+# Exit status: 0 accepted by stages 1-4; 1 not accepted; 3 no verifier calls left; 4 the verifier
+# itself failed (that call is not counted: call again).
+here="$(cd "$(dirname "$0")" && pwd)"
+url="${A4_VERIFY_URL:-$(cat "$here/.verify-url" 2>/dev/null)}"
+[ -n "$url" ] || { echo "verify: no verifier address" >&2; exit 4; }
+[ -f "$here/kernel.rs" ] || { echo "verify: no kernel.rs in $here" >&2; exit 1; }
+out="$(mktemp)" || exit 4
+code="$(curl -sS --max-time 3600 -o "$out" -w '%{http_code}' -H 'Content-Type: application/octet-stream' \
+        --data-binary "@$here/kernel.rs" "$url")" || { rm -f "$out"; echo "verify: could not reach the verifier" >&2; exit 4; }
+cat "$out"; rm -f "$out"
+case "$code" in 200) exit 0 ;; 422) exit 1 ;; 429) exit 3 ;; *) exit 4 ;; esac

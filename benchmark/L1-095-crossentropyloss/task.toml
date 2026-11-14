@@ -1,0 +1,39 @@
+schema = 1
+task_id = 95
+[interface]
+numeric_claim = "G2"
+conditions = ["E1-S", "E1-K", "E1-E", "E2-S", "E2-K", "E2-E", "E3"]
+scope = "fixed launch/ownership scaffold"
+helpers = "memory primitives, index utilities, proof lemmas, declared-order reducers and pinned transcendental nodes"
+[state]
+description = "Stable row log-softmax followed by negated selected int64 labels, ignored label -100, then one division by a separate floating TwoLevel(1024) unit-weight reduction. The t ABI buffer is the unchanged little-endian int64 representation, two raw f32 carrier words per label; there is no numeric conversion. Public predicates retain Seq<i64>. Inner order is Linear for d<=256 and Blocked(256,TwoLevel(256),TwoLevel(256)) otherwise. The outer order is fixed for a launch. Release acceptance does not establish E3 interpreter support for this extended family or a G3 claim."
+[orders]
+target = "stream_order()"
+declaration = "stream_order"
+allowed = ["Linear", "TwoLevel(256)", "Blocked(256, TwoLevel(256), TwoLevel(256))"]
+reference = "Blocked(256, TwoLevel(256), TwoLevel(256))"
+policy = "the final theorem fixes shape-dependent inner order and uniform outer order; public post and corpus name both orders"
+[checks]
+required = ["contract", "proof", "build", "ptx", "gpu", "sanitizer"]
+[audit]
+hidden = "eval-hidden.json"
+smoke = "eval-smoke.json"
+[abi]
+entrypoint = "cross_entropy_kernel"
+scalars = ["rows", "d"]
+arguments = ["x", "t", "y", "rows", "d"]
+block = [256, 1, 1]
+grid = [1, 1, 1]
+shared_bytes = 0
+[[abi.inputs]]
+name = "x"
+dtype = "f32"
+elements = "rows*d"
+[[abi.inputs]]
+name = "t"
+dtype = "f32"
+elements = "2*rows"
+[[abi.outputs]]
+name = "y"
+dtype = "f32"
+elements = "1"

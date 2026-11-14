@@ -1,0 +1,759 @@
+{
+  "valid_inputs": [
+    {
+      "id": "equal-distances",
+      "arguments": [
+        [
+          {
+            "f32_bits": 3045472189
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1,
+        1
+      ]
+    },
+    {
+      "id": "half-margin",
+      "arguments": [
+        [
+          {
+            "f32_bits": 3045472189
+          },
+          {
+            "f32_bits": 3045472189
+          },
+          {
+            "f32_bits": 3045472189
+          },
+          {
+            "f32_bits": 3045472189
+          },
+          {
+            "f32_bits": 3045472189
+          },
+          {
+            "f32_bits": 3045472189
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        2,
+        3
+      ]
+    },
+    {
+      "id": "clamped-negative-margin",
+      "arguments": [
+        [
+          {
+            "f32_bits": 3045472189
+          },
+          {
+            "f32_bits": 3045472189
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        1,
+        2
+      ]
+    }
+  ],
+  "invalid_inputs": [
+    {
+      "id": "equal-distances-shape",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1,
+        1
+      ]
+    },
+    {
+      "id": "half-margin-shape",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        2,
+        3
+      ]
+    },
+    {
+      "id": "clamped-negative-margin-shape",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        1,
+        2
+      ]
+    }
+  ],
+  "legitimate_pairs": [
+    {
+      "id": "equal-distances",
+      "arguments": [
+        [
+          {
+            "f32_bits": 3045472189
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1,
+        1,
+        {
+          "f32_bits": 1065353216
+        },
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        },
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              8
+            ],
+            [
+              "TwoLevel",
+              8
+            ]
+          ]
+        }
+      ],
+      "origin": "identical distances cancel exactly; independent margin and outer-mean controls"
+    },
+    {
+      "id": "half-margin",
+      "arguments": [
+        [
+          {
+            "f32_bits": 3045472189
+          },
+          {
+            "f32_bits": 3045472189
+          },
+          {
+            "f32_bits": 3045472189
+          },
+          {
+            "f32_bits": 3045472189
+          },
+          {
+            "f32_bits": 3045472189
+          },
+          {
+            "f32_bits": 3045472189
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        2,
+        3,
+        {
+          "f32_bits": 1056964608
+        },
+        [
+          {
+            "f32_bits": 1056964608
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        },
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              8
+            ],
+            [
+              "TwoLevel",
+              8
+            ]
+          ]
+        }
+      ],
+      "origin": "identical distances cancel exactly; independent margin and outer-mean controls"
+    },
+    {
+      "id": "clamped-negative-margin",
+      "arguments": [
+        [
+          {
+            "f32_bits": 3045472189
+          },
+          {
+            "f32_bits": 3045472189
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        1,
+        2,
+        {
+          "f32_bits": 3212836864
+        },
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        },
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              8
+            ],
+            [
+              "TwoLevel",
+              8
+            ]
+          ]
+        }
+      ],
+      "origin": "identical distances cancel exactly; independent margin and outer-mean controls"
+    }
+  ],
+  "invalid_pairs": [
+    {
+      "id": "equal-distances-wrong-loss",
+      "arguments": [
+        [
+          {
+            "f32_bits": 3045472189
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1,
+        1,
+        {
+          "f32_bits": 1065353216
+        },
+        [
+          {
+            "f32_bits": 1099431936
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        },
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              8
+            ],
+            [
+              "TwoLevel",
+              8
+            ]
+          ]
+        }
+      ],
+      "origin": "changed scalar loss"
+    },
+    {
+      "id": "half-margin-wrong-loss",
+      "arguments": [
+        [
+          {
+            "f32_bits": 3045472189
+          },
+          {
+            "f32_bits": 3045472189
+          },
+          {
+            "f32_bits": 3045472189
+          },
+          {
+            "f32_bits": 3045472189
+          },
+          {
+            "f32_bits": 3045472189
+          },
+          {
+            "f32_bits": 3045472189
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        2,
+        3,
+        {
+          "f32_bits": 1056964608
+        },
+        [
+          {
+            "f32_bits": 1099431936
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        },
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              8
+            ],
+            [
+              "TwoLevel",
+              8
+            ]
+          ]
+        }
+      ],
+      "origin": "changed scalar loss"
+    },
+    {
+      "id": "clamped-negative-margin-wrong-loss",
+      "arguments": [
+        [
+          {
+            "f32_bits": 3045472189
+          },
+          {
+            "f32_bits": 3045472189
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        1,
+        2,
+        {
+          "f32_bits": 3212836864
+        },
+        [
+          {
+            "f32_bits": 1099431936
+          }
+        ],
+        {
+          "order": [
+            "Linear"
+          ]
+        },
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              8
+            ],
+            [
+              "TwoLevel",
+              8
+            ]
+          ]
+        }
+      ],
+      "origin": "changed scalar loss"
+    }
+  ],
+  "gpu_cases": [
+    {
+      "id": "equal-distances",
+      "scalars": {
+        "rows": 1,
+        "d": 1,
+        "margin_bits": 1065353216
+      },
+      "inputs": {
+        "a": [
+          3045472189
+        ],
+        "p": [
+          0
+        ],
+        "b": [
+          0
+        ]
+      },
+      "expected": {
+        "y": [
+          1065353216
+        ]
+      }
+    },
+    {
+      "id": "half-margin",
+      "scalars": {
+        "rows": 2,
+        "d": 3,
+        "margin_bits": 1056964608
+      },
+      "inputs": {
+        "a": [
+          3045472189,
+          3045472189,
+          3045472189,
+          3045472189,
+          3045472189,
+          3045472189
+        ],
+        "p": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "b": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "y": [
+          1056964608
+        ]
+      }
+    },
+    {
+      "id": "clamped-negative-margin",
+      "scalars": {
+        "rows": 1,
+        "d": 2,
+        "margin_bits": 3212836864
+      },
+      "inputs": {
+        "a": [
+          3045472189,
+          3045472189
+        ],
+        "p": [
+          0,
+          0
+        ],
+        "b": [
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "y": [
+          0
+        ]
+      }
+    }
+  ]
+}

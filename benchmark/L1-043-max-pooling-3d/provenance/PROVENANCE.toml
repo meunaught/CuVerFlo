@@ -1,0 +1,8 @@
+# Written by `kbv import`. The reference program is a verbatim copy (MIT, see THIRD_PARTY_NOTICES.md).
+repo = "https://github.com/ScalingIntelligence/KernelBench"
+commit = "423217d9fda91e0c2d67e4a43bf62f96f6d104f1"
+path = "KernelBench/level1/43_Max_Pooling_3D.py"
+git_blob_sha1 = "e1d30495a6ce7e2bdcdf2e5d4953ab80586807ab"
+sha256 = "c684de6a8afdb3e555952e692f07744531394f2ccd8ea5f34b68793f7f71b709"
+license = "MIT"
+retrieved = "2026-10-15"

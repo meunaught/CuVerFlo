@@ -1,0 +1,837 @@
+{
+  "valid_inputs": [
+    {
+      "id": "quadratic",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1056964608
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1
+      ]
+    },
+    {
+      "id": "boundary",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1
+      ]
+    },
+    {
+      "id": "linear",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1
+      ]
+    },
+    {
+      "id": "signed-mean",
+      "arguments": [
+        [
+          {
+            "f32_bits": 3221225472
+          },
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        2
+      ]
+    },
+    {
+      "id": "mixed-mean",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 1056964608
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        4
+      ]
+    },
+    {
+      "id": "empty-mean",
+      "arguments": [
+        [],
+        [],
+        0
+      ]
+    }
+  ],
+  "invalid_inputs": [
+    {
+      "id": "quadratic-wrong-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1056964608
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1
+      ]
+    },
+    {
+      "id": "boundary-wrong-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1
+      ]
+    },
+    {
+      "id": "linear-wrong-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1
+      ]
+    },
+    {
+      "id": "signed-mean-wrong-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 3221225472
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        2
+      ]
+    },
+    {
+      "id": "mixed-mean-wrong-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 1056964608
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        4
+      ]
+    },
+    {
+      "id": "empty-mean-wrong-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        [],
+        0
+      ]
+    }
+  ],
+  "legitimate_pairs": [
+    {
+      "id": "quadratic",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1056964608
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1,
+        [
+          {
+            "f32_bits": 1040187392
+          }
+        ],
+        {
+          "order": [
+            "Chunked",
+            65536,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ],
+      "origin": "independent analytic control; replayed against native reference and device before freezing"
+    },
+    {
+      "id": "boundary",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1,
+        [
+          {
+            "f32_bits": 1056964608
+          }
+        ],
+        {
+          "order": [
+            "Chunked",
+            65536,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ],
+      "origin": "independent analytic control; replayed against native reference and device before freezing"
+    },
+    {
+      "id": "linear",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1,
+        [
+          {
+            "f32_bits": 1069547520
+          }
+        ],
+        {
+          "order": [
+            "Chunked",
+            65536,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ],
+      "origin": "independent analytic control; replayed against native reference and device before freezing"
+    },
+    {
+      "id": "signed-mean",
+      "arguments": [
+        [
+          {
+            "f32_bits": 3221225472
+          },
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        2,
+        [
+          {
+            "f32_bits": 1069547520
+          }
+        ],
+        {
+          "order": [
+            "Chunked",
+            65536,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ],
+      "origin": "independent analytic control; replayed against native reference and device before freezing"
+    },
+    {
+      "id": "mixed-mean",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 1056964608
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        4,
+        [
+          {
+            "f32_bits": 1057488896
+          }
+        ],
+        {
+          "order": [
+            "Chunked",
+            65536,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ],
+      "origin": "independent analytic control; replayed against native reference and device before freezing"
+    },
+    {
+      "id": "empty-mean",
+      "arguments": [
+        [],
+        [],
+        0,
+        [
+          {
+            "f32_bits": 2143289344
+          }
+        ],
+        {
+          "order": [
+            "Chunked",
+            65536,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ],
+      "origin": "independent analytic control; replayed against native reference and device before freezing"
+    }
+  ],
+  "invalid_pairs": [
+    {
+      "id": "quadratic-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1056964608
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1,
+        [
+          {
+            "f32_bits": 1099431936
+          }
+        ],
+        {
+          "order": [
+            "Chunked",
+            65536,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ],
+      "origin": "independent wrong-output/length control"
+    },
+    {
+      "id": "boundary-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1,
+        [
+          {
+            "f32_bits": 1099431936
+          }
+        ],
+        {
+          "order": [
+            "Chunked",
+            65536,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ],
+      "origin": "independent wrong-output/length control"
+    },
+    {
+      "id": "linear-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1,
+        [
+          {
+            "f32_bits": 1099431936
+          }
+        ],
+        {
+          "order": [
+            "Chunked",
+            65536,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ],
+      "origin": "independent wrong-output/length control"
+    },
+    {
+      "id": "signed-mean-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 3221225472
+          },
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        2,
+        [
+          {
+            "f32_bits": 1099431936
+          }
+        ],
+        {
+          "order": [
+            "Chunked",
+            65536,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ],
+      "origin": "independent wrong-output/length control"
+    },
+    {
+      "id": "mixed-mean-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 1056964608
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        4,
+        [
+          {
+            "f32_bits": 1099431936
+          }
+        ],
+        {
+          "order": [
+            "Chunked",
+            65536,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ],
+      "origin": "independent wrong-output/length control"
+    },
+    {
+      "id": "empty-mean-wrong-output",
+      "arguments": [
+        [],
+        [],
+        0,
+        [
+          {
+            "f32_bits": 1099431936
+          }
+        ],
+        {
+          "order": [
+            "Chunked",
+            65536,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ],
+      "origin": "independent wrong-output/length control"
+    }
+  ],
+  "gpu_cases": [
+    {
+      "id": "quadratic",
+      "scalars": {
+        "n": 1
+      },
+      "inputs": {
+        "a": [
+          1056964608
+        ],
+        "b": [
+          0
+        ]
+      },
+      "expected": {
+        "y": [
+          1040187392
+        ]
+      }
+    },
+    {
+      "id": "boundary",
+      "scalars": {
+        "n": 1
+      },
+      "inputs": {
+        "a": [
+          1065353216
+        ],
+        "b": [
+          0
+        ]
+      },
+      "expected": {
+        "y": [
+          1056964608
+        ]
+      }
+    },
+    {
+      "id": "linear",
+      "scalars": {
+        "n": 1
+      },
+      "inputs": {
+        "a": [
+          1073741824
+        ],
+        "b": [
+          0
+        ]
+      },
+      "expected": {
+        "y": [
+          1069547520
+        ]
+      }
+    },
+    {
+      "id": "signed-mean",
+      "scalars": {
+        "n": 2
+      },
+      "inputs": {
+        "a": [
+          3221225472,
+          1073741824
+        ],
+        "b": [
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "y": [
+          1069547520
+        ]
+      }
+    },
+    {
+      "id": "mixed-mean",
+      "scalars": {
+        "n": 4
+      },
+      "inputs": {
+        "a": [
+          0,
+          1056964608,
+          1065353216,
+          1073741824
+        ],
+        "b": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "y": [
+          1057488896
+        ]
+      }
+    },
+    {
+      "id": "empty-mean",
+      "scalars": {
+        "n": 0
+      },
+      "inputs": {
+        "a": [],
+        "b": []
+      },
+      "expected": {
+        "y": [
+          2143289344
+        ]
+      }
+    }
+  ]
+}

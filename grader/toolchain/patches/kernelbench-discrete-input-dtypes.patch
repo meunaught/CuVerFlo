@@ -1,0 +1,12 @@
+diff --git a/src/kernelbench/eval.py b/src/kernelbench/eval.py
+--- a/src/kernelbench/eval.py
++++ b/src/kernelbench/eval.py
+@@ -350,7 +350,7 @@ def _process_input_tensor(input, device, backend="cuda", precision=torch.float32):
+         return input
+ 
+     # cast to the desired percision dtype for activations
+-    input_tensor = input.to(dtype=precision)
++    input_tensor = input.to(dtype=precision) if input.is_floating_point() else input
+ 
+     # Default for all other backends and float types
+     return input_tensor.to(device=device)

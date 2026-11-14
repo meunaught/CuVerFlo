@@ -1,0 +1,367 @@
+{
+  "valid_inputs": [
+    {
+      "id": "smoke-log-four",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1082130432
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1
+      ]
+    },
+    {
+      "id": "smoke-zero-target",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1,
+        1
+      ]
+    },
+    {
+      "id": "smoke-empty-three-rows",
+      "arguments": [
+        [],
+        [],
+        0,
+        3
+      ]
+    }
+  ],
+  "invalid_inputs": [
+    {
+      "id": "smoke-log-four-wrong-input-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1082130432
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1
+      ]
+    },
+    {
+      "id": "smoke-zero-target-wrong-input-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1,
+        1
+      ]
+    },
+    {
+      "id": "smoke-empty-three-rows-wrong-input-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [],
+        0,
+        3
+      ]
+    }
+  ],
+  "legitimate_pairs": [
+    {
+      "id": "smoke-log-four",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1082130432
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1,
+        [
+          {
+            "f32_bits": 3216077336
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ],
+      "origin": "Independent IEEE category and exact arithmetic controls; log(2) rounded from a 100-digit decimal calculation, never a candidate output."
+    },
+    {
+      "id": "smoke-zero-target",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1,
+        1,
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ],
+      "origin": "Independent IEEE category and exact arithmetic controls; log(2) rounded from a 100-digit decimal calculation, never a candidate output."
+    },
+    {
+      "id": "smoke-empty-three-rows",
+      "arguments": [
+        [],
+        [],
+        0,
+        3,
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ],
+      "origin": "Independent IEEE category and exact arithmetic controls; log(2) rounded from a 100-digit decimal calculation, never a candidate output."
+    }
+  ],
+  "invalid_pairs": [
+    {
+      "id": "smoke-log-four-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1082130432
+          }
+        ],
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        1,
+        1,
+        [
+          {
+            "f32_bits": 1134592000
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smoke-zero-target-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1065353216
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1,
+        1,
+        [
+          {
+            "f32_bits": 1134592000
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smoke-empty-three-rows-wrong-output",
+      "arguments": [
+        [],
+        [],
+        0,
+        3,
+        [
+          {
+            "f32_bits": 1134592000
+          }
+        ],
+        {
+          "order": [
+            "Blocked",
+            256,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "gpu_cases": [
+    {
+      "id": "smoke-log-four",
+      "scalars": {
+        "n": 1,
+        "rows": 1
+      },
+      "inputs": {
+        "a": [
+          1082130432
+        ],
+        "b": [
+          1065353216
+        ]
+      },
+      "expected": {
+        "y": [
+          3216077336
+        ]
+      }
+    },
+    {
+      "id": "smoke-zero-target",
+      "scalars": {
+        "n": 1,
+        "rows": 1
+      },
+      "inputs": {
+        "a": [
+          1065353216
+        ],
+        "b": [
+          0
+        ]
+      },
+      "expected": {
+        "y": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "smoke-empty-three-rows",
+      "scalars": {
+        "n": 0,
+        "rows": 3
+      },
+      "inputs": {
+        "a": [],
+        "b": []
+      },
+      "expected": {
+        "y": [
+          0
+        ]
+      }
+    }
+  ]
+}

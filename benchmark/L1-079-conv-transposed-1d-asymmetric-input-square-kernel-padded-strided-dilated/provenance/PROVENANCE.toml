@@ -1,0 +1,8 @@
+# Written by `kbv import`. The reference program is a verbatim copy (MIT, see THIRD_PARTY_NOTICES.md).
+repo = "https://github.com/ScalingIntelligence/KernelBench"
+commit = "423217d9fda91e0c2d67e4a43bf62f96f6d104f1"
+path = "KernelBench/level1/79_conv_transposed_1D_asymmetric_input_square_kernel___padded____strided____dilated__.py"
+git_blob_sha1 = "f0db96c1c4cf668ab1c9a406ec58e3134ebd3c14"
+sha256 = "9e1baebd13c14f9b6883023e6ca7881f8d95aa529f01b4c95e54ad713295cc89"
+license = "MIT"
+retrieved = "2026-09-24"

@@ -1,0 +1,32 @@
+schema = 1
+task_id = 43
+[interface]
+numeric_claim = "G2E"
+conditions = ["E1-S", "E1-K", "E1-E", "E2-S", "E2-K", "E2-E", "E3"]
+scope = "fixed launch/ownership scaffold"
+helpers = "memory primitives, index utilities and proof lemmas"
+[state]
+description = "Stateless MaxPool3d. n flattens batch and channel planes; geometry is the public 27-tuple. With indices, y has four raw f32 words per output: selected value, zero padding, low and high int64 index words. The adapter restores the original tensor tuple using bit views. Bool ABI arguments use 0/1 carriers. Tuple projections and machine-index casts need separate E3 interpreter coverage; release acceptance does not claim E3 or G3."
+[orders]
+reference = "not applicable"
+policy = "fixed tap traversal; finite ties retain the earlier selection and each NaN replaces it"
+[checks]
+required = ["contract", "proof", "build", "ptx", "gpu", "sanitizer"]
+[audit]
+hidden = "eval-hidden.json"
+smoke = "eval-smoke.json"
+[abi]
+entrypoint = "pool3d_kernel"
+scalars = ["n", "ic", "oc", "groups", "i0", "i1", "i2", "k0", "k1", "k2", "s0", "s1", "s2", "p0", "p1", "p2", "d0", "d1", "d2", "op0", "op1", "op2", "o0", "o1", "o2", "ceil_mode", "return_indices"]
+arguments = ["x", "y", "n", "ic", "oc", "groups", "i0", "i1", "i2", "k0", "k1", "k2", "s0", "s1", "s2", "p0", "p1", "p2", "d0", "d1", "d2", "op0", "op1", "op2", "o0", "o1", "o2", "ceil_mode", "return_indices"]
+block = [256, 1, 1]
+grid = ["max(1,(n*o0*o1*o2+255)//256)", 1, 1]
+shared_bytes = 0
+[[abi.inputs]]
+name = "x"
+dtype = "f32"
+elements = "n*i0*i1*i2"
+[[abi.outputs]]
+name = "y"
+dtype = "f32"
+elements = "n*o0*o1*o2*(1+3*return_indices)"

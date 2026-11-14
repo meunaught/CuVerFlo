@@ -1,0 +1,8 @@
+# Written by `kbv import`. The reference program is a verbatim copy (MIT, see THIRD_PARTY_NOTICES.md).
+repo = "https://github.com/ScalingIntelligence/KernelBench"
+commit = "423217d9fda91e0c2d67e4a43bf62f96f6d104f1"
+path = "KernelBench/level1/23_Softmax.py"
+git_blob_sha1 = "77821d84ec773782992861a7b8dff7010edf6552"
+sha256 = "c9fa418447f2d64d5aeb4763d817137c1cb5a6b411a580f0b6291a7b29301d75"
+license = "MIT"
+retrieved = "2026-09-24"

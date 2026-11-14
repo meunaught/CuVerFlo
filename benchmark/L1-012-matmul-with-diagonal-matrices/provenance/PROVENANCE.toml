@@ -1,0 +1,8 @@
+# Written by `kbv import`. The reference program is a verbatim copy (MIT, see THIRD_PARTY_NOTICES.md).
+repo = "https://github.com/ScalingIntelligence/KernelBench"
+commit = "423217d9fda91e0c2d67e4a43bf62f96f6d104f1"
+path = "KernelBench/level1/12_Matmul_with_diagonal_matrices_.py"
+git_blob_sha1 = "0e36c27541fc8be47a70b87b2f107c67e2b6e67c"
+sha256 = "868bc16b165dd00232690d06ff7f50578ee64769b16b9c53b7069b2df1b36cf3"
+license = "MIT"
+retrieved = "2026-10-15"

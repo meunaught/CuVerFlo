@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Entry point. The grader must sit beside this directory (or be named by --bench / $A4_BENCH), set up
+# with its `bench setup`; its pinned tools are found through --tools or $KBV_TOOLS.
+#   study controls [--only D01,D02]     run the scripted dummy agents and compare what was saved with controls/expectations.toml
+#   study matrix [--agents A] [--tasks T] [--round N]   run the protocol's agents on its tasks and save each run
+#   study pack <task> <dir>             write one task pack, to look at what an agent is given
+#   study images                        build the images the agents run in (needs Docker)
+#   study login <agent> [--check]       sign an agent program in, in its image; the sign-in stays in logins/
+#   study preflight <agent>             start an agent program in its sandbox with a one-line prompt and no task
+#   study set-aside <agent> <task> --reason TEXT   take a recorded run out of the study, keeping all of it
+#   study scan [DIR]                    list saved files that name an account, a user or a machine
+# This artifact saves runs. It grades nothing and computes no result.
+# Python: $KBV_PYTHON or python3 (the same interpreter the benchmark artifact uses).
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+PY="${KBV_PYTHON:-python3}"
+export PYTHONPATH="$HERE${PYTHONPATH:+:$PYTHONPATH}"
+cmd="${1:-help}"; shift || true
+case "$cmd" in
+  controls)  exec $PY -m controls.check "$@" ;;
+  matrix)    exec $PY -m runner.matrix "$@" ;;
+  pack)      exec $PY -m runner.pack "$@" ;;
+  images)    exec "$HERE/sandbox/build.sh" "$@" ;;
+  login)     exec $PY -m runner.login "$@" ;;
+  preflight) exec $PY -m runner.preflight "$@" ;;
+  set-aside) exec $PY -m runner.setaside "$@" ;;
+  scan)      exec $PY -m runner.scan "$@" ;;
+  *) sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+esac

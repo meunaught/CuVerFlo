@@ -1,0 +1,8 @@
+# Written by `kbv import`. The reference program is a verbatim copy (MIT, see THIRD_PARTY_NOTICES.md).
+repo = "https://github.com/ScalingIntelligence/KernelBench"
+commit = "423217d9fda91e0c2d67e4a43bf62f96f6d104f1"
+path = "KernelBench/level1/95_CrossEntropyLoss.py"
+git_blob_sha1 = "fa4a224562336d1ad1f099ea8a28a51cc9a02b5e"
+sha256 = "4cdfaaf1c2118369987c7a0c24b4487fee4bb90fdce50f592bded59cf61ae9bd"
+license = "MIT"
+retrieved = "2026-10-15"

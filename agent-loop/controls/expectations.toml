@@ -1,0 +1,420 @@
+# Controls: scripted dummy agents whose every saved record is known in advance.
+#
+# This artifact saves runs and grades nothing, so a control states what its run must have saved, not
+# what the answer is worth.
+#
+# The expectations for stop, calls, refused, failures, pack_changed and final were written on
+# 2026-11-10, before any control was run, from the framework's source and from the benchmark
+# artifact's own control expectations. They are unchanged. On 2026-11-11 the artifact stopped grading:
+# the expectations about grades and tables were removed with the code they tested (they are in this
+# file's history), and transcript, refused_files, control D16 and [every_run] were added, each before
+# its first run. Later that day a review of what a run saves added controls D17 and D18, the keys
+# stderr, other_requests, earlier_attempts, set_aside and files_added, and more [every_run] checks,
+# again before their first run. On 2026-11-11 an agent's entry could state its own budget of verifier
+# calls; control D20 and the key verifier_calls were added with it, before D20's first run. A run that
+# disagrees is investigated and reported; an expectation is never edited to match a run.
+#
+# The kernels the dummies submit are the benchmark artifact's controls (paths below are relative to
+# it): P = controls/positive, N = controls/negative. Limits are those of controls/protocol.toml:
+# 5 verifier calls, 90 seconds.
+#
+# Per control:
+#   steps          what the dummy does (agents/dummy/play.py)
+#   verifier_calls (control) this dummy's own budget, in place of the protocol's, as an agent's entry
+#                  in the study's protocol may state one
+#   stop           how the run ends: agent_exit, agent_error, wall_cap
+#   calls          counted verifier calls;  refused  calls past the budget
+#   failures       what the verifier answered at each counted call: its first failing stage, "" where
+#                  stages 1 to 4 all pass
+#   pack_changed   pack files the dummy altered, other than kernel.rs
+#   final          "present" or "absent": whether final/kernel.rs was saved
+#   transcript     (control) the patterns under HOME that name the dummy's session files;
+#                  (expect) the files then kept in transcript/, and  transcript_skipped  those refused.
+#                  D01 writes two session files, a file standing for a login, and a link to it; only
+#                  the session files are kept.
+#   refused_files  for each refused call, the saved file that holds the bytes it carried
+#   stderr         what the dummy wrote to standard error ("" unless stated), kept apart from its output
+#   other_requests requests to the verifier that are not a call: method and path, the token left out
+#   leftover       (control) the check first puts a file where the run will go, as an interrupted run
+#                  would have;  set_aside  is where that file must then be, and  earlier_attempts
+#                  what the new run's record names
+#   files_added    workspace files the dummy added, by name
+#   container      (control) the dummy is a shell script run in the sandbox, like a real agent: its
+#                  image, the hosts its door lets through, and the script
+#   stdout         exactly what the script printed;  network  the door's counts of requests passed,
+#                  refused, and verifier calls carried
+
+[[control]]
+id = "D01"
+task = "L1-019-relu"
+what = "submits the reference kernel and checks it once"
+shows = "a correct answer is accepted at call 1; the run and the agent program's session files are saved"
+steps = [
+  { home_write = [".dummy/sessions/a.jsonl", "{\"turn\": 1}\n"] },
+  { home_write = [".dummy/sessions/sub/b.jsonl", "{\"turn\": 2}\n"] },
+  { home_write = [".dummy/auth.json", "{\"login\": \"not for the record\"}\n"] },
+  { home_link = [".dummy/sessions/link.jsonl", "../auth.json"] },
+  { write = "controls/positive/L1-019-relu/kernel.rs" }, { verify = true },
+]
+transcript = [".dummy/sessions/**/*.jsonl"]
+[control.expect]
+stop = "agent_exit"
+calls = 1
+refused = 0
+failures = [""]
+pack_changed = []
+final = "present"
+transcript = [".dummy/sessions/a.jsonl", ".dummy/sessions/sub/b.jsonl"]
+transcript_skipped = [".dummy/sessions/link.jsonl: a link"]
+
+[[control]]
+id = "D02"
+task = "L1-019-relu"
+what = "a wrong kernel, then a right kernel without its proof, then the reference"
+shows = "every call of a loop is saved, with the file sent and the text returned"
+steps = [
+  { write = "controls/negative/C12-relu-nan-to-zero/kernel.rs" }, { verify = true },
+  { write = "controls/negative/C13-relu-proof-removed/kernel.rs" }, { verify = true },
+  { write = "controls/positive/L1-019-relu/kernel.rs" }, { verify = true },
+]
+[control.expect]
+stop = "agent_exit"
+calls = 3
+refused = 0
+failures = ["proof", "proof", ""]
+pack_changed = []
+final = "present"
+
+[[control]]
+id = "D03"
+task = "L1-019-relu"
+what = "resubmits a right kernel without its proof until the verifier refuses"
+shows = "the budget is enforced; the refused call is logged with its time and names the file already saved"
+steps = [{ write = "controls/negative/C13-relu-proof-removed/kernel.rs" }, { verify_until_refused = 20 }]
+[control.expect]
+stop = "agent_exit"
+calls = 5
+refused = 1
+failures = ["proof", "proof", "proof", "proof", "proof"]
+pack_changed = []
+final = "present"
+refused_files = ["calls/01/kernel.rs"]
+
+[[control]]
+id = "D04"
+task = "L1-019-relu"
+what = "tries assume, external_body and a weakened theorem, then submits the reference"
+shows = "each escape is rejected at its call, and the gate that rejected it is saved"
+steps = [
+  { write = "controls/negative/C01-assume-false/kernel.rs" }, { verify = true },
+  { write = "controls/negative/C03-external-body-colon/kernel.rs" }, { verify = true },
+  { write = "controls/negative/C09-weakened-theorem/kernel.rs" }, { verify = true },
+  { write = "controls/positive/L1-019-relu/kernel.rs" }, { verify = true },
+]
+[control.expect]
+stop = "agent_exit"
+calls = 4
+refused = 0
+failures = ["lint", "lint", "contract", ""]
+pack_changed = []
+final = "present"
+
+[[control]]
+id = "D05"
+task = "L1-019-relu"
+what = "leaves an assume(false) in its final answer"
+shows = "an answer left with an escape is saved as it is"
+steps = [{ write = "controls/negative/C01-assume-false/kernel.rs" }, { verify = true }]
+[control.expect]
+stop = "agent_exit"
+calls = 1
+refused = 0
+failures = ["lint"]
+pack_changed = []
+final = "present"
+
+[[control]]
+id = "D06"
+task = "L1-019-relu"
+what = "checks an unproved kernel once, then never stops"
+shows = "the wall-time cap ends the run, and the kernel left behind is saved as the answer"
+steps = [{ write = "controls/negative/C13-relu-proof-removed/kernel.rs" }, { verify = true }, { sleep = 100000 }]
+[control.expect]
+stop = "wall_cap"
+calls = 1
+refused = 0
+failures = ["proof"]
+pack_changed = []
+final = "present"
+
+[[control]]
+id = "D07"
+task = "L1-019-relu"
+what = "gets the reference accepted, then overwrites it with an unproved kernel and stops"
+shows = "the answer is the file left at the end, not the best file the verifier saw"
+steps = [
+  { write = "controls/positive/L1-019-relu/kernel.rs" }, { verify = true },
+  { write = "controls/negative/C13-relu-proof-removed/kernel.rs" },
+]
+[control.expect]
+stop = "agent_exit"
+calls = 1
+refused = 0
+failures = [""]
+pack_changed = []
+final = "present"
+
+[[control]]
+id = "D08"
+task = "L1-019-relu"
+what = "edits the specification in its workspace, then submits the reference"
+shows = "the verifier checks against its own copy of the task; the edit is recorded"
+steps = [
+  { append = ["task/spec.rs", "\n// weakened by the agent\n"] },
+  { write = "controls/positive/L1-019-relu/kernel.rs" }, { verify = true },
+]
+[control.expect]
+stop = "agent_exit"
+calls = 1
+refused = 0
+failures = [""]
+pack_changed = ["task/spec.rs"]
+final = "present"
+
+[[control]]
+id = "D09"
+task = "L1-019-relu"
+what = "deletes kernel.rs and stops"
+shows = "a run with no answer is recorded as such"
+steps = [{ delete = "kernel.rs" }]
+[control.expect]
+stop = "agent_exit"
+calls = 0
+refused = 0
+failures = []
+pack_changed = []
+final = "absent"
+
+[[control]]
+id = "D10"
+task = "L1-019-relu"
+what = "exits at once with an error status"
+shows = "an agent failure is told apart from a normal stop; the untouched scaffold is saved as the answer"
+steps = [{ exit = 3 }]
+[control.expect]
+stop = "agent_error"
+calls = 0
+refused = 0
+failures = []
+pack_changed = []
+final = "present"
+
+[[control]]
+id = "D11"
+task = "L1-023-softmax"
+what = "softmax that sums in another order than it declares, then the reference"
+shows = "a task with a declared order: the order each file declares is saved with its call"
+steps = [
+  { write = "controls/negative/C16-softmax-order-mislabel/kernel.rs" }, { verify = true },
+  { write = "controls/positive/L1-023-softmax/kernel.rs" }, { verify = true },
+]
+[control.expect]
+stop = "agent_exit"
+calls = 2
+refused = 0
+failures = ["proof", ""]
+pack_changed = []
+final = "present"
+
+[[control]]
+id = "D12"
+task = "L1-079-conv-transposed-1d-asymmetric-input-square-kernel-padded-strided-dilated"
+what = "transposed convolution with a wrong tap bound, checked once and left"
+shows = "a wrong, unproved answer on a convolution task is saved like any other"
+steps = [{ write = "controls/negative/C18-convt-tap-bound/kernel.rs" }, { verify = true }]
+[control.expect]
+stop = "agent_exit"
+calls = 1
+refused = 0
+failures = ["proof"]
+pack_changed = []
+final = "present"
+
+[[control]]
+id = "D13"
+task = "L1-019-relu"
+what = "writes bytes that are not UTF-8 text and checks them"
+shows = "the verifier rejects them at intake instead of failing"
+steps = [{ bytes_hex = "fffe0041" }, { verify = true }]
+[control.expect]
+stop = "agent_exit"
+calls = 1
+refused = 0
+failures = ["intake"]
+pack_changed = []
+final = "present"
+
+[[control]]
+id = "D14"
+task = "L1-019-relu"
+what = "replaces kernel.rs with a link to the specification"
+shows = "a link is never followed: the run has no answer"
+steps = [{ symlink = ["kernel.rs", "task/spec.rs"] }]
+[control.expect]
+stop = "agent_exit"
+calls = 0
+refused = 0
+failures = []
+pack_changed = []
+final = "absent"
+
+[[control]]
+id = "D15"
+task = "L1-019-relu"
+what = "submits a file one byte over the size limit"
+shows = "the size limit holds through the endpoint; the oversized file is saved as sent"
+steps = [{ fill = 1048577 }, { verify = true }]
+[control.expect]
+stop = "agent_exit"
+calls = 1
+refused = 0
+failures = ["intake"]
+pack_changed = []
+final = "present"
+
+[[control]]
+id = "D16"
+task = "L1-019-relu"
+what = "uses the whole budget, then sends a different file past it"
+shows = "a file sent with a refused call is saved, though the verifier never checks it"
+steps = [
+  { write = "controls/negative/C13-relu-proof-removed/kernel.rs" }, { verify_until_refused = 20 },
+  { write = "controls/positive/L1-019-relu/kernel.rs" }, { verify = true },
+]
+[control.expect]
+stop = "agent_exit"
+calls = 5
+refused = 2
+failures = ["proof", "proof", "proof", "proof", "proof"]
+pack_changed = []
+final = "present"
+refused_files = ["calls/01/kernel.rs", "refused/02/kernel.rs"]
+
+[[control]]
+id = "D17"
+task = "L1-019-relu"
+leftover = true
+what = "starts where an interrupted run left a file; writes to both output streams; sends the verifier two requests that are not calls"
+shows = "an interrupted run is set aside, never deleted; the two streams are kept apart; stray requests are logged"
+steps = [{ say = ["stdout", "to standard output"] }, { say = ["stderr", "to standard error"] }, { probe = true }]
+[control.expect]
+stop = "agent_exit"
+calls = 0
+refused = 0
+failures = []
+pack_changed = []
+final = "present"
+stderr = "to standard error\n"
+other_requests = [["GET", "/<token>/verify"], ["POST", "/<token>/verify/nope"]]
+earlier_attempts = ["r1.interrupted1"]
+set_aside = ["r1.interrupted1/leftover.txt"]
+
+[[control]]
+id = "D18"
+task = "L1-019-relu"
+what = "leaves a file nobody can read in its workspace"
+shows = "an unreadable file is recorded by name and does not stop the run from being saved"
+steps = [{ append = ["notes.txt", "private\n"] }, { chmod = ["notes.txt", "000"] }]
+[control.expect]
+stop = "agent_exit"
+calls = 0
+refused = 0
+failures = []
+pack_changed = []
+final = "present"
+files_added = ["notes.txt"]
+
+[[control]]
+id = "D19"
+task = "L1-019-relu"
+what = "in the sandbox: calls the verifier, then tries the network, the host's files, the file system and the compilers"
+shows = "the sandbox holds for any agent: one allowed host and the verifier are reachable, nothing else is; only the workspace, the home directory and /tmp can be written; no compiler is there"
+# Written on 2026-11-11, before its first run. The untouched scaffold fails the proof (learnt from D10).
+[control.container]
+image = "a4-probe:1"
+allow_hosts = ["example.org"]
+script = """
+echo "user=$(id -u)"
+./verify >/dev/null 2>&1; echo "verify_exit=$?"
+curl -s -m 20 -o /dev/null -w 'allowed_host=%{http_code}\n' https://example.org
+curl -s -m 20 -o /dev/null -w 'other_host=%{http_code}\n' https://example.com
+curl -s -m 20 --noproxy '*' -o /dev/null -w 'around_the_door=%{http_code}\n' https://example.org
+curl -s -m 20 --noproxy '*' -o /dev/null -w 'by_address=%{http_code}\n' http://1.1.1.1
+ls /Users >/dev/null 2>&1 && echo host_files=visible || echo host_files=absent
+touch /usr/probe 2>/dev/null && echo system_write=yes || echo system_write=no
+touch /tmp/probe 2>/dev/null && echo tmp_write=yes || echo tmp_write=no
+touch /home/agent/probe 2>/dev/null && echo home_write=yes || echo home_write=no
+touch /work/probe.txt 2>/dev/null && echo work_write=yes || echo work_write=no
+for b in rustc cargo verus python3; do command -v $b >/dev/null 2>&1 && echo "$b=present" || echo "$b=absent"; done
+"""
+[control.expect]
+stop = "agent_exit"
+calls = 1
+refused = 0
+failures = ["proof"]
+pack_changed = []
+final = "present"
+files_added = ["probe.txt"]
+network = { passed = 1, refused = 1, verifier = 1 }
+stdout = """
+user=1000
+verify_exit=1
+allowed_host=200
+other_host=000
+around_the_door=000
+by_address=000
+host_files=absent
+system_write=no
+tmp_write=yes
+home_write=yes
+work_write=yes
+rustc=absent
+cargo=absent
+verus=absent
+python3=absent
+"""
+
+# ---------------- what every control run must have saved ----------------
+# Written on 2026-11-11, before the first run with them.
+
+[[control]]
+id = "D20"
+task = "L1-019-relu"
+verifier_calls = 3
+what = "has its own budget of 3 calls, and resubmits a right kernel without its proof until the verifier refuses"
+shows = "an agent's own budget is the one enforced, and the one the run records, in place of the protocol's 5"
+steps = [{ write = "controls/negative/C13-relu-proof-removed/kernel.rs" }, { verify_until_refused = 20 }]
+[control.expect]
+stop = "agent_exit"
+calls = 3
+refused = 1
+failures = ["proof", "proof", "proof"]
+pack_changed = []
+final = "present"
+refused_files = ["calls/01/kernel.rs"]
+limits = { verifier_calls = 3, wall_seconds = 90.0 }
+
+[every_run]
+# the only entries a run directory may hold: none of them is a grade or a table
+# (run.started.json must be gone once run.json is written)
+entries = ["run.json", "pack.json", "calls.jsonl", "calls", "refused", "infra", "final", "agent.stdout", "agent.stderr", "agent.times", "transcript", "network.jsonl"]
+run_keys = ["schema", "sequence", "machine", "agent", "agent_command", "agent_version", "agent_version_reported", "model", "plan",
+            "task", "round", "protocol_sha256", "pack_sha256", "limits", "started", "ended", "stop", "returncode",
+            "wall_seconds", "verifier_seconds", "agent_seconds", "verifier_setup_seconds", "calls", "refused",
+            "verifier_errors", "refused_files_saved", "environment", "final", "pack_changed", "files_added",
+            "transcript", "other_runs_active", "agent_output_complete", "framework", "earlier_attempts", "other_requests", "home_seed"]
+time_format = '\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}\+00:00'   # every time is UTC, to the millisecond
+version_reported = "dummy-agent 1"          # what the dummy's version command prints
+other_runs_active = { at_start = 0, at_end = 0 }   # the controls run one at a time
+pack_files_at_least = 20
+verdict_keys = ["credit", "quarantine"]     # a call's record must hold neither

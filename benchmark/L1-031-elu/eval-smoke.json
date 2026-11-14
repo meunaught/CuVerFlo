@@ -1,0 +1,150 @@
+{
+  "valid_inputs": [
+    {
+      "id": "default-branches",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 4286578688
+          }
+        ],
+        {
+          "f32_bits": 1065353216
+        }
+      ]
+    }
+  ],
+  "invalid_inputs": [],
+  "legitimate_pairs": [
+    {
+      "id": "default-branches",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 4286578688
+          }
+        ],
+        {
+          "f32_bits": 1065353216
+        },
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 3212836864
+          }
+        ]
+      ],
+      "origin": "independent analytic control; replayed against native reference and device before freezing"
+    }
+  ],
+  "invalid_pairs": [
+    {
+      "id": "default-branches-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 0
+          },
+          {
+            "f32_bits": 2147483648
+          },
+          {
+            "f32_bits": 1065353216
+          },
+          {
+            "f32_bits": 1073741824
+          },
+          {
+            "f32_bits": 4286578688
+          }
+        ],
+        {
+          "f32_bits": 1065353216
+        },
+        [
+          {
+            "f32_bits": 1099431936
+          },
+          {
+            "f32_bits": 1099431936
+          },
+          {
+            "f32_bits": 1099431936
+          },
+          {
+            "f32_bits": 1099431936
+          },
+          {
+            "f32_bits": 1099431936
+          }
+        ]
+      ],
+      "origin": "independent wrong-output/length control"
+    }
+  ],
+  "gpu_cases": [
+    {
+      "id": "default-branches",
+      "scalars": {
+        "n": 5,
+        "s_bits": 1065353216
+      },
+      "inputs": {
+        "x": [
+          0,
+          2147483648,
+          1065353216,
+          1073741824,
+          4286578688
+        ]
+      },
+      "expected": {
+        "y": [
+          0,
+          2147483648,
+          1065353216,
+          1073741824,
+          3212836864
+        ]
+      }
+    }
+  ],
+  "not_applicable": {
+    "invalid_inputs": "The public precondition is true for every input sequence and float32 alpha."
+  }
+}

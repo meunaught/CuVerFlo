@@ -1,0 +1,117 @@
+# PTX-scan controls written for this artifact (the copied tests/harness/test_eval_ptx.py covers rounding
+# modes, FMA forms and saturation). Each case is PTX text, not an assembled program: safe Rust compiled
+# by the pinned rustc does not emit these instructions, so the scan can only be shown on text.
+# expect = "reject" needs a violation containing `reason`; expect = "accept" needs no violation.
+# `barriers` is whether the answer's source calls sync_threads. Written before the first run.
+
+[[case]]
+id = "X01"
+ptx = "add.rn.ftz.f32 %f1, %f2, %f3;"
+expect = "reject"
+reason = "flush-to-zero"
+protects = "subnormals are kept (IEEE binary32 add)"
+
+[[case]]
+id = "X02"
+ptx = "mul.rn.ftz.f32 %f1, %f2, %f3;"
+expect = "reject"
+reason = "flush-to-zero"
+protects = "subnormals are kept (IEEE binary32 mul)"
+
+[[case]]
+id = "X03"
+ptx = "mad.f32 %f1, %f2, %f3, %f4;"
+expect = "reject"
+reason = "unsupported fused multiply-add"
+protects = "a*b+c is two roundings unless the source calls the modelled fma"
+
+[[case]]
+id = "X04"
+ptx = "div.approx.f32 %f1, %f2, %f3;"
+expect = "reject"
+reason = "approximate instruction"
+protects = "division is correctly rounded"
+
+[[case]]
+id = "X05"
+ptx = "div.full.f32 %f1, %f2, %f3;"
+expect = "reject"
+reason = "div.full"
+protects = "division is correctly rounded"
+
+[[case]]
+id = "X06"
+ptx = "ex2.approx.f32 %f1, %f2;"
+expect = "reject"
+reason = "hardware transcendental approximation"
+protects = "exp is the pinned, verified software exponential, not the hardware unit"
+
+[[case]]
+id = "X07"
+ptx = "sqrt.approx.f32 %f1, %f2;"
+expect = "reject"
+reason = "approximate instruction"
+protects = "sqrt is correctly rounded"
+
+[[case]]
+id = "X08"
+ptx = "rsqrt.approx.f32 %f1, %f2;"
+expect = "reject"
+reason = "hardware transcendental approximation"
+protects = "no reciprocal square root outside the model"
+
+[[case]]
+id = "X09"
+ptx = "rcp.approx.ftz.f64 %fd1, %fd2;"
+expect = "reject"
+reason = "approximate instruction"
+protects = "the reciprocal is correctly rounded"
+
+[[case]]
+id = "X10"
+ptx = "add.rz.f32 %f1, %f2, %f3;"
+expect = "reject"
+reason = "requires plain .rn"
+protects = "round-to-nearest-even"
+
+[[case]]
+id = "X11"
+ptx = ".extern .func (.param .b32 r) helper (.param .b32 a);\nadd.rn.f32 %f1, %f2, %f3;"
+expect = "reject"
+reason = "unresolved external function"
+protects = "every device instruction was compiled from the verified source"
+
+[[case]]
+id = "X12"
+ptx = "add.rn.f32 %f1, %f2, %f3;"
+barriers = true
+expect = "reject"
+reason = "contains no bar.sync"
+protects = "a barrier the proof relies on is present in the code that runs"
+
+[[case]]
+id = "X13"
+ptx = "bar.sync 0;\nadd.rn.f32 %f1, %f2, %f3;"
+barriers = false
+expect = "reject"
+reason = "bar.sync but the source has no sync_threads"
+protects = "no barrier the proof does not know about"
+
+[[case]]
+id = "Y01"
+ptx = "add.rn.f32 %f1, %f2, %f3;\nfma.rn.f32 %f4, %f1, %f2, %f3;\nrcp.rn.f32 %f5, %f4;\nsqrt.rn.f32 %f6, %f5;\ndiv.rn.f32 %f7, %f6, %f1;"
+expect = "accept"
+protects = "the modelled operations themselves pass"
+
+[[case]]
+id = "Y02"
+ptx = "// add.rn.ftz.f32 in a comment\n.file 1 \"ex2.approx.rs\"\nadd.rn.f32 %f1, %f2, %f3;"
+expect = "accept"
+protects = "comments and file names are not instructions"
+
+[[case]]
+id = "Y03"
+ptx = "bar.sync 0;\nadd.rn.f32 %f1, %f2, %f3;"
+barriers = true
+expect = "accept"
+protects = "a barrier the source asked for passes"

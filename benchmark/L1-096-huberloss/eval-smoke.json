@@ -1,0 +1,138 @@
+{
+  "valid_inputs": [
+    {
+      "id": "quadratic",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1056964608
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1
+      ]
+    }
+  ],
+  "invalid_inputs": [
+    {
+      "id": "quadratic-wrong-length",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1056964608
+          },
+          {
+            "f32_bits": 0
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1
+      ]
+    }
+  ],
+  "legitimate_pairs": [
+    {
+      "id": "quadratic",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1056964608
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1,
+        [
+          {
+            "f32_bits": 1040187392
+          }
+        ],
+        {
+          "order": [
+            "Chunked",
+            65536,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ],
+      "origin": "independent analytic control; replayed against native reference and device before freezing"
+    }
+  ],
+  "invalid_pairs": [
+    {
+      "id": "quadratic-wrong-output",
+      "arguments": [
+        [
+          {
+            "f32_bits": 1056964608
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ],
+        1,
+        [
+          {
+            "f32_bits": 1099431936
+          }
+        ],
+        {
+          "order": [
+            "Chunked",
+            65536,
+            [
+              "TwoLevel",
+              256
+            ],
+            [
+              "TwoLevel",
+              256
+            ]
+          ]
+        }
+      ],
+      "origin": "independent wrong-output/length control"
+    }
+  ],
+  "gpu_cases": [
+    {
+      "id": "quadratic",
+      "scalars": {
+        "n": 1
+      },
+      "inputs": {
+        "a": [
+          1056964608
+        ],
+        "b": [
+          0
+        ]
+      },
+      "expected": {
+        "y": [
+          1040187392
+        ]
+      }
+    }
+  ]
+}

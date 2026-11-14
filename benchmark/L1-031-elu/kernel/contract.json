@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "body": "unary_body",
+  "headers": {
+    "unary_body": "(n: u64, s: f32, bdim: u32, nb: u32, bid: u32, tid: u32, x: &GlobalIn, out: &GlobalOut,\n                 Tracked(l): Tracked<Launch>) -> (res: (Tracked<Phase>, Tracked<Map<int, OutTok>>))\n    requires\n        1 <= bdim <= 1024,\n        1 <= nb <= 0x7fff_ffff,\n        bid < nb,\n        tid < bdim,\n        n <= max_n(),\n        n <= nb as int * bdim as int,\n        x.view().len() == n,\n        out.len_spec() == n,\n        l.tid() == tid,\n        l.bid() == bid,\n        l.oid() == out.id(),\n        l.bplan() == no_shared(bdim as nat),\n        l.gplan() == thread_per_output(n as nat, nb as nat, bdim as nat),\n    ensures\n        res.0@.p() + 1 == no_shared(bdim as nat).nphases,\n        body_post(thread_per_output(n as nat, nb as nat, bdim as nat), bid as int, tid as int, res.1@, kout(x.view(),s)),\n",
+    "launch_meets_spec": "(x: Seq<f32>, s: f32, y: Seq<f32>)\n    requires\n        pre(x,s),\n        launch_post(y, x.len(), kout(x,s)),\n    ensures\n        post(x,s,y),\n"
+  },
+  "domain_helpers": {
+    "max_n": "pub open spec fn max_n() -> nat {\n    0x100_0000_0000\n}"
+  },
+  "outside": "                                                \n#![cfg_attr(target_arch = \"nvptx64\", no_std, feature(abi_ptx, stdarch_nvptx, asm_experimental_arch))]\n#![allow(unused)]\nuse gpu_model::*;\nuse kbv_idx::*;\nuse spec_l1_031::*;\nuse vstd::prelude::*;\n\n          \n\n                                                                                                      \n                                                                                                        \n                                                                                                        \n#[cfg(target_arch = \"nvptx64\")]\nmod entry {\n    use super::*;\n    use core::arch::nvptx::*;\n\n    #[no_mangle]\n    pub unsafe extern \"ptx-kernel\" fn unary_kernel(x: *const f32, y: *mut f32, n: u64, s: f32) {\n        let bdim = _block_dim_x() as u32;\n        let nb = _grid_dim_x() as u32;\n        if bdim < 1 || bdim > 1024 || nb < 1 || nb > 0x7fff_ffff || n > 0x100_0000_0000 || n > nb as u64 * bdim as u64 {\n            return;\n        }\n        let xi = GlobalIn::from_raw(x as u64, n);\n        let yo = GlobalOut::from_raw(y as u64, n);\n        let _ = unary_body(n,s, bdim, nb, _block_idx_x() as u32, _thread_idx_x() as u32, &xi, &yo, Tracked::assume_new());\n    }\n\n    #[panic_handler]\n    fn panic(_: &core::panic::PanicInfo) -> ! {\n        unsafe { trap() }\n    }\n}\n",
+  "reference_spec_sha256": "a7d2e209997b7e838714bcaf8ce7ef123af2ea3e692d9293c38d23246870a059"
+}

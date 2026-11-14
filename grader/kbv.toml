@@ -1,0 +1,90 @@
+# Single source of truth for versions and budgets. Change only as described in docs/01-overview.md §4 (D8)
+# and AGENTS.md §4 ("Upgrade Verus or Rust"); every change must keep `kbv check` green.
+
+[verus]
+release = "0.2026.10.18.7d82994"
+# rustc used by this Verus release (read from its version.json and checked by `kbv doctor`)
+rust_toolchain = "1.99.1"
+
+[verus.source]
+# This release's zip has no vstd/ or builtin/ source, which the erased device and host libraries are built from.
+commit = "7d829946231d6413a398f6e4160cdfe951261dad"
+tree_sha256 = "427ade61107fde4500a97d7e80b2bdd7a562ad73dd6d0eae5de380a643476d5e"
+
+[verus.assets]
+# asset name -> sha256 (from the GitHub release API)
+"x86-linux" = { file = "verus-0.2026.10.18.7d82994-x86-linux.zip", sha256 = "e9af03732d4bdd32b93a8fcf471706739c24c1473fa5086618d96c47237845dd" }
+"x86-win"   = { file = "verus-0.2026.10.18.7d82994-x86-win.zip",   sha256 = "82b9558a3c4fa77673700507c066c711535d130c2789dcfcec30878168db20ec" }
+"x86-macos" = { file = "verus-0.2026.10.18.7d82994-x86-macos.zip", sha256 = "503c50d82bc7588f5557eb4927ff1e2d523997d770b84267a4e5886d0d6f025f" }
+"arm64-macos" = { file = "verus-0.2026.10.18.7d82994-arm64-macos.zip", sha256 = "3fc56c58277b5f0999368f7b3a2b07ba4eb9ec2965454ce7a9f2769c0464d32b" }
+
+# Gate G0a (docs/10, docs/01 §4 D8): the upgrade under evaluation. Used only with KBV_TOOLCHAIN=candidate, as
+# `kbv g0a` does (build outputs in build/candidate/); the pin above changes only after the gate passes.
+[verus.candidate]
+release = "0.2026.10.18.7d82994"
+rust_toolchain = "1.99.1"
+default_sm = "sm_70"
+native_sm = "sm_70"
+windows_link_toolchain = "1.99.1-x86_64-pc-windows-gnu"
+
+[verus.candidate.source]
+commit = "7d829946231d6413a398f6e4160cdfe951261dad"
+tree_sha256 = "427ade61107fde4500a97d7e80b2bdd7a562ad73dd6d0eae5de380a643476d5e"
+
+[verus.candidate.assets]
+"x86-linux" = { file = "verus-0.2026.10.18.7d82994-x86-linux.zip", sha256 = "e9af03732d4bdd32b93a8fcf471706739c24c1473fa5086618d96c47237845dd" }
+"x86-win" = { file = "verus-0.2026.10.18.7d82994-x86-win.zip", sha256 = "82b9558a3c4fa77673700507c066c711535d130c2789dcfcec30878168db20ec" }
+"x86-macos" = { file = "verus-0.2026.10.18.7d82994-x86-macos.zip", sha256 = "503c50d82bc7588f5557eb4927ff1e2d523997d770b84267a4e5886d0d6f025f" }
+"arm64-macos" = { file = "verus-0.2026.10.18.7d82994-arm64-macos.zip", sha256 = "3fc56c58277b5f0999368f7b3a2b07ba4eb9ec2965454ce7a9f2769c0464d32b" }
+
+[device]
+target = "nvptx64-nvidia-cuda"
+# The default CPU of this rustc's target, which its prebuilt `core` is built for; the driver JIT-compiles the PTX for newer GPUs.
+default_sm = "sm_70"
+native_sm = "sm_70"
+# The only unstable features device builds may use (enabled via RUSTC_BOOTSTRAP=1).
+unstable_features = ["abi_ptx", "stdarch_nvptx", "asm_experimental_arch"]
+
+[pytorch]
+# Semantic fidelity and original-workload comparisons run on the CUDA worker.
+version = "2.14.0"
+cuda = "cu130"
+
+[validation]
+# CUDA kernels and full output comparisons are unchanged. Managed pages may
+# reside in host RAM; validation runs make no performance claim.
+cuda_allocator = "managed"
+# Completed original-workload validations peak below 44 GiB. Keep 4 GiB of
+# initial host headroom; this startup reserve does not bound other allocations.
+# Larger normalization workloads remain explicitly resource-parked.
+managed_limit_bytes = 47244640256
+managed_host_reserve_bytes = 4294967296
+
+[kernelbench]
+repo = "https://github.com/ScalingIntelligence/KernelBench"
+commit = "423217d9fda91e0c2d67e4a43bf62f96f6d104f1"
+# Import dependencies of the pinned upstream evaluator. Install these exact versions on the CUDA worker.
+runtime_dependencies = ["python-dotenv==1.2.4", "tqdm==4.70.1", "openai==3.46.0", "litellm==1.108.1"]
+
+[budgets]
+repair_attempts_per_stage = 12
+identical_failure_limit = 3
+verus_rlimit_max = 50
+verus_minutes_per_crate = 20
+
+[host]
+# Windows only: GNU toolchain whose self-contained MinGW linker and import libraries link host cdylibs
+# (the verified executable references). Install: rustup toolchain install <this> --profile minimal
+windows_link_toolchain = "1.99.1-x86_64-pc-windows-gnu"
+
+[libs]
+# Verified shared libraries under lib/<name>/src/lib.rs, in dependency order (all depend on gpu_model).
+order = ["kbv_idx", "kbv_orders", "kbv_plans", "kbv_pool", "kbv_conv", "kbv_skeleton", "kbv_moments", "kbv_moments_gpu"]
+
+[sanitizer]
+version = "13.0.85"
+[sanitizer.assets.x86-linux]
+url = "https://developer.download.nvidia.com/compute/cuda/redist/cuda_sanitizer_api/linux-x86_64/cuda_sanitizer_api-linux-x86_64-13.0.85-archive.tar.xz"
+sha256 = "8eeba425f66fdd17e78d0dff49baa8b3e4599fc0579984eab7ad9c486a95ebf2"
+directory = "cuda_sanitizer_api-linux-x86_64-13.0.85-archive"
+executable = "compute-sanitizer/compute-sanitizer"

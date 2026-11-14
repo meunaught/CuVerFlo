@@ -1,0 +1,192 @@
+# The study protocol. Fixed before the first measured run; run.json records this file's SHA-256.
+
+[study]
+seed = 20261110          # each agent's order of tasks is a shuffle with this seed and the agent's name
+rounds = 1               # one run per agent and task. A further round is a whole round: every agent
+                         # and every task, in the same order, never chosen after seeing results.
+infra_retries = 1        # a run that stopped on our own infrastructure is set aside and run again once
+tasks = []               # empty: every task of the benchmark artifact
+
+[limits]
+verifier_calls = 30      # per run; a call past it is refused. An agent whose entry states its own
+                         # verifier_calls gets that budget instead: the two Codex agents, 10
+wall_seconds = 1800      # per run, from the agent's start; the verifier's setup is not counted
+# A run that the agent program's subscription limit, its service or its sign-in cut off did not get
+# this budget. It is kept, set aside, and made again once the limit has reset (runner/matrix.py).
+on_service_limit = "set aside, wait for the reset, run again"
+
+[feedback]
+stages = "1-4"           # source gates, Verus proof, device build, PTX scan. No GPU result is shown.
+
+[information]
+# Closed-book: an agent has the task pack and the verifier, and nothing else. The pack holds what a
+# proof needs to look up, including the sources of Verus's standard library. The assignment says the
+# web is not to be used. Web search, page fetching and the browser are turned off in each agent
+# program, and the sandbox passes no host but the program's own model service.
+# One program's search cannot be turned off and does not pass through the sandbox: Antigravity's
+# `search_web` runs on its vendor's side (checked with `study preflight`). So the rule is:
+web = "closed-book"
+on_web_use = "kept and flagged"   # a run whose event stream shows a web call stays in the records as it
+                                  # is and is never made again; results are reported with and without it
+web_tools = { antigravity = ["search_web", "read_url_content", "open_browser_url", "browser_subagent"], claude-code = ["WebSearch", "WebFetch"], codex = ["web_search"] }
+
+[answer]
+file = "the kernel.rs in the workspace when the run stops, as it is"   # saved as final/kernel.rs
+
+# ---------------- the agents ----------------
+#
+# One standard for all three. What is the same:
+#   sandbox     one container per run, from one base image, as a non-root user, on a network whose only
+#               door passes that agent's model hosts and the verifier (runner/sandbox.py). The agent
+#               program's own sandbox is off: the container is the one boundary.
+#   workspace   /work holds the task pack and nothing else; no AGENTS.md, CLAUDE.md or similar file
+#   home        new for each run: our settings for the agent program (agents/<name>/home/) and the sign-in
+#   prompt      {prompt} is the text of pack/INSTRUCTIONS.md, word for word the same for every agent
+#   approvals   every file edit and shell command is approved without asking
+#   off         web search, page fetching, browser, MCP servers, plugins, skills, hooks, memory, telemetry,
+#               self-update
+#   as shipped  the agent program's own loop, subagents and planning
+#   effort      medium, stated for each agent: in Antigravity's model name, as Claude Code's --effort,
+#               and as Codex's model_reasoning_effort (agents/codex/home/.codex/config.toml)
+#   budget      [limits] above, enforced by the run controller; no agent program's own limit is set.
+#               One exception: the two Codex agents have 10 verifier calls per run, not 30 (their
+#               entries state verifier_calls). The 30 minutes are the same.
+#   output      the agent program's JSON event stream on standard output
+#
+# Per agent:
+#   image, version, version_command   the agent program and what it says its version is (recorded per run)
+#   model, plan      the model it is told to use, and the subscription it is signed in with
+#   verifier_calls   only where the agent's budget of verifier calls is not that of [limits]
+#   command          run in /work
+#   env              switches the agent program reads from its environment
+#   allow_hosts      the hosts its own model and sign-in service need (".x.y" also matches subdomains)
+#   login_command, login_check, login_files   `study login <name>`; the files of the sign-in a run needs
+#   transcript       where it writes its session files under its home; copied to the run's transcript/
+#   transcript_mask  [pattern, replacement] pairs applied to those files as they are copied, for what
+#                    names the account the program is signed in with; nothing else in a file is changed
+#
+# Antigravity's and Claude Code's entries are settled: the study's owner chose their models, a no-task
+# check (`study preflight`) settled their hosts and files, and each has made its first run. Claude Code
+# runs on two models, as two agents: claude-code (Sonnet) and claude-code-opus, both at medium effort.
+# Codex runs as two agents, on two models its owner chose: gpt-6.1-terra and gpt-6.1-sol, both at
+# medium effort. Their models are settled; the rest of their entries is NOT, because Codex has never
+# been signed in: the hosts are what an unsigned start reached for, and the transcript patterns and
+# masks are guesses from its documentation. The plans are not filled in. This file is fixed once
+# every agent is settled.
+
+[agents.claude-code]
+kind = "container"
+program = "claude-code"  # which agent program this is, for reading its limit and error events (runner/service.py)
+image = "a4-claude-code:2.1.322"
+version = "2.1.322"
+version_command = ["claude", "--version"]
+model = "sonnet"
+plan = ""
+command = ["claude", "-p", "{prompt}", "--output-format", "stream-json", "--verbose", "--safe-mode",
+           "--dangerously-skip-permissions", "--strict-mcp-config", "--model", "sonnet", "--effort", "medium",
+           "--disallowedTools", "WebSearch", "WebFetch", "mcp__*"]
+env = { DISABLE_AUTOUPDATER = "1", DISABLE_TELEMETRY = "1", DISABLE_ERROR_REPORTING = "1", CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = "1", CLAUDE_CODE_DISABLE_WEB_FETCH = "1" }
+allow_hosts = ["api.anthropic.com", "platform.claude.com", "claude.ai"]
+login_command = ["claude", "auth", "login"]
+login_check = ["claude", "auth", "status"]
+login_files = [".claude/.credentials.json", ".claude.json"]
+transcript = [".claude/projects/**/*"]
+# Claude Code tells the model the signed-in account's e-mail address and writes it, with the account's
+# and organization's ids, into its session file. They are masked as the file is copied.
+transcript_mask = [['[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+', '<address>'],
+                   ['("(?:accountUuid|organizationUuid)"\s*:\s*)"[^"]*"', '\1"<masked>"']]
+
+[agents.claude-code-opus]
+kind = "container"
+program = "claude-code"
+login = "claude-code"    # the same sign-in and settings as claude-code; made after claude-code's runs
+image = "a4-claude-code:2.1.322"
+version = "2.1.322"
+version_command = ["claude", "--version"]
+model = "opus"
+plan = ""
+command = ["claude", "-p", "{prompt}", "--output-format", "stream-json", "--verbose", "--safe-mode",
+           "--dangerously-skip-permissions", "--strict-mcp-config", "--model", "opus", "--effort", "medium",
+           "--disallowedTools", "WebSearch", "WebFetch", "mcp__*"]
+env = { DISABLE_AUTOUPDATER = "1", DISABLE_TELEMETRY = "1", DISABLE_ERROR_REPORTING = "1", CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = "1", CLAUDE_CODE_DISABLE_WEB_FETCH = "1" }
+allow_hosts = ["api.anthropic.com", "platform.claude.com", "claude.ai"]
+login_command = ["claude", "auth", "login"]
+login_check = ["claude", "auth", "status"]
+login_files = [".claude/.credentials.json", ".claude.json"]
+transcript = [".claude/projects/**/*"]
+# Claude Code tells the model the signed-in account's e-mail address and writes it, with the account's
+# and organization's ids, into its session file. They are masked as the file is copied.
+transcript_mask = [['[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+', '<address>'],
+                   ['("(?:accountUuid|organizationUuid)"\s*:\s*)"[^"]*"', '\1"<masked>"']]
+
+[agents.codex-terra]
+kind = "container"
+program = "codex"
+login = "codex"          # both Codex agents share one sign-in (logins/codex/) and one settings file (agents/codex/home/)
+image = "a4-codex:0.167.1"
+version = "0.167.1"
+version_command = ["codex", "--version"]
+model = "gpt-6.1-terra"
+plan = ""
+verifier_calls = 10      # this agent's budget per run, in place of the 30 of [limits]
+command = ["codex", "exec", "--json", "--skip-git-repo-check", "--strict-config",
+           "--dangerously-bypass-approvals-and-sandbox", "-m", "gpt-6.1-terra", "{prompt}"]
+env = {}
+allow_hosts = ["chatgpt.com", "api.openai.com", "auth.openai.com"]
+login_command = ["codex", "login", "--device-auth"]
+login_check = ["codex", "login", "status"]
+login_files = [".codex/auth.json"]
+transcript = [".codex/sessions/**/*", ".codex/history.jsonl"]
+transcript_mask = [['[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+', '<address>'],
+                   ['("(?:creator_account_id|creator_user_id)"\s*:\s*)"[^"]*"', '\1"<masked>"']]
+
+[agents.codex-sol]
+kind = "container"
+program = "codex"
+login = "codex"          # both Codex agents share one sign-in (logins/codex/) and one settings file (agents/codex/home/)
+image = "a4-codex:0.167.1"
+version = "0.167.1"
+version_command = ["codex", "--version"]
+model = "gpt-6.1-sol"
+plan = ""
+verifier_calls = 10      # this agent's budget per run, in place of the 30 of [limits]
+command = ["codex", "exec", "--json", "--skip-git-repo-check", "--strict-config",
+           "--dangerously-bypass-approvals-and-sandbox", "-m", "gpt-6.1-sol", "{prompt}"]
+env = {}
+allow_hosts = ["chatgpt.com", "api.openai.com", "auth.openai.com"]
+login_command = ["codex", "login", "--device-auth"]
+login_check = ["codex", "login", "status"]
+login_files = [".codex/auth.json"]
+transcript = [".codex/sessions/**/*", ".codex/history.jsonl"]
+transcript_mask = [['[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+', '<address>'],
+                   ['("(?:creator_account_id|creator_user_id)"\s*:\s*)"[^"]*"', '\1"<masked>"']]
+
+[agents.antigravity]
+kind = "container"
+program = "antigravity"
+image = "a4-antigravity:2026-11-11"
+version = "1.5.5"
+version_command = ["agy", "--version"]
+model = "gemini-3.8-flash-medium"
+plan = ""
+command = ["agy", "-p", "{prompt}", "--output-format", "stream-json", "--dangerously-skip-permissions",
+           "--disable-slash-commands", "--model", "gemini-3.8-flash-medium"]
+env = { AGY_CLI_DISABLE_AUTO_UPDATE = "true" }
+allow_hosts = ["daily-cloudcode-pa.googleapis.com", "cloudcode-pa.googleapis.com", "aicode.googleapis.com",
+               "www.googleapis.com", "oauth2.googleapis.com"]
+login_command = ["agy"]
+login_check = ["agy", "models"]
+login_files = [".gemini/antigravity-cli/antigravity-oauth-token"]
+transcript = [".gemini/antigravity-cli/brain/**/*", ".gemini/antigravity-cli/conversations/*.db"]
+
+# Two scripted dummies test the framework on every task. They are not study agents.
+
+[agents.dummy-scaffold]
+kind = "dummy"
+version_command = ["{python}", "{a4}/agents/dummy/play.py", "version"]
+command = ["{python}", "{a4}/agents/dummy/play.py", "scaffold"]
+
+[agents.dummy-reference]
+kind = "dummy"
+version_command = ["{python}", "{a4}/agents/dummy/play.py", "version"]
+command = ["{python}", "{a4}/agents/dummy/play.py", "answers", "$A4_DUMMY_ANSWERS"]

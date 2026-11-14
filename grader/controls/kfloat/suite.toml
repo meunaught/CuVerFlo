@@ -1,0 +1,366 @@
+# The rounding axioms of gpu_model::kfloat::approx at boundary inputs, and mutants of the library that
+# these inputs must expose. `bench kfloat-cases` runs all of it (grader/kfloat_cases.py); so does step
+# 3b of `bench check`.
+#
+# [[instance]]  one rounding axiom at one pair of operands, given as binary32 bit patterns. The generated
+#               case must verify against the library. `applies = false` marks an input where the axiom's
+#               hypothesis fails, so the axiom is silent there; such an instance exists to expose a mutant.
+#               No operand or result has a negative value (-0.0 is allowed): Verus's bit-vector mode cannot
+#               state a negative real, so such a case could not pin its values.
+# [[mutant]]    the library with one edit: `find` occurs exactly once in gpu_model/src/kfloat.rs and becomes
+#               `replace`. Against the mutant, each instance in `killed_by` must be REJECTED and its
+#               negation must VERIFY: the mutant is false there. `refutable = false` asks only for the
+#               rejection, where the negation cannot be proved either.
+
+# ---------------- add_round ----------------
+[[instance]]
+axiom = "add_round"
+name = "tie-at-one"
+a = 0x3f800000  # 1
+b = 0x33800000  # 2^-24
+note = "A tie, rounded to even (down to 1). The error is 2^-24, just under the bound."
+
+[[instance]]
+axiom = "add_round"
+name = "above-tie-at-one"
+a = 0x3f800000  # 1
+b = 0x33800001  # the float after 2^-24
+note = "Just above the tie: rounds up to 1 + 2^-23."
+
+[[instance]]
+axiom = "add_round"
+name = "tie-to-even-upward"
+a = 0x3f800001  # 1 + 2^-23
+b = 0x33800000  # 2^-24
+note = "A tie whose even neighbour is the larger one."
+
+[[instance]]
+axiom = "add_round"
+name = "integer-tie"
+a = 0x4b800000  # 2^24
+b = 0x3f800000  # 1
+note = "2^24 + 1 is the first integer binary32 cannot hold: a tie, rounded to 2^24."
+
+[[instance]]
+axiom = "add_round"
+name = "integer-tie-upward"
+a = 0x4b800001  # 2^24 + 2
+b = 0x3f800000  # 1
+note = "A tie rounded to the even neighbour 2^24 + 4."
+
+[[instance]]
+axiom = "add_round"
+name = "signed-zeros"
+a = 0x80000000  # -0.0
+b = 0x00000000  # +0.0
+note = "Both operands are the real 0, and so is the result."
+
+[[instance]]
+axiom = "add_round"
+name = "smallest-subnormals"
+a = 0x00000001  # 2^-149
+b = 0x00000001  # 2^-149
+note = "A subnormal sum is exact: there is no underflow term for addition."
+
+[[instance]]
+axiom = "add_round"
+name = "at-big"
+a = 0x7e800000  # 2^126
+b = 0x7e800000  # 2^126
+note = "The sum is exactly `big()`, the largest magnitude the hypothesis admits."
+
+[[instance]]
+axiom = "add_round"
+name = "overflow-above-big"
+a = 0x7f7fffff  # the largest float
+b = 0x73000000  # 2^103, half its last place
+applies = false
+note = "The sum 2^128 - 2^103 is a tie that rounds to +infinity. It is above `big()`, so the axiom is silent."
+
+[[instance]]
+axiom = "add_round"
+name = "infinite-operand"
+a = 0x3f800000  # 1
+b = 0x7f800000  # +infinity
+applies = false
+note = "An infinite operand: the axiom is silent."
+
+# ---------------- sub_round ----------------
+[[instance]]
+axiom = "sub_round"
+name = "tie-below-one"
+a = 0x3f800000  # 1
+b = 0x33000000  # 2^-25
+note = "1 - 2^-25 lies halfway between 1 - 2^-24 and 1: rounded to even, 1."
+
+[[instance]]
+axiom = "sub_round"
+name = "two-minus-one"
+a = 0x40000000  # 2
+b = 0x3f800000  # 1
+note = "Exact. The difference (1) and the sum (3) differ, which exposes a `+` written for the `-`."
+
+[[instance]]
+axiom = "sub_round"
+name = "equal-subnormals"
+a = 0x00000001  # 2^-149
+b = 0x00000001  # 2^-149
+note = "x - x is +0.0, exactly."
+
+[[instance]]
+axiom = "sub_round"
+name = "cancellation"
+a = 0x3f800000  # 1
+b = 0x3f7fffff  # 1 - 2^-24
+note = "Massive cancellation: the difference 2^-24 is exact."
+
+[[instance]]
+axiom = "sub_round"
+name = "subnormal-cancellation"
+a = 0x00800000  # 2^-126, the smallest normal
+b = 0x007fffff  # the largest subnormal
+note = "The difference 2^-149 is exact: there is no underflow term for subtraction."
+
+[[instance]]
+axiom = "sub_round"
+name = "integer-tie"
+a = 0x4b800001  # 2^24 + 2
+b = 0x3f800000  # 1
+note = "2^24 + 1 is the first integer binary32 cannot hold: a tie, rounded to 2^24."
+
+[[instance]]
+axiom = "sub_round"
+name = "at-big"
+a = 0x7f000000  # 2^127
+b = 0x00000000  # +0.0
+note = "The difference is exactly `big()`, the largest magnitude the hypothesis admits."
+
+[[instance]]
+axiom = "sub_round"
+name = "just-below-big"
+a = 0x7f000000  # 2^127
+b = 0x00000001  # 2^-149
+note = "The largest and smallest magnitudes together: the result is 2^127, and the error 2^-149."
+
+# ---------------- mul_round ----------------
+[[instance]]
+axiom = "mul_round"
+name = "underflow-tie-to-zero"
+a = 0x1a000000  # 2^-75
+b = 0x1a000000  # 2^-75
+note = "2^-150 is half the smallest subnormal: a tie, rounded to 0. The whole product is lost, so only `eta()` covers it."
+
+[[instance]]
+axiom = "mul_round"
+name = "half-smallest-subnormal"
+a = 0x00000001  # 2^-149
+b = 0x3f000000  # 0.5
+note = "The same tie, reached from a subnormal operand."
+
+[[instance]]
+axiom = "mul_round"
+name = "three-quarters-smallest-subnormal"
+a = 0x00000001  # 2^-149
+b = 0x3f400000  # 0.75
+note = "Rounds up to 2^-149. The error 2^-151 is far above the relative term."
+
+[[instance]]
+axiom = "mul_round"
+name = "tie-at-one"
+a = 0x3f800800  # 1 + 2^-12
+b = 0x3f800800  # 1 + 2^-12
+note = "The square is 1 + 2^-11 + 2^-24, a tie: the error is 2^-24."
+
+[[instance]]
+axiom = "mul_round"
+name = "one-ulp-squared"
+a = 0x3f800001  # 1 + 2^-23
+b = 0x3f800001  # 1 + 2^-23
+note = "The square's last term, 2^-46, is rounded away."
+
+[[instance]]
+axiom = "mul_round"
+name = "negative-zero"
+a = 0x80000000  # -0.0
+b = 0x40a00000  # 5
+note = "The product is -0.0, the real 0."
+
+[[instance]]
+axiom = "mul_round"
+name = "at-big"
+a = 0x5f000000  # 2^63
+b = 0x5f800000  # 2^64
+note = "The product is exactly `big()`."
+
+[[instance]]
+axiom = "mul_round"
+name = "overflow-above-big"
+a = 0x5f800000  # 2^64
+b = 0x5f800000  # 2^64
+applies = false
+note = "The product 2^128 overflows to +infinity. It is above `big()`, so the axiom is silent."
+
+# ---------------- lt_real, le_real, gt_real, ge_real ----------------
+[[instance]]
+axiom = "lt_real"
+name = "equal"
+a = 0x3f800000  # 1
+b = 0x3f800000  # 1
+note = "1 < 1 is false."
+
+[[instance]]
+axiom = "lt_real"
+name = "signed-zeros"
+a = 0x80000000  # -0.0
+b = 0x00000000  # +0.0
+note = "-0.0 < 0.0 is false: both are the real 0."
+
+[[instance]]
+axiom = "lt_real"
+name = "adjacent"
+a = 0x3f800000  # 1
+b = 0x3f800001  # 1 + 2^-23
+note = "Adjacent floats are ordered."
+
+[[instance]]
+axiom = "lt_real"
+name = "smallest-subnormal"
+a = 0x00000000  # +0.0
+b = 0x00000001  # 2^-149
+note = "0 is below the smallest subnormal."
+
+[[instance]]
+axiom = "lt_real"
+name = "subnormal-to-normal"
+a = 0x007fffff  # the largest subnormal
+b = 0x00800000  # 2^-126, the smallest normal
+note = "The order holds across the subnormal boundary."
+
+[[instance]]
+axiom = "lt_real"
+name = "largest"
+a = 0x7f7ffffe  # the float before the largest
+b = 0x7f7fffff  # the largest float
+note = "The two largest finite floats."
+
+[[instance]]
+axiom = "le_real"
+name = "equal"
+a = 0x3f800000  # 1
+b = 0x3f800000  # 1
+note = "1 <= 1 is true."
+
+[[instance]]
+axiom = "le_real"
+name = "signed-zeros"
+a = 0x00000000  # +0.0
+b = 0x80000000  # -0.0
+note = "0.0 <= -0.0 is true."
+
+[[instance]]
+axiom = "le_real"
+name = "adjacent-reversed"
+a = 0x3f800001  # 1 + 2^-23
+b = 0x3f800000  # 1
+note = "False, by one unit in the last place."
+
+[[instance]]
+axiom = "gt_real"
+name = "equal"
+a = 0x3f800000  # 1
+b = 0x3f800000  # 1
+note = "1 > 1 is false."
+
+[[instance]]
+axiom = "gt_real"
+name = "signed-zeros"
+a = 0x00000000  # +0.0
+b = 0x80000000  # -0.0
+note = "0.0 > -0.0 is false."
+
+[[instance]]
+axiom = "gt_real"
+name = "smallest-subnormal"
+a = 0x00000001  # 2^-149
+b = 0x00000000  # +0.0
+note = "The smallest subnormal is above 0."
+
+[[instance]]
+axiom = "ge_real"
+name = "equal"
+a = 0x3f800000  # 1
+b = 0x3f800000  # 1
+note = "1 >= 1 is true."
+
+[[instance]]
+axiom = "ge_real"
+name = "signed-zeros"
+a = 0x80000000  # -0.0
+b = 0x00000000  # +0.0
+note = "-0.0 >= 0.0 is true."
+
+[[instance]]
+axiom = "ge_real"
+name = "adjacent"
+a = 0x3f800000  # 1
+b = 0x3f800001  # 1 + 2^-23
+note = "False, by one unit in the last place."
+
+# ---------------- mutants ----------------
+[[mutant]]
+name = "unit-halved"
+find = "pub open spec fn unit() -> real { 0.000000059604644775390625real }"
+replace = "pub open spec fn unit() -> real { 0.0000000298023223876953125real }"
+killed_by = ["add_round/tie-at-one", "sub_round/tie-below-one", "mul_round/tie-at-one"]
+note = "The unit roundoff is 2^-25 instead of 2^-24."
+
+[[mutant]]
+name = "eta-zero"
+find = "pub open spec fn eta() -> real { 0.0000000000000000000000000000000000000001real }"
+replace = "pub open spec fn eta() -> real { 0real }"
+killed_by = ["mul_round/underflow-tie-to-zero", "mul_round/three-quarters-smallest-subnormal"]
+note = "No allowance for an underflowing product."
+
+[[mutant]]
+name = "eta-dropped-from-mul"
+find = "<= unit() * rabs(a as real * b as real) + eta();"
+replace = "<= unit() * rabs(a as real * b as real);"
+killed_by = ["mul_round/underflow-tie-to-zero"]
+note = "The product's bound loses its underflow term."
+
+[[mutant]]
+name = "big-doubled"
+find = "pub open spec fn big() -> real { 170141183460469231731687303715884105728real }"
+replace = "pub open spec fn big() -> real { 340282366920938463463374607431768211456real }"
+killed_by = ["add_round/overflow-above-big", "mul_round/overflow-above-big"]
+note = "The no-overflow bound is 2^128, which admits results that round to infinity."
+
+[[mutant]]
+name = "add-finite-operand-dropped"
+find = "ensures #[trigger] add_ensures::<f32>(a, b, o) && a.is_finite_spec() && b.is_finite_spec()"
+replace = "ensures #[trigger] add_ensures::<f32>(a, b, o) && a.is_finite_spec()"
+killed_by = ["add_round/infinite-operand"]
+refutable = false  # the hypothesis then depends on the real value of infinity, which Z3 leaves unspecified
+note = "`add_round` no longer requires its second operand to be finite."
+
+[[mutant]]
+name = "sub-bound-uses-sum"
+find = "rabs(o as real - (a as real - b as real)) <= unit() * rabs(a as real - b as real);"
+replace = "rabs(o as real - (a as real + b as real)) <= unit() * rabs(a as real + b as real);"
+killed_by = ["sub_round/two-minus-one"]
+note = "`sub_round` bounds the distance to the sum."
+
+[[mutant]]
+name = "lt-is-le"
+find = "o == ((a as real) < (b as real));"
+replace = "o == ((a as real) <= (b as real));"
+killed_by = ["lt_real/equal", "lt_real/signed-zeros"]
+note = "`lt_real` compares with `<=`."
+
+[[mutant]]
+name = "ge-is-gt"
+find = "o == ((a as real) >= (b as real));"
+replace = "o == ((a as real) > (b as real));"
+killed_by = ["ge_real/equal", "ge_real/signed-zeros"]
+note = "`ge_real` compares with `>`."
+

@@ -1,0 +1,5 @@
+--- a/vstd/vstd.rs
++++ b/vstd/vstd.rs
+@@ vstd crate root @@
+-pub use crate as vstd;
++pub extern crate self as vstd;

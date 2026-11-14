@@ -1,0 +1,8 @@
+# Written by `kbv import`. The reference program is a verbatim copy (MIT, see THIRD_PARTY_NOTICES.md).
+repo = "https://github.com/ScalingIntelligence/KernelBench"
+commit = "423217d9fda91e0c2d67e4a43bf62f96f6d104f1"
+path = "KernelBench/level1/99_TripletMarginLoss.py"
+git_blob_sha1 = "3ca0b4467e43ffcbb9831fc5021f35ba432e5894"
+sha256 = "07fce40303b9ba5fdc3e5b6ae61c35ed47ac291e9e0f4e62c21a8ba2763cea0c"
+license = "MIT"
+retrieved = "2026-10-15"

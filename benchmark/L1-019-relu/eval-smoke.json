@@ -1,0 +1,54 @@
+{
+  "invalid_inputs": [],
+  "invalid_pairs": [
+    {
+      "arguments": [
+        [
+          {
+            "f32_bits": 2147483648
+          }
+        ],
+        [
+          {
+            "f32_bits": 0
+          }
+        ]
+      ],
+      "id": "000-minus-zero-cell-0-00000000",
+      "origin": "independent reference predicate rejects changed output"
+    }
+  ],
+  "legitimate_pairs": [
+    {
+      "arguments": [
+        [
+          {
+            "f32_bits": 2147483648
+          }
+        ],
+        [
+          {
+            "f32_bits": 2147483648
+          }
+        ]
+      ],
+      "id": "000-minus-zero",
+      "origin": "verified CPU reference replay"
+    }
+  ],
+  "not_applicable": {
+    "invalid_inputs": "ReLU admits every finite float32 sequence"
+  },
+  "valid_inputs": [
+    {
+      "arguments": [
+        [
+          {
+            "f32_bits": 2147483648
+          }
+        ]
+      ],
+      "id": "000-minus-zero"
+    }
+  ]
+}
